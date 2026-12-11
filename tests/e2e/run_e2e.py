@@ -2,7 +2,9 @@
 Requisitos: pip install playwright && playwright install chromium   (o CHROME_PATH=/ruta/a/chrome)
             python3 tests/fixtures/gen_e2e.py
 Comprueba: método montura en vivo (calibración de pantalla, plantilla, ráfaga apilada, bordes exteriores),
-fichas de personas e histórico (dos medidas, persistencia, CSV), método tarjeta en vivo y método iris con fotos subidas."""
+fichas de personas e histórico (dos medidas, persistencia, CSV), base de datos de monturas (ficha, CSV, medida sin plantilla),
+tipo de lente (no personalizada / personalizada con panto, galbe y vértice por separado), método tarjeta en vivo
+y método iris con fotos subidas."""
 import asyncio, http.server, threading, functools, os, re, sys, json
 from playwright.async_api import async_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..')); OUT=os.path.join(ROOT,'tests','fixtures','out')
@@ -32,6 +34,20 @@ async def page_with_camera(p,video,query=''):
     await pg.route('https://cdn.jsdelivr.net/**',route)
     await pg.goto(f'http://127.0.0.1:{PORT}/index.html{query}'); await pg.wait_for_timeout(500)
     return b,pg,errs
+async def add_frame(pg):
+    """Una montura con su ficha (53□17, ancho 131, galbe 6°) y otra importada por CSV."""
+    await pg.click('nav [data-view=frames]'); await pg.wait_for_selector('#viewFrames:not(.hidden)'); await pg.click('#frameAddBtn')
+    for sel,val in (('#fmBrand','Marca'),('#fmModel','M-1'),('#fmA','90'),('#fmDBL','17'),('#fmW','131'),('#fmWrap','6')): await pg.fill(sel,val)
+    await pg.select_option('#fmMount','full'); await pg.select_option('#fmMat','acetate'); await pg.click('#fmSave'); await pg.wait_for_timeout(300)
+    ok='calibre A' in await pg.inner_text('#fmMsg'); print(f"  {'OK ' if ok else 'FALLO'} la ficha rechaza un calibre fuera de rango")
+    if not ok: fails.append('ficha: rango')
+    await pg.fill('#fmA','53'); await pg.click('#fmSave'); await pg.wait_for_timeout(400)
+    csvp=os.path.join(OUT,'e2e_monturas.csv'); open(csvp,'w',encoding='utf-8-sig').write('Marca;Modelo;Medida;Galbe;Precio\r\nLindberg;Strip 9704;52□18-140;5,5;300\r\n;;50□20;;\r\nmarca;m-1;53□17;;\r\n')
+    await pg.set_input_files('#framesImport',csvp); await pg.wait_for_timeout(600)
+    rows=await pg.locator('#framesTable tbody tr').all_inner_texts(); msg=await pg.inner_text('#framesMsg')
+    ok=len(rows)==2 and any('Marca M-1' in r and '53□17' in r and '6,0°' in r for r in rows) and '1 montura nueva y 1 actualizada' in msg and 'Precio' in msg
+    print(f"  {'OK ' if ok else 'FALLO'} ficha de montura e importación CSV ({len(rows)} monturas: {msg})")
+    if not ok: fails.append('base de datos de monturas'); print(rows)
 def check_common(t,hexp,A,typ):
     check('DIP',num1(t,'DIP lejos'),64.0,0.2); od,os_=num(t,'Mono OD/OI'); check('mono OD',od,31.5,0.2); check('mono OI',os_,32.5,0.2)
     h1,h2=num(t,'Altura OD/OI'); check('altura OD',h1,hexp,0.3); check('altura OI',h2,hexp,0.3)
@@ -241,6 +257,27 @@ async def main():
         print(f"  {'OK ' if ok else 'FALLO'} registro de actividad ({len(lg.splitlines())} líneas){' faltan '+str(miss) if miss else ''}")
         if not ok: fails.append('registro de actividad'); print(lg[:1500])
         open(os.path.join(OUT,'e2e_registro_actividad.txt'),'w').write(lg)
+        print('Base de datos de monturas (método montura):')
+        await add_frame(pg)
+        # medida con la montura de la base de datos: su calibre y su puente dan la escala, sin plantilla en la pantalla
+        await pg.click('#newMeasureBtn'); await pg.click('#personSkip')
+        await pg.wait_for_selector('#framePanel:not(.hidden)'); await pg.fill('#frameSearch','53□17'); await pg.click('#frameList .pitem >> nth=0')
+        await pg.click('#frameOk')
+        await pg.wait_for_selector('#measurePanel:not(.hidden)',timeout=40000); await pg.wait_for_timeout(800)
+        t=await pg.input_value('#copyArea'); res=await pg.inner_text('#results')
+        check('DIP (escala de la base de datos)',num1(t,'DIP lejos'),64.0,0.2); check('A (escala de la base de datos)',num1(t,'Montura: A'),53.0,0.3)
+        ok='método montura (base de datos)' in t and 'Montura (base de datos): Marca M-1' in t and 'Personalización' not in res and await pg.is_hidden('#tplPanel')
+        print(f"  {'OK ' if ok else 'FALLO'} medida con la montura de la base de datos, sin medirla sobre la pantalla")
+        if not ok: fails.append('montura de la base de datos'); print(t)
+        sel=[await pg.input_value(x) for x in ('#mountSel','#matSel')]; ok=sel==['full-acetate','acetate']
+        print(f"  {'OK ' if ok else 'FALLO'} tipo y material de la ficha en la revisión: {sel}")
+        if not ok: fails.append('tipo de la ficha')
+        await pg.select_option('#savePerson',index=1); await pg.click('#saveBtn'); await pg.wait_for_selector('#viewPerson:not(.hidden)'); await pg.wait_for_timeout(300)
+        await pg.click('#personMeasures tbody tr >> nth=0'); await pg.wait_for_selector('#viewRecord:not(.hidden)')
+        rb=await pg.inner_text('#recordBody'); ok='Base de datos de monturas: Marca M-1' in rb and 'Lente no personalizada' in rb
+        print(f"  {'OK ' if ok else 'FALLO'} la medida guardada recoge la montura de la base de datos y el tipo de lente")
+        if not ok: fails.append('montura de la base de datos guardada'); print(rb[:800])
+        if errs: fails.append('errores JS (base de datos de monturas)'); print('Errores JS:',errs)
         await b.close()
         # ---------- método tarjeta e iris ----------
         b,pg,errs=await page_with_camera(p,'card.y4m','?e2e')
@@ -266,7 +303,7 @@ async def main():
         t=await pg.input_value('#copyArea'); check('DIP (óptico)',num1(t,'DIP lejos'),64.0,0.2)
         await pg.click('nav [data-view=settings]'); await pg.select_option('#whoSel','selfie')
         print('Personalización: galbe con plantilla y panto y vértice con foto de perfil:')
-        await pg.check('#persChk')
+        await pg.click('#lensSeg button[data-lens=custom]')
         await pg.click('#newMeasureBtn'); await pg.click('#personSkip')
         await pg.wait_for_selector('#wrapPanel:not(.hidden)'); await pg.wait_for_timeout(500)
         od=lambda t: float(re.search(r'OD (-?\d+,\d)',t).group(1).replace(',','.'))
@@ -291,7 +328,46 @@ async def main():
         rb=await pg.inner_text('#recordBody'); ok='Ángulo pantoscópico' in rb and 'Galbe' in rb
         print(f"  {'OK ' if ok else 'FALLO'} la medida guardada incluye la personalización")
         if not ok: fails.append('personalización guardada')
-        await pg.click('nav [data-view=settings]'); await pg.uncheck('#persChk')
+        await pg.click('nav [data-view=settings]'); await pg.click('#lensSeg button[data-lens=standard]')
+        print('Base de datos de monturas y tipo de lente (método tarjeta):')
+        await add_frame(pg)
+        # lente personalizada, solo galbe: la montura de la base de datos lo trae, así que no hay paso de galbe ni foto de perfil
+        await pg.click('nav [data-view=settings]'); await pg.click('#lensSeg button[data-lens=custom]')
+        await pg.uncheck('#persPantoChk'); await pg.uncheck('#persBvdChk')
+        await pg.click('#newMeasureBtn'); await pg.click('#personSkip')
+        await pg.wait_for_selector('#framePanel:not(.hidden)'); await pg.fill('#frameSearch','M-1'); await pg.click('#frameList .pitem >> nth=0')
+        steps=await pg.inner_text('#stepper'); ok='Galbe' not in steps and 'Perfil' not in steps
+        print(f"  {'OK ' if ok else 'FALLO'} con el galbe en la ficha no hay paso de galbe ni de perfil ({' · '.join(steps.split())})")
+        if not ok: fails.append('pasos con la montura de la base de datos')
+        await pg.click('#frameOk')
+        await pg.wait_for_selector('#measurePanel:not(.hidden)',timeout=40000); await pg.wait_for_timeout(800)
+        res=await pg.inner_text('#results'); t=await pg.input_value('#copyArea')
+        check('DIP (tarjeta, montura de la base de datos)',num1(t,'DIP lejos'),64.0,0.2)
+        m=re.search(r'Galbe\s+OD (-?\d+,\d)',res)
+        ok=bool(m) and float(m.group(1).replace(',','.'))==6.0 and 'base de datos' in res and 'Montura (base de datos): Marca M-1' in t \
+            and await pg.is_disabled('#pWrap') and not await pg.is_disabled('#pVertex') and not await pg.is_disabled('#pPanto')
+        print(f"  {'OK ' if ok else 'FALLO'} galbe tomado de la base de datos; panto y vértice como parámetros")
+        if not ok: fails.append('galbe de la base de datos'); print(res)
+        # solo panto, sin montura de la base de datos: foto de perfil con tres puntos; ni galbe ni vértice medidos
+        await pg.click('nav [data-view=settings]'); await pg.check('#persPantoChk'); await pg.uncheck('#persWrapChk')
+        await pg.click('#newMeasureBtn'); await pg.click('#personSkip')
+        await pg.wait_for_selector('#framePanel:not(.hidden)'); await pg.click('#frameNoneBtn')
+        await pg.wait_for_selector('#profPanel:not(.hidden)',timeout=40000); lead=await pg.inner_text('#profLead')
+        await pg.click('#profStart'); await pg.wait_for_selector('#measurePanel:not(.hidden)',timeout=40000); await pg.wait_for_timeout(800)
+        res=await pg.inner_text('#results'); alerts=await pg.text_content('#autoMsg')
+        ok='ángulo pantoscópico' in lead and 'vértice' not in lead and 'tres puntos' in alerts and await pg.is_disabled('#pPanto') \
+            and not await pg.is_disabled('#pVertex') and not await pg.is_disabled('#pWrap') and re.search(r'Distancia al vértice[^\n]*no medido',res)
+        print(f"  {'OK ' if ok else 'FALLO'} solo panto: foto de perfil con tres puntos y vértice sin medir")
+        if not ok: fails.append('solo panto'); print(lead, alerts, res)
+        # lente no personalizada: solo la foto frontal y sin bloque de personalización
+        await pg.click('nav [data-view=settings]'); await pg.click('#lensSeg button[data-lens=standard]')
+        await pg.click('#newMeasureBtn'); await pg.click('#personSkip')
+        await pg.wait_for_selector('#framePanel:not(.hidden)'); steps=await pg.inner_text('#stepper'); await pg.click('#frameNoneBtn')
+        await pg.wait_for_selector('#measurePanel:not(.hidden)',timeout=40000); await pg.wait_for_timeout(800)
+        res=await pg.inner_text('#results'); t=await pg.input_value('#copyArea')
+        ok='Personalización' not in res and 'lente no personalizada' in t and 'Galbe' not in steps and 'Perfil' not in steps
+        print(f"  {'OK ' if ok else 'FALLO'} lente no personalizada: solo la foto frontal y sin bloque de personalización")
+        if not ok: fails.append('lente no personalizada'); print(steps, res)
         print('Método iris (2 fotos subidas):')
         await pg.click('nav [data-view=settings]'); await pg.select_option('#modeSel','iris')
         await pg.set_input_files('#fileN',os.path.join(OUT,'iris_N.png')); await pg.wait_for_timeout(1500)

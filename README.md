@@ -40,12 +40,13 @@ npm run serve          # http://localhost:8000  (la cámara exige https o localh
 
 0. La primera vez, **calibra la pantalla** con una regla (se guarda en el navegador; se puede repetir en Ajustes → Pantalla).
 1. Pulsa **«+ Nueva medida»** y elige o crea la persona. El asistente te lleva paso a paso: montura → foto → revisar y guardar. Cada medida queda en la ficha de la persona (sección **Personas**), con su histórico. Los datos se guardan solo en este navegador: haz copias en Ajustes → Datos.
-   - Con **Ajustes → Medidas de personalización** se añaden el galbe (plantilla) y el ángulo pantoscópico y la distancia al vértice (foto de perfil).
+   - **Ajustes → Tipo de lente**: *no personalizada* (solo DIP y alturas, con la foto frontal) o *personalizada*, eligiendo qué se mide: ángulo pantoscópico, galbe y distancia al vértice. El galbe se toma de la base de datos de monturas si está; si no, se mide con una plantilla. El panto y el vértice, con una foto de perfil. También se puede cambiar en el primer paso de cada medida.
+   - **Monturas**: base de datos de monturas con su caja (A, DBL, B, ED), ancho exterior, galbe, montaje, material… Se crean a mano o se importan en CSV. En el método montura, elegir la montura de la base de datos evita medirla sobre la pantalla.
    - La interfaz está en español e inglés (Ajustes → Idioma).
    - Al abrir una medida guardada, la barra de arriba permite **editarla** (marcadores y parámetros), **exportarla** en JSON u OMA (DCS) y **enviarla al laboratorio** (carpeta vigilada del LMS o pasarela HTTP; Ajustes → Envío al laboratorio).
    - Si algo falla, descarga el **registro de actividad** (Ajustes → Registro de actividad) y compártelo. No incluye nombres ni fotos.
 2. El método se elige en Ajustes:
-   - **Montura** (por defecto): mide la montura sobre la plantilla de la pantalla y haz una foto con las gafas puestas. No necesita tarjeta.
+   - **Montura** (por defecto): elige la montura en la base de datos o mídela sobre la plantilla de la pantalla, y haz una foto con las gafas puestas. No necesita tarjeta.
    - **Tarjeta**: una foto con gafas y una tarjeta estándar apoyada sobre la montura. La referencia más limpia en la imagen.
    - **Iris**: una foto sin gafas y otra con gafas. Después introduce la graduación y, si lo conoces, tu blanco‑blanco.
 3. Desactiva el encuadre automático de la cámara (Center Stage, Windows Studio Effects).

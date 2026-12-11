@@ -143,6 +143,21 @@ Contexto del usuario: optometrista formado en España, sin licencia en EE. UU. D
 - e2e: se adaptan dos comprobaciones a las etiquetas nuevas (`Galbe … OD x,x` y `Pupil height OS`).
 - Observación pendiente: la ficha muestra los valores guardados con dos decimales y luego redondeados a uno, así que alguna cifra puede diferir en 0,1 de la revisión (p. ej. 29,55 → 29,6 frente a 29,549 → 29,5). No se ha tocado para no cambiar el formato del registro.
 
+## Sesión del 11 dic 2026: base de datos de monturas y tipo de lente (0.10.0)
+
+- Petición del usuario: un módulo de base de datos de monturas con todas sus características, incluida la caja, para no tener que medir la montura sobre la pantalla; y un ajuste para medir solo DIP y alturas (lente no personalizada) o, en lente personalizada, elegir cuáles de panto, galbe y vértice se miden. Reglas que dio: la lente no personalizada solo hace la foto frontal; el galbe se toma de la base de datos si la montura está y lo tiene, y si no se mide sobre la pantalla; si panto o vértice están activos, se hace la foto de perfil y se asiste solo en lo que esté activo.
+- **Base de datos de monturas**: IndexedDB aparte (`dipfx-frames`, almacén `frames`), para no tocar la de personas y medidas. Vista «Monturas» en la cabecera, ficha con validación de rangos, importación y exportación CSV (catálogos de proveedor) y copia de seguridad JSON. En el método montura, la ficha da la escala (A + DBL de caja y ancho exterior); en tarjeta e iris es opcional y sirve para comprobar la foto y guardar la montura con la medida. Montaje, material y plaquetas pasan a la revisión.
+- Decisiones:
+  - La ficha guarda medidas de **caja** (como las marca el fabricante o las da un trazador), no los bordes interiores visibles de la plantilla. Como la distancia entre centros es la misma, la escala no cambia; al guardar desde la plantilla se suma la ranura según el montaje (`frameFromTpl`).
+  - El ± de la escala depende del **origen** de las medidas: el marcado del fabricante es nominal (ISO 12870, ±0,5 mm en A y DBL), así que pesa menos que una medida de trazador.
+  - La medida guarda una **copia** de la ficha: si después se edita la ficha, las medidas antiguas no cambian.
+  - Guardar en la base de datos desde la plantilla es opcional (solo si se escribe marca o modelo), para no llenarla sin querer.
+  - El galbe de la ficha se usa con ±1,5° y se marca «base de datos» en los resultados, el texto copiado, el OMA (`_DIPFX_WRAP_SRC=db`) y el JSON (`wrap.source`).
+- **Tipo de lente**: sustituye a la casilla «Medidas de personalización». Las preferencias antiguas (`pers: true`) se leen como lente personalizada con los tres parámetros; las medidas antiguas con personalización se editan como personalizadas. La barra de pasos cambia según el tipo de lente y la montura elegida.
+- Con solo el panto, la foto de perfil pide tres puntos (sin la lente) y no necesita la escala.
+- Pruebas: 11 pruebas unitarias nuevas (`tests/unit/frames.test.cjs`) y casos nuevos en la e2e (la casilla `#persChk` pasa a `#lensSeg`). Con Node 26 y Playwright 1.66 para Python, usando el Chrome instalado (`CHROME_PATH`, sin `playwright install chromium`): `npm test` 64/64 y e2e «TODO OK», incluida la compatibilidad con datos de versiones anteriores. Antes se comprobaron los flujos a mano en el navegador integrado con el detector simulado (`window.__dipfx.useVision` y `shot`, nuevos con `?e2e`).
+- En Windows, `python3` suele ser el acceso directo de la Microsoft Store: la e2e se lanza con `python tests/e2e/run_e2e.py` en lugar de `npm run test:e2e`.
+
 ## Preguntas abiertas para el usuario
 
 - ¿Hay acceso a equipos de referencia (pupilómetro, centrador digital, trazador de monturas) para crear un banco de fotos reales etiquetadas?

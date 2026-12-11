@@ -116,10 +116,23 @@ Z_caja = f · DNC / DNC_px         (DNC_px entre centros de las cajas: no depend
 
 Se combinan por la inversa de la varianza relativa:
 
-- `σ_ext² = (0,5/W)² + (1,0·ss/W_px)² + (1,5/Z)²`
-- `σ_caja² = (0,5/DNC)² + (0,7·ss/DNC_px)²`
+- `σ_ext² = (σ_W/W)² + (1,0·ss/W_px)² + (1,5/Z)²`
+- `σ_caja² = (σ_DNC/DNC)² + (0,7·ss/DNC_px)²`
 
-Si `|Z_ext − Z_caja|/Z > 2,5·√(σ_ext² + σ_caja²)`, se avisa. A partir de Z, todo sigue como en el método tarjeta (§2 y §5).
+con `σ_W = σ_DNC = 0,5 mm` para la plantilla (`tpl.sdW`, `tpl.sdDnc`). Si `|Z_ext − Z_caja|/Z > 2,5·√(σ_ext² + σ_caja²)`, se avisa. A partir de Z, todo sigue como en el método tarjeta (§2 y §5).
+
+**Montura de la base de datos** (`tplFromFrame`). La ficha guarda medidas de caja (boxing): A y DBL de caja, el ancho exterior W y, si se conoce, la altura exterior H. Como la distancia entre centros no depende de la ranura (`A_caja + DBL_caja = A_visible + DBL_visible`), la ficha da la misma `Z_caja` que la plantilla, sin medir sobre la pantalla:
+
+```
+Aod = Aos = A,  DBL,  W                 (src: 'db')
+σ_DNC = √(σ_A² + σ_DBL²)                 marcado del fabricante: ISO 12870 admite ±0,5 mm en A y DBL → 0,71 mm
+                                         trazador o medida propia: 0,3 mm; plantilla: 0,5 mm   (FRAME_SD)
+σ_W = 1,0 mm (marcado) o 0,5 mm
+```
+
+Al revés (`frameFromTpl`), la plantilla mide los bordes interiores visibles y se pasa a caja sumando la ranura g según el montaje: aro completo `A = A_vis + 2g`, `DBL = DBL_vis − 2g`; nylon y al aire, sin cambio. Después de medir, `frameDbCheck` compara A y B de la foto con los de la ficha y avisa si difieren más de `max(1 mm, 2,5·√(σ_ficha² + σ_foto²))` (σ_ficha 0,2 mm si es de trazador y 0,5 mm si no; σ_foto el ± de A, al menos 0,3 mm).
+
+**Galbe de la base de datos** (`frameWrap`): el mismo para las dos lentes, con σ = 1,5° en el ± (es el de la montura sola, sin poner).
 
 ## 4 ter. Ráfaga apilada
 
@@ -189,7 +202,7 @@ Incertidumbre: ±1 px (× ss) en cada punto, ±0,5 mm en H, y el nivel de la cá
 Suma cuadrática de las perturbaciones (`solveWithUnc`):
 
 - FOV: ±4 % (ficha técnica), ±15 % (estimado), ±3 % (calibrado).
-- Método montura: W ±0,5 mm, DBL ±0,5 mm, bordes exteriores ±0,7 px y su profundidad ±1,5 mm.
+- Método montura: W ±0,5 mm, DBL ±0,5 mm (con la montura de la base de datos, los σ de `FRAME_SD`), bordes exteriores ±0,7 px y su profundidad ±1,5 mm.
 - Centros del iris ±0,4 px; radios ±0,2 px; lados del recuadro ±0,7 px; borde de la tarjeta ±0,7 px.
 - Vértice previo ±2,5 mm; HVID ±0,45 mm (±0,1 si lo introduce el usuario).
 - k ± su desviación típica; curva base ±1,5 D y espesor ±0,5 mm.

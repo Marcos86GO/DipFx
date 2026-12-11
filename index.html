@@ -125,6 +125,10 @@ ol.stepper li.done .n{background:var(--ink);border-color:var(--ink);color:#fff}
 .pitem{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:var(--r)}
 .pitem:hover:not(:disabled){background:var(--acc2);border-color:var(--acc)}
 .pitem .m{color:var(--mut);font-size:14px;font-weight:400}
+.pitem.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--acc2)}
+#frameInfo table.kv{margin-top:12px}
+#frameInfo table.kv td:not(:first-child){font-weight:600}
+#persOpts.off{opacity:.45;pointer-events:none}
 ol.steps{margin:4px 0 12px;padding-left:22px;font-size:15.5px}
 ol.steps li{margin:4px 0}
 .tips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
@@ -307,6 +311,7 @@ body.noscroll{overflow:hidden}
   <div class="brand"><svg class="iot" viewBox="0 0 140.8 83.1" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IOT"><title>IOT · See the difference</title><path d="M13.4 28.5 12.9 28.5 12.8 28.6 12.4 28.7 12.2 28.8 12 28.8 11 29.1 10.6 29.2 10.3 29.3 9 29.6 8.3 29.8 7.9 29.9 7.7 30 6.3 30.3 5.7 30.6 5.2 30.7 4.1 31 3.9 31 3 31.3 2.1 31.5 1.3 32 0.7 32.6 0.3 33.2 0.1 33.8 0.1 34 0 34.1 0 80.8 0.1 80.8 0.2 81.3 0.5 82 1.3 82.7 2.1 83 2.4 83 2.5 83 12.5 83 12.6 83 12.9 83 13.3 82.8 13.9 82.5 14.5 82 14.9 81.1 14.9 80.8 15 80.8 15 30 14.7 29.3 14.2 28.8ZM37.7 24 36.5 24.9 34.9 26.2 32.4 28.7 31.4 29.8 29.9 31.7 28.6 33.5 28.5 33.7 27.6 35.2 26 38.2 26 38.3 25.7 38.8 25.7 39 25.5 39.3 25.5 39.4 25 40.5 25 40.8 24.8 41 24.2 42.9 24.2 43.1 24.1 43.3 24.1 43.5 24 43.8 24 44 23.8 44.2 23.8 44.4 23.7 45 23.7 45.2 23.5 45.5 23.5 45.8 23.4 46.1 23.3 46.7 23.2 47.1 23.1 48.2 23 48.3 23 48.7 23 48.7 22.9 49.8 22.8 49.8 22.8 50.5 22.8 50.5 22.8 51.3 22.7 51.4 22.7 55.3 22.8 55.4 22.8 56.3 22.8 56.3 22.8 57 22.9 57 23 58.1 23 58.2 23 58.5 23.1 58.6 23.1 59 23.2 59 23.3 60.1 23.3 60.2 23.5 61 23.6 61.3 23.6 61.6 23.7 61.7 24 63.1 24.9 66 25 66.2 25.1 66.5 25.2 66.7 25.6 67.8 26.1 68.8 26.1 68.9 27 70.8 27.2 70.9 27.4 71.5 27.5 71.6 28.2 72.8 29 74.1 30.3 75.9 32.5 78.4 34.3 80.3 35.6 81.3 36.5 81.9 37.5 82.4 38.5 82.7 39.3 82.8 39.3 82.9 39.7 82.9 39.8 83 40.4 83 40.5 83 77.7 83 77.8 83 78.9 82.9 79 82.8 79.5 82.8 79.8 82.7 80 82.7 80.5 82.5 81.5 82 82.7 81.3 84.3 79.8 85.4 78.8 87.3 76.6 88.9 74.5 90.1 72.7 90.8 71.5 90.9 71.3 91.1 70.9 91.2 70.8 92.2 68.8 92.2 68.7 92.8 67.3 94 64.2 94 64 94.3 62.9 94.3 62.7 94.6 61.9 94.6 61.7 94.8 61.1 94.9 60.2 95 59.8 95 59.5 95.1 59.4 95.1 59.1 95.2 59 95.3 57.7 95.3 57.6 95.3 57.1 95.4 57 95.5 55.4 95.5 55.3 95.5 51.8 95.5 51.7 95.4 50.1 95.3 50 95.3 49 95.2 48.9 95.2 48.5 95.2 48.5 95.2 48.1 95.1 48 95.1 47.7 95 47.6 95 47.3 94.9 46.9 94.9 46.6 94.8 46.3 94.7 45.7 94.7 45.7 94.6 45.2 94.5 45.1 94.3 44.2 94.2 43.9 94.2 43.5 93 40.2 92.7 39.5 92.6 39.1 92.3 38.7 92.3 38.5 91.5 36.7 91.3 36.6 91 35.9 90.9 35.8 90.7 35.3 90 34.1 88.8 32.4 87.7 30.9 85.9 28.8 83.8 26.7 82.3 25.4 80.5 24 79.8 23.8 79.3 23.8 78.5 24.1 78.2 24.3 77.9 24.7 74.8 30.7 74.2 32.4 74.2 32.7 74 33.3 74 34.2 73.9 34.2 73.9 36.6 74 36.7 74 37.5 74.1 37.6 74.1 37.8 74.2 37.9 74.2 38.2 74.2 38.2 74.3 38.9 74.9 40.5 75.6 41.8 76.8 43.7 77.8 45.8 78.6 48.2 78.6 48.3 78.8 49.2 79 50 79 50.1 79.1 50.8 79.2 50.9 79.2 52.1 79.3 52.2 79.3 54.9 79.2 55 79.2 56.2 79.1 56.2 79 57 79 57 79 57.3 78.9 57.3 78.9 57.6 78.8 57.7 78.8 57.9 78.8 58 78.6 58.9 78.4 59.3 78.4 59.5 78.2 60.3 78 60.5 78 60.8 77.7 61.4 77.7 61.5 77 62.8 76.9 63 76.3 64.2 75.5 65.3 74.3 66.8 72 69 70.7 70 69 71.1 67.2 72 67 72 66.2 72.4 65.7 72.5 65.5 72.7 65.2 72.7 64.3 73 64.1 73 63.5 73.2 63.3 73.2 63.2 73.3 63 73.3 62.9 73.3 62.7 73.3 62.6 73.4 61.3 73.5 61.3 73.6 59.5 73.7 59.5 73.7 57.4 73.7 57.3 73.6 56.3 73.5 56.2 73.5 55.2 73.3 54.8 73.2 54.6 73.2 54.5 73.2 53.8 73 51.9 72.4 50.7 71.8 50.6 71.8 48.4 70.7 47 69.7 45.7 68.6 43.7 66.5 42.7 65.3 42 64.2 41.5 63.3 41.3 63.2 40.2 60.7 39.7 59 39.7 58.8 39.3 57.8 39.3 57.2 39.2 57.2 39.2 56.5 39.1 56.4 39 55.4 39 55.3 39 54.5 38.9 54.5 39 51.7 39 51.6 39 51.1 39.1 51 39.1 50.6 39.2 50.5 39.2 49.8 39.3 49.8 39.3 49.2 39.4 49.2 39.6 48.2 39.7 48 39.7 47.8 40.5 45.5 41.2 44.1 41.3 44 41.5 43.5 42.1 42.6 43.2 41.1 44.2 39.8 45.5 38.6 46.7 37.6 48.5 36.3 50.9 35 53.5 34.1 53.7 34.1 54.7 33.8 55 33.8 55.3 33.7 56 33.6 56 33.5 56.9 33.5 57 33.4 57.6 33.4 57.7 33.3 59.7 33.3 59.7 33.2 60.5 33.2 60.6 33.1 60.8 33.1 60.9 33 61.8 32.8 63.4 32.3 64.5 31.7 65.2 31.3 65.3 31.2 66.8 30.1 68 28.8 68.7 27.8 69.3 26.9 72.1 21.5 72.1 21.3 72.2 21.2 72.2 20.5 72.1 20.4 72.1 20.2 71.8 19.7 71.4 19.3 71 19 70 18.7 69.8 18.7 69.4 18.5 68.8 18.4 68.5 18.3 68.3 18.3 67.5 18 67.3 18 66.7 17.8 65.8 17.7 65.8 17.7 65.5 17.7 65.4 17.6 65.1 17.6 64.7 17.5 64.3 17.5 64.2 17.4 63.8 17.4 63.8 17.3 63.3 17.3 63.3 17.3 62.1 17.2 62 17.2 61.2 17.2 61.1 17.1 57.2 17.1 57.1 17.2 55.5 17.2 55.5 17.3 55 17.3 54.9 17.3 53.6 17.5 53.5 17.5 52.5 17.7 52.4 17.7 51.5 17.8 51.2 18 51 18 50.9 18 49.5 18.3 48.8 18.6 48.6 18.6 46 19.5 44.8 20 44.7 20 44.2 20.3 44.1 20.3 42.2 21.2 42 21.3 41.5 21.6 41.3 21.7 40.9 21.9 39.7 22.7ZM105.3 2.7 104.6 3.2 104 3.7 103.6 4.5 103.4 5 103.4 5.3 103.3 5.4 103.3 63.3 103.4 63.3 103.5 64.8 103.5 64.9 103.5 65.3 103.6 65.4 103.6 65.8 103.7 66.2 103.7 66.5 103.8 66.5 103.8 67 103.9 67.1 104 67.8 104.2 68 104.2 68.2 104.8 70.2 106 72.5 107 74.1 108.4 76 110.1 77.7 111.3 78.7 113 79.9 113.9 80.4 114 80.5 115.5 81.3 115.7 81.3 116.9 81.8 118.3 82.3 118.5 82.3 118.7 82.4 119.2 82.5 119.8 82.7 120.1 82.7 120.2 82.7 121.4 82.8 121.5 82.9 123.2 83 123.3 83 138.7 83 138.8 83 139.3 82.9 139.8 82.7 140.5 81.9 140.8 81.2 140.8 80.5 140.5 79.8 140.5 79.6 140.4 79.3 140.4 79.2 140.3 78.9 140.3 78.7 140.1 78.3 140.1 78.1 140 77.8 140 77.7 139.8 77.4 139.8 77.2 139.7 77 139.7 76.8 139.5 76.3 139.5 76.2 139.4 75.9 139.2 74.8 139 74.4 139 74.2 138.8 74 138.6 72.9 138.4 72.5 138.4 72.3 138.3 72 138 71 137.8 70.5 137.8 70.3 137.5 69.6 136.7 68.8 135.8 68.3 135.2 68.1 123.8 68.1 123.7 68 123 68 122.9 68 122.2 67.8 121.3 67.5 120.6 67 119.7 66.2 118.9 65.1 118.5 64 118.4 63.5 118.3 63.4 118.3 62.9 118.3 62.8 118.3 43.1 118.3 43 126.9 43 127 43 127.3 43 128.2 42.6 128.4 42.4 128.8 42 129.2 41.1 129.2 40.1 128.8 39 128.8 38.8 128.7 38.5 128.7 38.3 128.5 38.1 128.5 37.9 128.4 37.7 128.4 37.5 128.3 37.2 128 36.2 127.8 35.7 127.8 35.5 127.7 35.3 127.7 35.1 127.6 34.8 127.6 34.7 127.5 34.4 127.5 34.2 127.3 34 127.3 33.8 127.2 33.5 127 32.5 126.8 32 126.8 31.8 126.7 31.6 126.4 30.5 126.2 29.8 125.7 29.1 125.3 28.7 125 28.5 124.5 28.2 124 28.1 123.5 28.1 123.4 28 118.3 28 118.3 28 118.3 2.5 118 1.7 117.7 1.2 117 0.5 116.3 0.2 116.2 0.2 115.8 0 115 0Z"/></svg><span class="bdiv" aria-hidden="true"></span><span class="prod"><b>Dip<span>Fx</span></b><span class="sub">Medidas de centrado con la cámara</span></span></div>
   <nav>
     <button class="nav" data-view="people" type="button">Personas</button>
+    <button class="nav" data-view="frames" type="button">Monturas</button>
     <button class="nav" data-view="settings" type="button">Ajustes</button>
     <button class="pri" id="newMeasureBtn" type="button">+ Nueva medida</button>
   </nav>
@@ -343,6 +348,26 @@ body.noscroll{overflow:hidden}
   <div class="actions" style="border:none"><span class="sp"></span><button class="danger" id="personDelBtn" type="button">Borrar persona y sus medidas</button></div>
 </section>
 
+<!-- ===== BASE DE DATOS DE MONTURAS ===== -->
+<section class="view hidden" id="viewFrames">
+  <div class="viewHead"><h1>Monturas</h1><span class="sp"></span>
+    <input id="framesSearch" type="search" placeholder="Buscar por marca, modelo, color o referencia" style="min-width:240px">
+    <button class="pri" id="frameAddBtn" type="button">+ Nueva montura</button></div>
+  <p class="lead">Con la montura en la base de datos no hace falta medirla sobre la pantalla: su calibre y su puente dan la escala de la foto y, si lo tiene, su galbe se usa directamente.</p>
+  <div class="card" style="padding:6px 10px">
+    <div class="scrollx"><table class="list" id="framesTable"><thead><tr><th>Marca y modelo</th><th class="opt">Color</th><th class="num">Calibre</th><th class="num opt">B</th><th class="num opt">ED</th><th class="num">Galbe</th><th class="opt">Montaje</th></tr></thead><tbody></tbody></table></div>
+    <div class="empty hidden" id="framesEmpty"><b>Aún no hay monturas en la base de datos</b>Añade las monturas que usas o importa el catálogo de tu proveedor en CSV. También puedes guardar una montura al medirla sobre la pantalla.</div>
+  </div>
+  <div class="card">
+    <h2>Importar y exportar</h2>
+    <p class="note">Un archivo CSV con una fila por montura, separado por «;» o «,». Columnas que se reconocen: Marca, Modelo, Color, Referencia, A, DBL, B, ED, Ancho exterior, Altura exterior, Varilla, Montaje, Material, Plaquetas, Galbe, Curva base, Origen y Notas (también en inglés: Brand, Model, Eye size, Bridge…), o una columna «Medida» con el marcado (52□18-145). Si la montura ya existe (misma referencia, o misma marca, modelo, color y calibre), se actualiza.</p>
+    <div class="row"><label class="f">Importar monturas (CSV)<input type="file" id="framesImport" accept=".csv,text/csv,text/plain"></label></div>
+    <div class="row"><button id="framesExport" type="button">Exportar monturas (CSV)</button><button id="framesTemplate" type="button">Descargar plantilla CSV</button><span class="sp" style="flex:1 1 auto"></span><button class="danger" id="framesWipe" type="button">Borrar todas las monturas</button></div>
+    <div id="framesMsg"></div>
+  </div>
+  <p class="privacy">La base de datos de monturas se guarda solo en este navegador y entra en la copia de seguridad (Ajustes → Datos).</p>
+</section>
+
 <!-- ===== MEDIDA GUARDADA ===== -->
 <section class="view hidden" id="viewRecord">
   <div class="recBar" id="recordBar">
@@ -376,7 +401,26 @@ body.noscroll{overflow:hidden}
         <button type="button" data-who="operator"><b>Otra persona (óptico)</b><span>Con una tablet o un móvil, usando la cámara trasera</span></button>
       </div>
     </div>
+    <div class="whoBox">
+      <div class="k">Tipo de lente</div>
+      <div class="seg" id="lensSegStep">
+        <button type="button" data-lens="standard"><b>No personalizada</b><span>Solo DIP y alturas pupilares, con la foto frontal</span></button>
+        <button type="button" data-lens="custom"><b>Personalizada</b><span id="lensStepSel">Además, panto, galbe y vértice</span></button>
+      </div>
+    </div>
     <div class="actions"><button class="link" id="personSkip" type="button">Medir sin asignar ahora (se elige al guardar)</button><span class="sp"></span><span class="note" id="methodNote"></span></div>
+  </div>
+
+  <!-- Paso: montura de la base de datos (si no está, se mide sobre la pantalla en el método montura) -->
+  <div class="card hidden" id="framePanel">
+    <div class="tplKicker" id="frameKicker">Montura</div>
+    <h2>¿Qué montura lleva?</h2>
+    <p class="lead" id="frameLead"></p>
+    <div class="row" style="margin-top:0"><input id="frameSearch" type="search" placeholder="Buscar por marca, modelo, color o referencia" style="flex:1 1 260px"><button id="frameNewBtn" type="button">+ Nueva montura</button></div>
+    <div class="plist" id="frameList"></div>
+    <div id="frameInfo"></div>
+    <div id="frameMsg"></div>
+    <div class="actions"><button id="frameBack" type="button">← Atrás</button><button class="link" id="frameMeasureBtn" type="button">No está: medirla sobre la pantalla</button><button class="link" id="frameNoneBtn" type="button">Continuar sin elegir montura</button><span class="sp"></span><button class="pri big" id="frameOk" type="button" disabled>Siguiente →</button></div>
   </div>
 
   <!-- Paso: montura (en ordenador ocupa toda la pantalla, con la plantilla pegada al borde inferior) -->
@@ -414,6 +458,15 @@ body.noscroll{overflow:hidden}
           <label class="f tplIn">A lente izquierda · OI (mm)<input id="tAos" type="number" step="0.1"></label>
         </div>
       </details>
+      <details id="tplSaveDb">
+        <summary>Guardar esta montura en la base de datos (así no habrá que volver a medirla)</summary>
+        <div class="row">
+          <label class="f">Marca<input id="tSaveBrand" type="text" autocomplete="off"></label>
+          <label class="f">Modelo<input id="tSaveModel" type="text" autocomplete="off"></label>
+          <label class="f">Color<input id="tSaveColor" type="text" autocomplete="off"></label>
+        </div>
+        <div class="note" style="margin-top:6px">Si escribes la marca o el modelo, al pulsar «Siguiente» se guardan el ancho exterior, el calibre y el puente (con cada lente marcada), el tipo, el material y las plaquetas. Si después se mide el galbe, también.</div>
+      </details>
       <div id="tplWarn"></div>
       <div id="tplMsg"></div>
       <div class="actions"><button id="tplCancel" type="button">← Atrás</button><span class="sp"></span><span class="tplVals" id="tplVals"></span><button class="pri big" id="tplOk" type="button">Siguiente: la foto →</button></div>
@@ -434,6 +487,7 @@ body.noscroll{overflow:hidden}
         <li><span class="n">2</span><span>Lleva cada punto al <b>extremo de cada lente</b> en el borde del frente: <b>temporal</b> (junto a la bisagra) y <b>nasal</b> (junto al puente).</span></li>
         <li><span class="n">3</span><span>Míralos de frente, con un ojo cerrado. El galbe es un ángulo: <b>no depende de la calibración</b> de la pantalla.</span></li>
       </ol>
+      <div class="row hidden" id="wrapSaveRow"><label class="chk"><input type="checkbox" id="wrapSaveDb" checked> <span id="wrapSaveLbl">Guardar el galbe en la ficha de la montura (base de datos)</span></label></div>
       <div id="wrapMsg"></div>
       <div class="actions"><button id="wrapBack" type="button">← Atrás</button><button class="link" id="wrapSkip" type="button">Omitir este paso</button><span class="sp"></span><span class="tplVals" id="wrapVals"></span><button class="pri big" id="wrapOk" type="button">Siguiente →</button></div>
     </div>
@@ -443,7 +497,7 @@ body.noscroll{overflow:hidden}
   <!-- Paso: foto de perfil (personalización): preparación; la captura usa la capa de la foto -->
   <div class="card hidden" id="profPanel">
     <h2>Foto de perfil</h2>
-    <p class="lead">Para medir el ángulo pantoscópico y la distancia al vértice, con las gafas puestas.</p>
+    <p class="lead" id="profLead">Para medir el ángulo pantoscópico y la distancia al vértice, con las gafas puestas.</p>
     <ol class="tplSteps" id="profSteps"></ol>
     <div id="profMsg"></div>
     <div class="actions"><button id="profBack" type="button">← Atrás</button><button class="link" id="profSkip" type="button">Omitir este paso</button><span class="sp"></span><button class="pri big" id="profStart" type="button">Empezar la foto de perfil</button></div>
@@ -519,9 +573,9 @@ body.noscroll{overflow:hidden}
     </div>
     <details id="persWrap" open><summary>Personalización: panto, vértice y galbe</summary>
       <div class="row">
-        <label class="f">Altura exterior de la montura (mm)<input id="pfH" type="number" step="0.1"></label>
-        <label class="f">Galbe OD (°)<input id="wOd" type="number" step="0.1"></label>
-        <label class="f">Galbe OI (°)<input id="wOs" type="number" step="0.1"></label>
+        <label class="f" id="pfHWrap">Altura exterior de la montura (mm)<input id="pfH" type="number" step="0.1"></label>
+        <label class="f" id="wOdWrap">Galbe OD (°)<input id="wOd" type="number" step="0.1"></label>
+        <label class="f" id="wOsWrap">Galbe OI (°)<input id="wOs" type="number" step="0.1"></label>
       </div>
       <div class="note" id="persNote" style="margin-top:6px"></div>
     </details>
@@ -622,9 +676,18 @@ body.noscroll{overflow:hidden}
       </details>
     </div>
     <div class="card">
-      <h2>Medidas de personalización</h2>
-      <p class="note">Para lentes freeform personalizadas: <b>ángulo pantoscópico</b> y <b>distancia al vértice</b> con una foto de perfil, y <b>galbe</b> con una plantilla. Añaden dos pasos a cada medida, que se pueden omitir.</p>
-      <div class="row"><label class="chk"><input type="checkbox" id="persChk"> Medir panto, vértice y galbe</label></div>
+      <h2>Tipo de lente</h2>
+      <p class="note">Decide qué se mide en cada medida. También se puede cambiar en el primer paso de la medida.</p>
+      <div class="seg" id="lensSeg" style="margin-top:8px">
+        <button type="button" data-lens="standard"><b>No personalizada</b><span>Solo DIP y alturas pupilares, con la foto frontal</span></button>
+        <button type="button" data-lens="custom"><b>Personalizada (freeform)</b><span>Además, los parámetros de posición de uso que elijas</span></button>
+      </div>
+      <div id="persOpts" style="margin-top:12px">
+        <div class="row" style="margin-top:0"><label class="chk"><input type="checkbox" id="persPantoChk" checked> Ángulo pantoscópico</label></div>
+        <div class="row" style="margin-top:6px"><label class="chk"><input type="checkbox" id="persWrapChk" checked> Galbe</label></div>
+        <div class="row" style="margin-top:6px"><label class="chk"><input type="checkbox" id="persBvdChk" checked> Distancia al vértice (BVD)</label></div>
+      </div>
+      <p class="note" id="lensNote"></p>
     </div>
     <div class="card">
       <h2>Idioma · Language</h2>
@@ -730,6 +793,40 @@ body.noscroll{overflow:hidden}
   <div class="tplNums" id="valGrid" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
   <div class="row"><label class="f">Montura<input id="valFrame" type="text"></label><label class="f">Notas<input id="valNotes" type="text"></label></div>
   <div class="actions"><button id="valCancel" type="button">Cancelar</button><span class="sp"></span><button class="pri" id="valOk" type="button">Guardar cambios</button></div>
+</div></div>
+
+<!-- ===== MODAL: montura de la base de datos ===== -->
+<div class="modal hidden" id="frameModal"><div class="modalBox">
+  <h2 id="fmTitle">Nueva montura</h2>
+  <div class="row">
+    <label class="f">Marca<input id="fmBrand" type="text" autocomplete="off"></label>
+    <label class="f">Modelo<input id="fmModel" type="text" autocomplete="off"></label>
+    <label class="f">Color o acabado<input id="fmColor" type="text" autocomplete="off"></label>
+    <label class="f">Referencia (código, EAN)<input id="fmRef" type="text" autocomplete="off"></label>
+  </div>
+  <h3>Medidas de caja (boxing), en mm</h3>
+  <div class="tplNums">
+    <label class="f">Calibre A<input id="fmA" type="number" step="0.1"></label>
+    <label class="f">Puente DBL<input id="fmDBL" type="number" step="0.1"></label>
+    <label class="f">Altura B<input id="fmB" type="number" step="0.1"></label>
+    <label class="f">Diámetro efectivo ED<input id="fmED" type="number" step="0.1"></label>
+    <label class="f">Ancho exterior del frente<input id="fmW" type="number" step="0.1"></label>
+    <label class="f">Altura exterior del frente<input id="fmH" type="number" step="0.1"></label>
+    <label class="f">Largo de varilla<input id="fmTemple" type="number" step="1"></label>
+    <label class="f">Origen de las medidas<select id="fmSrc"><option value="nominal">Fabricante (marcado, ±0,5 mm)</option><option value="traced">Trazador o medida propia</option><option value="template">Plantilla en la pantalla</option></select></label>
+  </div>
+  <h3>Tipo y forma</h3>
+  <div class="tplNums">
+    <label class="f">Tipo de montaje<select id="fmMount"><option value="">No indicado</option><option value="full">Aro completo</option><option value="nylor">Ranurado (nylon)</option><option value="rimless">Al aire (taladrado)</option></select></label>
+    <label class="f">Material<select id="fmMat"><option value="">No indicado</option><option value="acetate">Pasta (acetato)</option><option value="tr90">Inyectado (TR90 / nylon)</option><option value="metal">Metal</option><option value="titanium">Titanio</option><option value="mixed">Mixta (pasta y metal)</option></select></label>
+    <label class="f">Plaquetas<select id="fmPads"><option value="">No indicado</option><option value="yes">Con plaquetas</option><option value="no">Sin plaquetas</option></select></label>
+    <label class="f">Galbe (°)<input id="fmWrap" type="number" step="0.1"></label>
+    <label class="f">Curva base de la montura (D)<input id="fmCurve" type="number" step="0.25"></label>
+  </div>
+  <div class="row"><label class="f">Notas<input id="fmNotes" type="text" autocomplete="off"></label></div>
+  <p class="note" style="margin-top:10px">El calibre A y el puente DBL dan la escala de la foto en el método montura: con ellos no hace falta medir la montura sobre la pantalla. El ancho exterior del frente, a la altura del centro de las lentes, añade una segunda referencia. La altura exterior del frente da la escala de la foto de perfil. Si la lente es personalizada y se pide el galbe, el de la ficha se usa sin medirlo.</p>
+  <div id="fmMsg"></div>
+  <div class="actions"><button class="danger hidden" id="fmDel" type="button">Borrar esta montura</button><button id="fmCancel" type="button">Cancelar</button><span class="sp"></span><button class="pri" id="fmSave" type="button">Guardar</button></div>
 </div></div>
 
 <!-- ===== MODAL: persona ===== -->
@@ -1314,10 +1411,11 @@ function frameScaleZ(cap, tpl, p = {}) {
       const dnc = dncMm || dncPx * tpl.W / wPx, userOff = p.outerOff !== '' && p.outerOff != null && isFinite(+p.outerOff);
       const off = userOff ? +p.outerOff : Math.max(0, (tpl.W - dnc) / 2) * Math.sin(Math.abs(+p.wrap || 0) * DEG);
       const z = f * tpl.W / wPx - off;
-      est.push({ k: 'outer', z, rel: Math.hypot(0.5 / tpl.W, 1.0 * ss / wPx, 1.5 / z), off, wPx });
+      est.push({ k: 'outer', z, rel: Math.hypot((tpl.sdW > 0 ? tpl.sdW : 0.5) / tpl.W, 1.0 * ss / wPx, 1.5 / z), off, wPx });
     }
   }
-  if (dncMm && dncPx > 0) { const z = f * dncMm / dncPx; est.push({ k: 'box', z, rel: Math.hypot(0.5 / dncMm, 0.7 * ss / dncPx), dncPx, dncMm }); }
+  // σ de las medidas: 0,5 mm en la plantilla; la base de datos de monturas da la suya según su origen (sdW, sdDnc)
+  if (dncMm && dncPx > 0) { const z = f * dncMm / dncPx; est.push({ k: 'box', z, rel: Math.hypot((tpl.sdDnc > 0 ? tpl.sdDnc : 0.5) / dncMm, 0.7 * ss / dncPx), dncPx, dncMm }); }
   if (!est.length) return null;
   let sw = 0, sz = 0;
   for (const e of est) { const w = 1 / e.rel ** 2; sw += w; sz += w * e.z; }
@@ -1568,8 +1666,8 @@ function solveWithUnc(M, p, sf) {
   if (M.mode === 'card') mod(() => { }, { ...p, cardOffset: (+p.cardOffset || 0) + 1.5 });
   else if (M.mode === 'frame') {
     const t = p.tpl || {};
-    if (t.W > 0) mod(() => { }, { ...p, tpl: { ...t, W: t.W + 0.5 } });
-    if (tplDNC(t)) mod(() => { }, { ...p, tpl: { ...t, DBL: t.DBL + 0.5 } });
+    if (t.W > 0) mod(() => { }, { ...p, tpl: { ...t, W: t.W + (t.sdW > 0 ? t.sdW : 0.5) } });
+    if (tplDNC(t)) mod(() => { }, { ...p, tpl: { ...t, DBL: t.DBL + (t.sdDnc > 0 ? t.sdDnc : 0.5) } });
     if (base.scale && base.scale.outer) mod(() => { }, { ...p, outerOff: base.scale.outer.off + 1.5 });
   } else {
     const hvSd = p.hvidUser ? 0.1 : 0.45;
@@ -1679,12 +1777,16 @@ function buildRecord(R, u, p, meta = {}) {
   const rx = e => ({ s: +p.rx[e].s || 0, c: +p.rx[e].c || 0, a: +p.rx[e].a || 0 });
   const t = p.tpl || {}, tpl = {};
   for (const k of ['W', 'Aod', 'Aos', 'DBL']) if (t[k] > 0) tpl[k] = r2(t[k]);
+  if (Object.keys(tpl).length && t.src) tpl.src = t.src;   // 'db': medidas de la base de datos de monturas (si no, la plantilla)
   return {
     id: meta.id, personId: meta.personId ?? null, date: meta.date || new Date().toISOString(), method: R.mode,
     frameName: meta.frameName || '', notes: meta.notes || '',
     values, unc, frame, mounting: R.mounting || null, material: meta.material || null, pads: meta.pads ?? null,
     vertexMeasured: !!R.vertexMeasured, flags: (R.flags || []).slice(), flagsEn: (R.flagsEn || []).slice(),
-    pers: meta.pers || null,   // personalización: {panto, pantoSd, bvd, bvdSd, wrapOd, wrapOs}
+    pers: meta.pers || null,   // personalización: {panto, pantoSd, bvd, bvdSd, wrapOd, wrapOs, wrapSrc}
+    // tipo de lente ('standard': no personalizada; 'custom': personalizada, con los parámetros elegidos) y montura de la base de datos
+    lensType: meta.lensType || null, persSel: meta.persSel || null,
+    frameId: (meta.frameDb && meta.frameDb.id) || null, frameDb: meta.frameDb || null,
     params: {
       rx: { od: rx('od'), os: rx('os') }, index: +p.index || 1.5, vertex: r2(+p.vertex), wrap: +p.wrap || 0, panto: +p.panto || 0,
       groove: +p.groove || 0, nearDist: +p.nearDist || 400, tpl: Object.keys(tpl).length ? tpl : null, hvid: p.hvidUser ? { od: r2(+p.hvid.od), os: r2(+p.hvid.os) } : null,
@@ -1738,11 +1840,239 @@ function recordsToCSV(people, measures, lang = 'es') {
     [H('ED OD', 'ED OD'), Fr('od', 'ED')], [H('ED OI', 'ED OS'), Fr('os', 'ED')], [H('Montaje', 'Mounting'), m => m.mounting || ''], ['Material', m => (en ? MATERIAL_LABEL_EN : MATERIAL_LABEL)[m.material] || ''], [H('Plaquetas', 'Nose pads'), m => m.pads == null ? '' : m.pads ? H('sí', 'yes') : 'no'],
     [H('Esf OD', 'Sph OD'), Rx('od', 's')], [H('Cil OD', 'Cyl OD'), Rx('od', 'c')], [H('Eje OD', 'Axis OD'), Rx('od', 'a')], [H('Esf OI', 'Sph OS'), Rx('os', 's')], [H('Cil OI', 'Cyl OS'), Rx('os', 'c')], [H('Eje OI', 'Axis OS'), Rx('os', 'a')],
     [H('Vértice', 'Vertex'), V('vertex')], [H('Pantoscópico', 'Pantoscopic tilt'), Pe('panto')], [H('Galbe OD', 'Wrap OD'), Pe('wrapOd')], [H('Galbe OI', 'Wrap OS'), Pe('wrapOs')],
+    [H('Tipo de lente', 'Lens type'), m => m.lensType === 'standard' ? H('no personalizada', 'standard') : m.lensType === 'custom' ? H('personalizada', 'personalised') : ''],
     [H('Notas', 'Notes'), m => m.notes || ''],
   ];
   const rows = measures.slice().sort((a, b) => ((byId.get(a.personId) || {}).name || '').localeCompare((byId.get(b.personId) || {}).name || '', 'es') || (a.date < b.date ? -1 : 1));
   const sep = en ? ',' : ';';
   return [cols.map(c => csvCell(c[0], lang)).join(sep), ...rows.map(m => cols.map(c => csvCell(c[1](m), lang)).join(sep))].join('\r\n');
+}
+// ---------- Base de datos de monturas (catálogo) ----------
+// Una montura: {id, brand, model, color, ref, A, B, DBL, ED, W, H, temple, mount, mat, pads, wrap, curve, src, notes}.
+//  · A, B, DBL y ED: medidas de caja (boxing) de la lente montada, en mm, como en el marcado de la varilla (52□18).
+//  · W: ancho exterior del frente a la altura del centro de las lentes (segunda referencia de escala del método montura).
+//  · H: altura exterior del frente (escala de la foto de perfil). temple: largo de la varilla.
+//  · mount: 'full' | 'nylor' | 'rimless'; mat: 'acetate' | 'tr90' | 'metal' | 'titanium' | 'mixed'; pads: true | false | null.
+//  · wrap: galbe de la montura (°); curve: curva base de la montura (D).
+//  · src: origen de las medidas. 'nominal': marcado o catálogo del fabricante (ISO 12870 admite ±0,5 mm en A y DBL);
+//    'traced': trazador o medida propia precisa; 'template': medida en la plantilla de la pantalla.
+const FRAME_NUM = { A: [25, 80], B: [15, 70], DBL: [8, 32], ED: [30, 95], W: [80, 200], H: [20, 80], temple: [100, 175], wrap: [-15, 40], curve: [0, 12] };
+const FRAME_TXT = ['brand', 'model', 'color', 'ref', 'notes'];
+const FRAME_MOUNTS = ['full', 'nylor', 'rimless'], FRAME_MATS = ['acetate', 'tr90', 'metal', 'titanium', 'mixed'], FRAME_SRCS = ['nominal', 'traced', 'template'];
+// σ (mm) de la distancia entre centros (A + DBL) y del ancho exterior según el origen. Nominal: ±0,5 en A y en DBL → 0,71.
+// El ancho de catálogo no está normalizado (a veces incluye las bisagras): se le da menos peso.
+const FRAME_SD = { nominal: { dnc: 0.71, W: 1.0 }, traced: { dnc: 0.3, W: 0.5 }, template: { dnc: 0.5, W: 0.5 } };
+const normTxt = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Número escrito a mano o en un CSV: admite coma decimal y unidades al final (mm, °, D)
+function numIn(v) {
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  const s = String(v).trim().replace(/\s+/g, '').replace(/(mm|°|º|deg|grados|dpt|d)$/i, '').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : null;
+}
+// Textos libres (español o inglés) → códigos
+function frameMountCode(v) {
+  const s = normTxt(v); if (!s) return null;
+  if (FRAME_MOUNTS.includes(s)) return s;
+  if (/semi|ranur|nylo|groov|half|supra/.test(s)) return 'nylor';
+  if (/aire|rimless|taladr|drill|sin aro|3 ?piez|3 ?piece/.test(s)) return 'rimless';
+  if (/aro|full|complet|cerrad/.test(s)) return 'full';
+  return null;
+}
+function frameMatCode(v) {
+  const s = normTxt(v); if (!s) return null;
+  if (FRAME_MATS.includes(s)) return s;
+  if (/mixt|combi|mix|y metal|and metal/.test(s)) return 'mixed';
+  if (/tit/.test(s)) return 'titanium';
+  if (/tr ?90|inyect|nylon|inject|ultem|grilamid|poliamid|polyamid/.test(s)) return 'tr90';
+  if (/acet|pasta|plast|zyl|celul/.test(s)) return 'acetate';
+  if (/metal|acero|steel|monel|alumin|inox/.test(s)) return 'metal';
+  return null;
+}
+function framePadsCode(v) {
+  if (v === true || v === false) return v;
+  const s = normTxt(v); if (!s) return null;
+  if (/^(si|s|yes|y|1|true)$/.test(s) || /^(con|with)\b/.test(s)) return true;
+  if (/^(no|n|0|false)$/.test(s) || /^(sin|without)\b/.test(s)) return false;
+  return null;
+}
+function frameSrcCode(v) {
+  const s = normTxt(v); if (!s) return null;
+  if (FRAME_SRCS.includes(s)) return s;
+  if (/traz|trac/.test(s)) return 'traced';
+  if (/plantil|templ|pantall|screen/.test(s)) return 'template';
+  if (/fabric|nominal|marc|manuf|catal/.test(s)) return 'nominal';
+  return null;
+}
+// Limpia una montura: textos recortados, números en su rango (si no, se descartan y se anotan en bad), códigos.
+// Devuelve {f: null} si no tiene ni marca ni modelo.
+function normFrame(o) {
+  const f = {}, bad = [];
+  if (!o || typeof o !== 'object') return { f: null, bad };
+  if (typeof o.id === 'string' && o.id) f.id = o.id;
+  for (const k of FRAME_TXT) f[k] = o[k] == null ? '' : String(o[k]).replace(/\s+/g, ' ').trim().slice(0, k === 'notes' ? 500 : 120);
+  for (const k in FRAME_NUM) {
+    const raw = o[k], v = numIn(raw);
+    if (v == null) { f[k] = null; if (raw != null && String(raw).trim() !== '') bad.push(k); continue; }
+    const [a, b] = FRAME_NUM[k];
+    if (v < a || v > b) { f[k] = null; bad.push(k); } else f[k] = Math.round(v * 100) / 100;
+  }
+  if (f.W && f.A && f.DBL && 2 * f.A + f.DBL >= f.W) { f.W = null; bad.push('W'); }   // el ancho exterior no puede ser menor que A + DBL + A
+  for (const [k, fn] of [['mount', frameMountCode], ['mat', frameMatCode], ['pads', framePadsCode], ['src', frameSrcCode]]) {
+    f[k] = fn(o[k]);
+    if (f[k] == null && o[k] != null && o[k] !== '' && typeof o[k] !== 'boolean') bad.push(k);
+  }
+  if (typeof o.created === 'string') f.created = o.created;
+  if (typeof o.updated === 'string') f.updated = o.updated;
+  return { f: f.brand || f.model ? f : null, bad };
+}
+const mm1 = v => String(Math.round(v * 10) / 10);
+// Marcado de la montura: «52□18»
+function frameSize(f) { return f && f.A > 0 && f.DBL > 0 ? `${mm1(f.A)}□${mm1(f.DBL)}` : ''; }
+// «Marca Modelo · color · 52□18»
+function frameLabel(f) { if (!f) return ''; return [[f.brand, f.model].filter(Boolean).join(' '), f.color, frameSize(f)].filter(Boolean).join(' · '); }
+// Medidas de escala del método montura a partir de una montura de la base de datos (lo mismo que da la plantilla).
+// A y DBL son de caja: su suma (distancia entre centros) es la misma que la de los bordes interiores visibles.
+function tplFromFrame(f) {
+  if (!f) return null;
+  const sd = FRAME_SD[f.src] || FRAME_SD.nominal, t = {};
+  if (f.A > 0 && f.DBL > 0) { t.Aod = f.A; t.Aos = f.A; t.DBL = f.DBL; t.sdDnc = sd.dnc; }
+  if (f.W > 0) { t.W = f.W; t.sdW = sd.W; }
+  if (!t.DBL && !t.W) return null;
+  t.src = 'db';
+  return t;
+}
+// Medidas de la plantilla (bordes interiores visibles del aro) → medidas de caja para la base de datos. En aro completo
+// la lente entra 'g' mm en la ranura o el bisel por cada lado (A + 2g, DBL − 2g); en ranurado y al aire, los lados nasal
+// y temporal de la lente se ven. 'auto' (sin saber el tipo) se trata como aro completo, igual que el cálculo.
+function frameFromTpl(t, type, g = 0.5) {
+  const out = { src: 'template' };
+  if (t && t.W > 0) out.W = r2(t.W);
+  if (t && t.Aod > 0 && t.Aos > 0 && t.DBL > 0) {
+    const e = type === 'nylor' || type === 'rimless' ? 0 : g;
+    out.A = r2((t.Aod + t.Aos) / 2 + 2 * e); out.DBL = r2(t.DBL - 2 * e);
+  }
+  return out;
+}
+// Galbe de la base de datos, en el formato de la plantilla del galbe
+function frameWrap(f) { return f && f.wrap != null && isFinite(f.wrap) ? { od: f.wrap, os: f.wrap, mean: f.wrap, src: 'db' } : null; }
+function frameKey(f) { return [f.brand, f.model, f.color].map(normTxt).join('|') + '|' + (f.A || '') + '|' + (f.DBL || ''); }
+// Une monturas importadas con las que ya hay: si coincide la referencia, o la marca, el modelo, el color y el calibre,
+// se actualizan los campos que traen valor (se conserva el id); si no, se añaden. Las filas repetidas se funden.
+function mergeFrames(existing, incoming) {
+  const byKey = new Map(), byRef = new Map(), add = [], upd = new Map();
+  const index = f => { byKey.set(frameKey(f), f); if (f.ref) byRef.set(normTxt(f.ref), f); };
+  for (const f of existing) index(f);
+  for (const g of incoming) {
+    const old = (g.ref && byRef.get(normTxt(g.ref))) || byKey.get(frameKey(g));
+    if (!old) { const n = { ...g }; add.push(n); index(n); continue; }
+    const tgt = old.id ? (upd.get(old.id) || { ...old }) : old;
+    for (const k of Object.keys(g)) {
+      if (k === 'id' || g[k] == null || g[k] === '') continue;
+      if ((k === 'brand' || k === 'model' || k === 'color') && normTxt(tgt[k]) === normTxt(g[k])) continue;   // se conserva cómo estaba escrito
+      tgt[k] = g[k];
+    }
+    if (old.id) { upd.set(old.id, tgt); index(tgt); }
+  }
+  return { add, update: [...upd.values()] };
+}
+// CSV genérico: separador «;», «,» o tabulador (el que más aparece en la cabecera), comillas dobles y CR LF
+function parseCSV(text) {
+  let s = String(text == null ? '' : text); if (s.charCodeAt(0) === 0xfeff) s = s.slice(1);
+  const head = s.split(/\r?\n/)[0].replace(/"[^"]*"/g, ''), cnt = c => head.split(c).length - 1;
+  const sep = [',', '\t'].reduce((a, c) => cnt(c) > cnt(a) ? c : a, ';');
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) { if (ch === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; continue; }
+    if (ch === '"' && cell === '') q = true;
+    else if (ch === sep) { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && s[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return { sep, rows: rows.filter(r => r.some(c => c.trim() !== '')) };
+}
+// Cabeceras reconocidas (sin tildes, mayúsculas, espacios ni unidades entre paréntesis)
+const FRAME_COLS = {
+  brand: ['marca', 'brand', 'fabricante', 'manufacturer', 'make', 'marque'],
+  model: ['modelo', 'model', 'nombre', 'name', 'modele'],
+  color: ['color', 'colour', 'acabado', 'finish', 'codigodecolor', 'colorcode'],
+  ref: ['referencia', 'ref', 'reference', 'codigo', 'code', 'sku', 'ean', 'upc', 'gtin', 'barcode', 'codigodebarras'],
+  size: ['medida', 'medidas', 'tamano', 'talla', 'size', 'marcado', 'marking'],
+  A: ['a', 'calibre', 'eyesize', 'lenswidth', 'ancholente', 'anchodelente', 'hbox', 'boxa', 'eye'],
+  DBL: ['dbl', 'puente', 'bridge', 'bridgesize'],
+  B: ['b', 'altura', 'alturalente', 'alturadelente', 'lensheight', 'height', 'vbox', 'boxb'],
+  ED: ['ed', 'diametroefectivo', 'effectivediameter', 'fed'],
+  W: ['anchoexterior', 'anchoexteriordelfrente', 'anchodelfrente', 'ancho', 'anchototal', 'outerwidth', 'framewidth', 'frontwidth', 'totalwidth', 'width', 'w'],
+  H: ['alturaexterior', 'alturaexteriordelfrente', 'alturadelfrente', 'outerheight', 'frontheight', 'frameheight', 'h'],
+  temple: ['varilla', 'largodevarilla', 'largovarilla', 'longituddevarilla', 'patilla', 'temple', 'templelength', 'arm', 'armlength'],
+  mount: ['montaje', 'tipodemontaje', 'tipo', 'mounting', 'rimtype', 'frametype', 'type', 'rim'],
+  mat: ['material', 'materiales', 'materials'],
+  pads: ['plaquetas', 'plaqueta', 'pads', 'nosepads'],
+  wrap: ['galbe', 'wrap', 'wrapangle', 'faceform', 'faceformangle', 'ztilt'],
+  curve: ['curvabase', 'curva', 'curvadelamontura', 'framecurve', 'basecurve', 'fcrv', 'curve'],
+  src: ['origen', 'origendelasmedidas', 'source'],
+  notes: ['notas', 'nota', 'notes', 'observaciones', 'comentarios', 'comments'],
+};
+function frameColFor(h) {
+  const k = normTxt(String(h).replace(/\(.*?\)|\[.*?\]/g, '')).replace(/ /g, '');
+  for (const key of [k, k.replace(/(mm|grados|deg|dioptrias|d)$/, '')]) for (const c in FRAME_COLS) if (FRAME_COLS[c].includes(key)) return c;
+  return null;
+}
+// «52□18-145», «52-18-145», «52/18» → {A, DBL, temple}
+function parseFrameSize(v) {
+  const m = String(v == null ? '' : v).match(/(\d{2}(?:[.,]\d)?)\s*(?:□|☐|▢|x|×|-|\/|\s)\s*(\d{1,2}(?:[.,]\d)?)(?:\s*(?:-|\/|\s)\s*(\d{3}))?/i);
+  return m ? { A: numIn(m[1]), DBL: numIn(m[2]), temple: m[3] ? numIn(m[3]) : null } : null;
+}
+// Catálogo en CSV → monturas limpias. skipped: filas sin marca ni modelo; bad: valores descartados; unknown: columnas no reconocidas.
+function framesFromCSV(text) {
+  const { sep, rows } = parseCSV(text), cols = {}, unknown = [], frames = [];
+  let skipped = 0, bad = 0;
+  if (!rows.length) return { frames, skipped, bad, cols, unknown, sep };
+  rows[0].forEach((h, i) => { const k = frameColFor(h); if (k && cols[k] == null) cols[k] = i; else if (!k && h.trim()) unknown.push(h.trim()); });
+  for (const r of rows.slice(1)) {
+    const o = {}; for (const k in cols) o[k] = r[cols[k]];
+    const sz = cols.size != null ? parseFrameSize(o.size) : null; delete o.size;
+    if (sz) { if (o.A == null || o.A === '') o.A = sz.A; if (o.DBL == null || o.DBL === '') o.DBL = sz.DBL; if (sz.temple && (o.temple == null || o.temple === '')) o.temple = sz.temple; }
+    const { f, bad: b } = normFrame(o);
+    if (!f) { skipped++; continue; }
+    bad += b.length; frames.push(f);
+  }
+  return { frames, skipped, bad, cols, unknown, sep };
+}
+const FRAME_ENUM_OUT = {
+  es: { mount: { full: 'aro completo', nylor: 'ranurado', rimless: 'al aire' }, mat: { acetate: 'pasta', tr90: 'inyectado', metal: 'metal', titanium: 'titanio', mixed: 'mixta' }, src: { nominal: 'fabricante', traced: 'trazador', template: 'plantilla' } },
+  en: { mount: { full: 'full rim', nylor: 'semi-rimless', rimless: 'rimless' }, mat: { acetate: 'acetate', tr90: 'TR90', metal: 'metal', titanium: 'titanium', mixed: 'combination' }, src: { nominal: 'nominal', traced: 'traced', template: 'template' } },
+};
+// Base de datos de monturas → CSV (se vuelve a leer con framesFromCSV)
+function framesToCSV(frames, lang = 'es') {
+  const en = lang === 'en', E = FRAME_ENUM_OUT[en ? 'en' : 'es'], sep = en ? ',' : ';';
+  const cols = [
+    ['brand', 'Marca', 'Brand'], ['model', 'Modelo', 'Model'], ['color', 'Color', 'Colour'], ['ref', 'Referencia', 'Reference'],
+    ['A', 'A', 'A'], ['DBL', 'DBL', 'DBL'], ['B', 'B', 'B'], ['ED', 'ED', 'ED'], ['W', 'Ancho exterior', 'Outer width'], ['H', 'Altura exterior', 'Outer height'], ['temple', 'Varilla', 'Temple'],
+    ['mount', 'Montaje', 'Mounting'], ['mat', 'Material', 'Material'], ['pads', 'Plaquetas', 'Nose pads'], ['wrap', 'Galbe', 'Wrap'], ['curve', 'Curva base', 'Frame curve'], ['src', 'Origen', 'Source'], ['notes', 'Notas', 'Notes'],
+  ];
+  const val = (f, k) => k === 'pads' ? (f.pads == null ? '' : f.pads ? (en ? 'yes' : 'sí') : 'no') : E[k] ? (E[k][f[k]] || '') : f[k];
+  const rows = frames.slice().sort((a, b) => frameLabel(a).localeCompare(frameLabel(b), 'es'));
+  return [cols.map(c => csvCell(en ? c[2] : c[1], lang)).join(sep), ...rows.map(f => cols.map(c => csvCell(val(f, c[0]), lang)).join(sep))].join('\r\n');
+}
+// Montura medida en la foto frente a la de la base de datos: avisa si A o B difieren más de lo esperable
+// (σ de la base de datos según su origen y σ de la medida en la foto). Devuelve [{es, en}].
+function frameDbCheck(F, f, u = {}) {
+  const out = [];
+  if (!F || !f || !F.od || !F.os) return out;
+  const sdDb = f.src === 'traced' ? 0.2 : 0.5, sdM = Math.max(0.3, u.A_od || 0, u.A_os || 0), tol = Math.max(1, 2.5 * Math.hypot(sdDb, sdM));
+  const c = v => v.toFixed(1).replace('.', ',');
+  for (const k of ['A', 'B']) {
+    if (!(f[k] > 0) || !isFinite(F.od[k]) || !isFinite(F.os[k])) continue;
+    const m = (F.od[k] + F.os[k]) / 2;
+    if (Math.abs(m - f[k]) <= tol) continue;
+    out.push(k === 'A'
+      ? { es: `El calibre A medido en la foto (${c(m)} mm) no coincide con el de la base de datos (${c(f[k])} mm): revisa los lados nasal y temporal de los recuadros magenta o la ficha de la montura.`, en: `The eye size A measured in the photo (${m.toFixed(1)} mm) does not match the frame database (${f[k].toFixed(1)} mm): check the nasal and temporal sides of the magenta boxes or the frame record.` }
+      : { es: `La altura B medida en la foto (${c(m)} mm) no coincide con la de la base de datos (${c(f[k])} mm): revisa los lados superior e inferior de los recuadros magenta (las alturas pupilares dependen del inferior).`, en: `The lens height B measured in the photo (${m.toFixed(1)} mm) does not match the frame database (${f[k].toFixed(1)} mm): check the top and bottom sides of the magenta boxes (the pupil heights depend on the bottom one).` });
+  }
+  return out;
 }
 // ---------- Exportación de una medida: OMA (DCS de The Vision Council) y JSON ----------
 // OMA: líneas ETIQUETA=valor, ojo derecho;ojo izquierdo, terminadas en CR LF. Se usan etiquetas DCS conocidas
@@ -1769,12 +2099,17 @@ function recordToOMA(rec, person = {}, o = {}) {
   if (bvd != null) add('BVD', pair(bvd, bvd));
   if (Pz.panto != null) add('PANTO', pair(Pz.panto, Pz.panto, 1));
   if (Pz.wrapOd != null) add('ZTILT', pair(Pz.wrapOd, Pz.wrapOs, 1));
+  const Fd = rec.frameDb;   // montura de la base de datos: curva de la montura (FCRV) y su identificación
+  if (Fd && Fd.curve != null) add('FCRV', pair(Fd.curve, Fd.curve));
   add('_DIPFX_PD', omaNum(V.pdFar)); add('_DIPFX_NEARPD', omaNum(V.pdNear));
+  add('_DIPFX_LENS', rec.lensType);
+  if (Pz.wrapSrc) add('_DIPFX_WRAP_SRC', Pz.wrapSrc);
   if (rec.unc) { add('_DIPFX_UNC_PD', omaNum(rec.unc.pdFar)); add('_DIPFX_UNC_IPD', pair(rec.unc.monoOD, rec.unc.monoOS)); add('_DIPFX_UNC_SEGHT', pair(rec.unc.hOD, rec.unc.hOS)); }
   add('_DIPFX_METHOD', rec.method); add('_DIPFX_DATE', rec.date ? String(rec.date).slice(0, 19) : null);
   if (person.ref) add('_DIPFX_REF', omaTxt(person.ref));
   if (o.withName && person.name) add('_DIPFX_NAME', omaTxt(person.name));
   if (rec.frameName) add('_DIPFX_FRAME', omaTxt(rec.frameName));
+  if (Fd) { add('_DIPFX_FRAME_BRAND', omaTxt(Fd.brand)); add('_DIPFX_FRAME_MODEL', omaTxt(Fd.model)); add('_DIPFX_FRAME_COLOR', omaTxt(Fd.color)); add('_DIPFX_FRAME_REF', omaTxt(Fd.ref)); }
   add('_DIPFX_MOUNT', rec.mounting); add('_DIPFX_MATERIAL', rec.material);
   if (rec.pads != null) add('_DIPFX_PADS', rec.pads ? 1 : 0);
   return out.join('\r\n') + '\r\n';
@@ -1783,9 +2118,11 @@ function recordToOMA(rec, person = {}, o = {}) {
 function recordToJSON(rec, person = {}) {
   const V = rec.values || {}, U = rec.unc || {}, F = rec.frame, Pz = rec.pers || {}, pr = rec.params || {};
   const val = (v, sd) => v == null ? null : sd == null ? v : { value: v, sd };
+  const Fd = rec.frameDb, cat = Fd ? Object.fromEntries(['id', 'brand', 'model', 'color', 'ref', 'A', 'B', 'DBL', 'ED', 'W', 'H', 'temple', 'mount', 'mat', 'pads', 'wrap', 'curve', 'src'].map(k => [k, Fd[k] ?? null])) : null;
   return {
     format: 'dipfx-measurement', version: 1, units: { length: 'mm', angle: 'deg' },
     person: { name: person.name || '', ref: person.ref || '' }, date: rec.date, editedAt: rec.editedAt || null, method: rec.method,
+    lensType: rec.lensType || null, personalisation: rec.persSel || null,
     centration: {
       pdFar: val(V.pdFar, U.pdFar), monoOD: val(V.monoOD, U.monoOD), monoOS: val(V.monoOS, U.monoOS),
       heightOD: val(V.hOD, U.hOD), heightOS: val(V.hOS, U.hOS), pdNear: V.pdNear ?? null, monoNearOD: V.monoNearOD ?? null, monoNearOS: V.monoNearOS ?? null, nearDistance: pr.nearDist ?? null,
@@ -1793,11 +2130,13 @@ function recordToJSON(rec, person = {}) {
     frame: {
       name: rec.frameName || '', mounting: rec.mounting || null, material: rec.material || null, pads: rec.pads ?? null,
       boxing: F ? { od: { A: F.od.A, B: F.od.B, ED: F.od.ED }, os: { A: F.os.A, B: F.os.B, ED: F.os.ED } } : null, DBL: V.DBL ?? null, DNC: V.DNC ?? null,
+      catalog: cat,   // ficha de la base de datos de monturas (A, B, DBL, ED de caja; W, H ancho y altura exteriores; wrap °; curve D)
     },
     positionOfWear: {
       vertex: Pz.bvd != null ? { value: Pz.bvd, sd: Pz.bvdSd, measured: true } : { value: V.vertex ?? null, measured: !!rec.vertexMeasured },
       pantoscopicTilt: Pz.panto != null ? { value: Pz.panto, sd: Pz.pantoSd, measured: true } : { value: pr.panto ?? null, measured: false },
-      wrap: Pz.wrapOd != null ? { od: Pz.wrapOd, os: Pz.wrapOs, measured: true } : { od: pr.wrap ?? null, os: pr.wrap ?? null, measured: false },
+      // galbe: medido en la plantilla ('template') o tomado de la base de datos de monturas ('db')
+      wrap: Pz.wrapOd != null ? { od: Pz.wrapOd, os: Pz.wrapOs, measured: Pz.wrapSrc !== 'db', source: Pz.wrapSrc || 'template' } : { od: pr.wrap ?? null, os: pr.wrap ?? null, measured: false },
     },
     prescription: pr.rx || null, lensIndex: pr.index ?? null, camera: rec.camera || null, notes: rec.notes || '', flags: rec.flags || [],
   };
@@ -1807,7 +2146,9 @@ function normalizeImport(o) {
   if (!o || typeof o !== 'object' || o.app !== 'dipfx' || !Array.isArray(o.people) || !Array.isArray(o.measures)) return { ok: false, error: 'El archivo no es una copia de seguridad de DipFx.' };
   const people = o.people.filter(q => q && typeof q.id === 'string' && typeof q.name === 'string' && q.name.trim());
   const measures = o.measures.filter(m => m && typeof m.id === 'string' && typeof m.personId === 'string' && m.values && typeof m.values === 'object');
-  return { ok: true, people, measures, skipped: o.people.length - people.length + o.measures.length - measures.length };
+  // base de datos de monturas (copias desde la 0.10; las anteriores no la traen)
+  const fr = Array.isArray(o.frames) ? o.frames : [], frames = fr.map(x => x && typeof x.id === 'string' && x.id ? normFrame(x).f : null).filter(Boolean);
+  return { ok: true, people, measures, frames, skipped: o.people.length - people.length + o.measures.length - measures.length + fr.length - frames.length };
 }
 // ---------- Registro de actividad (diagnóstico) ----------
 // Cada entrada: {t: ISO, lvl: 'info'|'warn'|'error', ev: nombre del evento, msg: texto breve}. Sin nombres de personas ni fotos.
@@ -1839,7 +2180,7 @@ function logToText(entries, meta = {}) {
 // Idioma de la interfaz: Lg('texto en español', 'English text')
 let LANG = 'es';
 const Lg = (es, en) => LANG === 'en' ? en : es;
-const APP_VERSION = '0.9.2';
+const APP_VERSION = '0.10.0';
 // Registro de actividad: en localStorage 'dipapp.log' (últimas LOG_MAX entradas). Se descarga en Ajustes → Registro de actividad.
 const LOG_KEY = 'dipapp.log';
 let LOGS = [];
@@ -1871,7 +2212,10 @@ for (const k of ['error', 'warn']) { const orig = console[k].bind(console); cons
 window.addEventListener('pagehide', () => { logEvt('info', 'app.close', ''); logSave(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') logSave(); });
 const FAST = /[?&]e2e\b/.test(location.search);   // pruebas e2e: acorta las esperas de la guía por voz
-if (FAST) window.__dipfx = { get lastRes() { return lastRes; }, get M() { return M; }, get wiz() { return wiz; } };
+// Depuración (?e2e): estado de la medida y, para probar en un navegador sin Playwright, un detector facial sustituto
+if (FAST) window.__dipfx = { get lastRes() { return lastRes; }, get M() { return M; }, get wiz() { return wiz; }, get S() { return S; }, get frames() { return framesCache; },
+  useVision(m) { FaceLandmarker = m.FaceLandmarker; FilesetResolver = m.FilesetResolver; fileset = fileset || {}; },
+  shot(cv, kind = 'G') { if (live.running) stopCamera(); return onCaptured(cv, null, kind, null); } };   // una imagen como si fuera la foto de la cámara
 const $ = id => document.getElementById(id);
 const MP_VER = '1.2.3';
 const MP_BASE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}`;
@@ -1904,7 +2248,10 @@ const S = {
   tpl: null,   // medidas de la montura en la plantilla {W, Aod, Aos, DBL} (mm)
   who: 'selfie',   // quién hace la foto: 'selfie' (la propia persona) u 'operator' (el óptico, con la cámara trasera)
   devRoll: null, camManual: false,
-  pers: false,     // medidas de personalización (foto de perfil y plantilla del galbe)
+  // Tipo de lente (Ajustes): 'standard' (no personalizada: solo la foto frontal, DIP y alturas) o 'custom'
+  // (personalizada: además, los parámetros marcados en persSel: panto y BVD con la foto de perfil, galbe con la
+  // base de datos de monturas o, si no está, con la plantilla de la pantalla)
+  lens: 'standard', persSel: { panto: true, wrap: true, bvd: true },
 };
 const BURST_N = 8;     // fotogramas por ráfaga
 const STACK_UP = 2;    // remuestreo del promedio en la zona de las gafas
@@ -2172,7 +2519,10 @@ function openTpl() {
   const full = tplDesktop();
   $('tplPanel').classList.toggle('full', full); document.body.classList.toggle('noscroll', full);
   $('tplFs').classList.toggle('hidden', !full || !document.documentElement.requestFullscreen);
-  $('tplKicker').textContent = `${Lg('Paso', 'Step')} ${wizSteps().indexOf('frame') + 1} ${Lg('de', 'of')} ${wizSteps().length} · ${Lg('Montura', 'Frame')}`;
+  $('tplKicker').textContent = stepKicker('frame', 'Montura', 'Frame');
+  // montura de la base de datos sin medidas de escala: se mide aquí y se completa su ficha
+  const fd = wiz.frameDb;
+  if (fd) { $('tSaveBrand').value = fd.brand || ''; $('tSaveModel').value = fd.model || ''; $('tSaveColor').value = fd.color || ''; $('tplSaveDb').open = true; }
   if (full) fsEnter();
   tplInnerUI(); tplWarn(); tplLayout(); tplDraw(); tplToInputs();
 }
@@ -2358,8 +2708,8 @@ function setupTplEvents() {
     if (!$('tplPanel').classList.contains('hidden')) { tplWarn(); tplLayout(); tplDraw(); }
     if (!$('livePanel').classList.contains('hidden') && S.who === 'selfie') placeGuide();
   });
-  $('tplCancel').addEventListener('click', () => showStep('person'));
-  $('tplOk').addEventListener('click', () => {
+  $('tplCancel').addEventListener('click', () => { if (framesCache.length) openFramePick(); else { showStep('person'); renderStepPerson(); } });
+  $('tplOk').addEventListener('click', async () => {
     const t = tplValues(), err = [];
     if (!(t.W >= 80 && t.W <= 180)) err.push(Lg('El ancho exterior debe estar entre 80 y 180 mm.', 'The outer width must be between 80 and 180 mm.'));
     if (t.DBL != null) {
@@ -2374,8 +2724,33 @@ function setupTplEvents() {
     tplSave();
     // tipo, material y plaquetas: pasan a la revisión como elección manual
     $('mountSel').value = mountingFrom($('tMount').value, $('tMat').value); $('matSel').value = $('tMat').value; $('padSel').value = $('tPads').value;
+    wiz.frameVia = 'tpl'; wiz.dbTpl = null;
+    await tplSaveToDb();
     afterFrame();
   });
+}
+// Guarda en la base de datos la montura medida en la plantilla (si se escribió la marca o el modelo). Si la medida ya
+// usaba una montura de la base de datos sin medidas de escala, o se vuelve a la plantilla, se actualiza esa misma ficha.
+async function tplSaveToDb() {
+  const brand = $('tSaveBrand').value.trim(), model = $('tSaveModel').value.trim(), color = $('tSaveColor').value.trim();
+  if (!brand && !model) return;
+  const base = framesCache.find(f => f.id === wiz.tplSavedId) || (wiz.frameDb && framesCache.find(f => f.id === wiz.frameDb.id)) || null;
+  const type = $('tMount').value, mat = $('tMat').value, pads = $('tPads').value;
+  const meas = frameFromTpl(S.tpl, type, parseFloat($('pGroove').value) || 0.5);
+  const o = { ...(base || {}), brand, model, color, ...meas,
+    mount: type !== 'auto' ? type : base ? base.mount : null, mat: mat || (base ? base.mat : null),
+    pads: pads === 'yes' ? true : pads === 'no' ? false : base ? base.pads : null };
+  const { f } = normFrame(o);
+  if (!f) return;
+  if (!base && framesCache.some(x => frameKey(x) === frameKey(f))) { toast(Lg('Ya hay una montura igual en la base de datos: no se ha duplicado.', 'The same frame is already in the database: it was not duplicated.')); return; }
+  try {
+    const saved = await saveFrame(f);
+    const prev = wiz.frameDb ? frameLabel(wiz.frameDb) : '';
+    if (!$('saveFrameName').value || $('saveFrameName').value === prev) $('saveFrameName').value = frameLabel(saved);
+    wiz.tplSavedId = saved.id; wiz.frameDb = JSON.parse(JSON.stringify(saved)); wiz.frameSel = saved.id;
+    logEvt('info', 'frame.save', { from: 'template', isNew: !base, A: saved.A, DBL: saved.DBL, W: saved.W });
+    toast(base ? Lg('Ficha de la montura actualizada', 'Frame record updated') : Lg('Montura guardada en la base de datos', 'Frame saved to the database'));
+  } catch (e) { logEvt('error', 'frame.save', e); toast(Lg('No se pudo guardar la montura en la base de datos', 'The frame could not be saved to the database')); }
 }
 
 // ---------- Posición de la cámara respecto a la pantalla (por orientación del dispositivo) ----------
@@ -2432,7 +2807,11 @@ function openWrap() {
   $('wrapPanel').classList.toggle('full', full); document.body.classList.toggle('noscroll', full);
   $('wrapFs').classList.toggle('hidden', !full || !document.documentElement.requestFullscreen);
   if (full) fsEnter();
-  $('wrapKicker').textContent = `${Lg('Paso', 'Step')} ${wizSteps().indexOf('wrap') + 1} ${Lg('de', 'of')} ${wizSteps().length} · ${Lg('Galbe', 'Wrap')}`;
+  $('wrapKicker').textContent = stepKicker('wrap', 'Galbe', 'Wrap');
+  // si la medida usa una montura de la base de datos (sin galbe), se ofrece guardarlo en su ficha
+  const fd = wiz.frameDb && wiz.frameDb.id;
+  $('wrapSaveRow').classList.toggle('hidden', !fd);
+  if (fd) $('wrapSaveLbl').textContent = Lg(`Guardar el galbe en la ficha de la montura (${frameLabel(wiz.frameDb)})`, `Save the wrap angle in the frame record (${frameLabel(wiz.frameDb)})`);
   $('wrapStep1').innerHTML = tplDesktop()
     ? Lg('Apoya el <b>borde inferior del frente</b> contra la pantalla, sobre la plantilla, con las varillas hacia ti descansando en el teclado. Verás la montura desde arriba; la lente derecha queda a tu derecha.', 'Rest the <b>bottom edge of the front</b> against the screen, on the template, with the temples towards you resting on the keyboard. You will see the frame from above; the right lens is on your right.')
     : Lg('Pon la tablet <b>plana sobre la mesa</b> y apoya la montura sobre ella por el <b>borde inferior del frente</b>, con las varillas hacia ti. La lente derecha queda a tu derecha.', 'Lay the tablet <b>flat on the table</b> and stand the frame on it on the <b>bottom edge of the front</b>, with the temples towards you. The right lens is on your right.');
@@ -2499,12 +2878,18 @@ function setupWrapEvents() {
     ev.preventDefault(); const st = ev.shiftKey ? 5 : 1; wr.pts[wr.sel] = { x: wr.pts[wr.sel].x + d[0] * st, y: wr.pts[wr.sel].y + d[1] * st }; wrapDraw();
   });
   $('wrapFs').addEventListener('click', () => { if (document.fullscreenElement) fsExit(); else fsEnter(); });
-  $('wrapBack').addEventListener('click', () => { if (S.mode === 'frame') openTpl(); else { showStep('person'); renderStepPerson(); } });
+  $('wrapBack').addEventListener('click', backToFrame);
   $('wrapSkip').addEventListener('click', () => { wiz.wrap = null; startCamera(); });
-  $('wrapOk').addEventListener('click', () => {
+  $('wrapOk').addEventListener('click', async () => {
     const w = wrapFromPoints(wr.pts);
     if (!w || !isFinite(w.mean) || Math.abs(w.od) > 30 || Math.abs(w.os) > 30) { $('wrapMsg').innerHTML = `<div class="errbox">${Lg('Revisa los puntos: el galbe sale fuera de lo razonable (±30°).', 'Check the points: the wrap angle is out of range (±30°).')}</div>`; return; }
     wiz.wrap = { od: r2(w.od), os: r2(w.os), mean: r2(w.mean) };
+    // galbe en la ficha de la montura de la base de datos (la media de las dos lentes, redondeada a 0,5°)
+    const base = wiz.frameDb && framesCache.find(f => f.id === wiz.frameDb.id);
+    if (base && !$('wrapSaveRow').classList.contains('hidden') && $('wrapSaveDb').checked) {
+      try { await saveFrame({ ...base, wrap: Math.round(w.mean * 2) / 2 }); logEvt('info', 'frame.save', { from: 'wrap', wrap: w.mean }); toast(Lg('Galbe guardado en la ficha de la montura', 'Wrap angle saved in the frame record')); }
+      catch (e) { logEvt('error', 'frame.save', e); }
+    }
     startCamera();
   });
 }
@@ -2524,6 +2909,11 @@ function openProfile() {
     Lg('Mira al frente, a un punto lejano, con la cabeza en su postura natural. <b>Una voz te guiará</b> y hará la foto: no hace falta mirar la pantalla.', 'Look straight ahead at a distant point, with your head in its natural posture. <b>A voice will guide you</b> and take the photo: you do not need to look at the screen.'),
   ];
   $('profSteps').innerHTML = items.map((t, i) => `<li><span class="n">${i + 1}</span><span>${t}</span></li>`).join('');
+  // la foto de perfil se hace si se mide el panto o el vértice: la entradilla dice para qué
+  const pp = persOn('panto'), pb = persOn('bvd');
+  $('profLead').textContent = pp && pb ? Lg('Para medir el ángulo pantoscópico y la distancia al vértice, con las gafas puestas.', 'To measure the pantoscopic tilt and the back vertex distance, with the glasses on.')
+    : pb ? Lg('Para medir la distancia al vértice, con las gafas puestas.', 'To measure the back vertex distance, with the glasses on.')
+    : Lg('Para medir el ángulo pantoscópico, con las gafas puestas.', 'To measure the pantoscopic tilt, with the glasses on.');
   $('profStart').textContent = tab ? Lg('Abrir la cámara trasera', 'Open the rear camera') : Lg('Empezar: la voz te guiará', 'Start: the voice will guide you');
 }
 const wait = ms => new Promise(r => setTimeout(r, FAST ? ms * 0.12 : ms));
@@ -2610,7 +3000,10 @@ async function profShot() {
   speech.say(Lg('Foto de perfil hecha.', 'Profile photo taken.'), true, true);
   const f = focalFromDfov(S.fov.dfov, S.fov.ref, W, H), k = f / 500, cx = (W - 1) / 2, cy = (H - 1) / 2, tl = Math.sin(8 * DEG);
   const T = { x: cx + 14 * k, y: cy - 22 * k }, B = { x: T.x - 44 * k * tl, y: T.y + 44 * k * Math.cos(8 * DEG) }, Pp = { x: (T.x + B.x) / 2 - 2 * k, y: cy };
-  const cap = { id: 'P', cv: best.cv, W, H, f, ss: 1, pose: null, notes: [], alerts: [Lg('Marca los cuatro puntos: borde superior y borde inferior del frente de la montura (por fuera), vértice de la córnea y cara posterior de la lente delante de la córnea.', 'Place the four points: top and bottom outer edges of the frame front, the corneal apex, and the back surface of the lens in front of the cornea.')],
+  // panto: el frente (arriba y abajo) y la córnea, que indica hacia dónde mira la cara; el vértice añade la lente
+  const alert = persOn('bvd') ? Lg('Marca los cuatro puntos: borde superior y borde inferior del frente de la montura (por fuera), vértice de la córnea y cara posterior de la lente delante de la córnea.', 'Place the four points: top and bottom outer edges of the frame front, the corneal apex, and the back surface of the lens in front of the cornea.')
+    : Lg('Marca los tres puntos: borde superior y borde inferior del frente de la montura (por fuera) y vértice de la córnea (indica hacia dónde mira la cara).', 'Place the three points: top and bottom outer edges of the frame front and the corneal apex (it tells which way the face looks).');
+  const cap = { id: 'P', cv: best.cv, W, H, f, ss: 1, pose: null, notes: [], alerts: [alert],
     prof: { T, B, C: { x: Pp.x - 12 * k, y: cy }, P: Pp } };
   M.caps = M.caps.filter(c => c.id !== 'P'); M.caps.push(cap); wiz.profDone = true;
   live.capturing = false;
@@ -3043,7 +3436,7 @@ async function onCaptured(cv, pose, kind, burst) {
   if (!cap) return;
   if (S.mode !== 'iris') M.caps = M.caps.filter(c => c.id === 'P').concat([cap]); else { M.caps = M.caps.filter(c => c.id !== 'G'); M.caps.push(cap); }
   fillTplMeas();
-  if (S.pers && !wiz.profDone) openProfile(); else showMeasure('G');
+  if (needProfile() && !wiz.profDone) openProfile(); else showMeasure('G');
 }
 // Si cambia la foto sin gafas, la escala de la montura en la foto con gafas debe recalcularse
 async function reanalyzeG() {
@@ -3173,43 +3566,76 @@ function params() {
     hvid: { od: hvOd === '' ? (hvOs === '' ? 11.7 : hvOs) : hvOd, os: hvOs === '' ? (hvOd === '' ? 11.7 : hvOd) : hvOs },
     hvidUser: hvOd !== '' || hvOs !== '',
     mounting: $('mountSel').value,
-    tpl: { W: n('mW'), Aod: n('mAod'), Aos: n('mAos'), DBL: n('mDBL') }, vertexSd: 2.5, pantoSd: 0, wrapSd: 0,
+    tpl: tplParams(), vertexSd: 2.5, pantoSd: 0, wrapSd: 0,
     outerOff: readNum('pOuterOff'),
   };
 }
-// Personalización: galbe de la plantilla y panto y vértice de la foto de perfil. Sustituyen a los parámetros a mano.
+// Medidas de escala del método montura en el panel (editables). Si siguen siendo las de la montura de la base de datos,
+// conservan su origen y su σ (FRAME_SD); si se cambian, cuentan como medidas a mano (σ 0,5 mm).
+function tplParams() {
+  const n = id => parseFloat($(id).value), t = { W: n('mW'), Aod: n('mAod'), Aos: n('mAos'), DBL: n('mDBL') }, d = wiz.dbTpl;
+  if (d) {
+    const same = k => (d[k] > 0 ? Math.abs(t[k] - d[k]) < 0.051 : !(t[k] > 0));
+    if (d.sdW && same('W')) t.sdW = d.sdW;
+    if (d.sdDnc && same('Aod') && same('Aos') && same('DBL')) t.sdDnc = d.sdDnc;
+    if (t.sdW || t.sdDnc) t.src = 'db';
+  }
+  return t;
+}
+// Personalización, según el tipo de lente y los parámetros elegidos. Sustituye a los parámetros a mano:
+//  · galbe: el escrito aquí, el de la plantilla o el de la montura de la base de datos (wrapSrc 'manual' | 'template' | 'db');
+//  · panto y vértice: de la foto de perfil. El panto no necesita escala; el vértice usa la altura exterior del frente
+//    (la escrita, la de la base de datos o, si no, la de la foto frontal, que es una proyección).
 function applyPersonalization(p) {
-  const out = {}, notes = [];
-  const wOd = readNum('wOd'), wOs = readNum('wOs');
-  const wo = wOd !== '' ? wOd : wiz.wrap ? wiz.wrap.od : null, ws = wOs !== '' ? wOs : wiz.wrap ? wiz.wrap.os : null;
-  if (wo != null && ws != null && isFinite(wo) && isFinite(ws)) {
-    out.wrapOd = r2(wo); out.wrapOs = r2(ws); p.wrap = (wo + ws) / 2; p.wrapSd = 1;
-    $('wOd').placeholder = fmt(wo); $('wOs').placeholder = fmt(ws);
-  }
-  const P = M.caps.find(c => c.id === 'P'), G = M.caps.find(c => c.id === 'G');
-  if (P) {
-    const Hu = readNum('pfH');
-    let H = Hu, projected = false;
-    if (Hu === '') {   // altura exterior de la foto frontal, con la escala del plano de la lente
-      const R0 = G ? solveAll(M, p) : null, s = R0 && R0.G ? R0.G.s : null;
-      H = frontalOuterHeight(G, s); projected = true;
-      $('pfH').placeholder = H ? `${fmt(H)} (${Lg('auto', 'auto')})` : Lg('mídela', 'measure it');
+  const out = {}, notes = [], wantW = persOn('wrap'), wantP = persOn('panto'), wantB = persOn('bvd');
+  const P = M.caps.find(c => c.id === 'P'), G = M.caps.find(c => c.id === 'G'), fd = wiz.frameDb;
+  if (wantW) {
+    const wOd = readNum('wOd'), wOs = readNum('wOs'), base = wiz.wrap || frameWrap(fd);
+    const wo = wOd !== '' ? wOd : base ? base.od : null, ws = wOs !== '' ? wOs : base ? base.os : null;
+    if (wo != null && ws != null && isFinite(wo) && isFinite(ws)) {
+      const src = wOd !== '' || wOs !== '' ? 'manual' : wiz.wrap ? 'template' : 'db';
+      out.wrapOd = r2(wo); out.wrapOs = r2(ws); out.wrapSrc = src; p.wrap = (wo + ws) / 2; p.wrapSd = src === 'db' ? 1.5 : 1;
     }
-    const r = H > 0 ? profileMeasure(P.prof, H, { ss: P.ss, projected, rollSd: S.isMobile ? 1.5 : 2.5 }) : null;
-    if (r && isFinite(r.panto) && isFinite(r.bvd) && r.bvd > 3 && r.bvd < 30 && Math.abs(r.panto) < 30) {
-      Object.assign(out, { panto: r2(r.panto), pantoSd: r2(r.sdPanto), bvd: r2(r.bvd), bvdSd: r2(r.sdBvd), H: r2(H), Hauto: projected });
-      p.panto = r.panto; p.pantoSd = r.sdPanto; p.vertex = r.bvd; p.vertexSd = Math.max(0.5, r.sdBvd);
-    } else notes.push(Lg('No se pudo calcular el perfil: revisa los cuatro puntos y la altura exterior de la montura.', 'The profile could not be computed: check the four points and the outer height of the frame.'));
+    $('wOd').placeholder = base ? fmt(base.od) : ''; $('wOs').placeholder = base ? fmt(base.os) : '';
   }
-  const has = out.panto != null || out.wrapOd != null;
+  if (P && (wantP || wantB)) {
+    let H = null, projected = false, Hsrc = null;
+    if (wantB) {
+      const Hu = readNum('pfH');
+      if (Hu !== '') { H = Hu; Hsrc = 'manual'; }
+      else if (fd && fd.H > 0) { H = fd.H; Hsrc = 'db'; }
+      else {   // altura exterior de la foto frontal, con la escala del plano de la lente
+        const R0 = G ? solveAll(M, p) : null, s = R0 && R0.G ? R0.G.s : null;
+        H = frontalOuterHeight(G, s); projected = true; Hsrc = 'auto';
+      }
+      $('pfH').placeholder = Hsrc === 'db' ? `${fmt(H)} (${Lg('base de datos', 'database')})` : Hsrc === 'auto' ? (H ? `${fmt(H)} (auto)` : Lg('mídela', 'measure it')) : '';
+    }
+    const r = profileMeasure(P.prof, H > 0 ? H : 40, { ss: P.ss, projected: wantB && projected, rollSd: S.isMobile ? 1.5 : 2.5 });
+    const pOk = wantP && r && isFinite(r.panto) && Math.abs(r.panto) < 30;
+    const bOk = wantB && H > 0 && r && isFinite(r.bvd) && r.bvd > 3 && r.bvd < 30 && Math.abs(r.panto) < 30;
+    if (pOk) { out.panto = r2(r.panto); out.pantoSd = r2(r.sdPanto); p.panto = r.panto; p.pantoSd = r.sdPanto; }
+    if (bOk) { Object.assign(out, { bvd: r2(r.bvd), bvdSd: r2(r.sdBvd), H: r2(H), Hauto: projected, Hsrc }); p.vertex = r.bvd; p.vertexSd = Math.max(0.5, r.sdBvd); }
+    if (wantP && !pOk) notes.push(Lg('No se pudo calcular el panto: revisa los puntos del frente de la montura y de la córnea.', 'The pantoscopic tilt could not be computed: check the points of the frame front and the cornea.'));
+    if (wantB && !bOk) notes.push(Lg('No se pudo calcular el vértice: revisa los puntos y la altura exterior de la montura.', 'The vertex could not be computed: check the points and the outer height of the frame.'));
+  }
+  const has = out.panto != null || out.bvd != null || out.wrapOd != null;
   for (const id of ['pPanto', 'pVertex', 'pWrap']) $(id).disabled = false;
-  if (out.panto != null) { $('pPanto').value = fmt(out.panto).replace(',', '.'); $('pVertex').value = fmt(out.bvd).replace(',', '.'); $('pPanto').disabled = $('pVertex').disabled = true; }
+  if (out.panto != null) { $('pPanto').value = fmt(out.panto).replace(',', '.'); $('pPanto').disabled = true; }
+  if (out.bvd != null) { $('pVertex').value = fmt(out.bvd).replace(',', '.'); $('pVertex').disabled = true; }
   if (out.wrapOd != null) { $('pWrap').value = fmt(p.wrap).replace(',', '.'); $('pWrap').disabled = true; }
-  $('persWrap').classList.toggle('hidden', !S.pers && !has && !P);
-  $('persNote').innerHTML = notes.concat([
-    P ? Lg('Panto y vértice salen de la foto de perfil. La escala usa la altura exterior de la montura: la de la foto frontal (auto) o la que escribas, medida con regla.', 'Pantoscopic tilt and vertex come from the profile photo. The scale uses the outer height of the frame: from the front photo (auto) or the value you type, measured with a ruler.') : Lg('Sin foto de perfil: se usan el panto y el vértice de «Parámetros avanzados».', 'No profile photo: the pantoscopic tilt and vertex from “Advanced parameters” are used.'),
-    out.wrapOd != null ? Lg('El galbe sale de la plantilla (puedes corregirlo aquí).', 'The wrap angle comes from the template (you can correct it here).') : Lg('Sin plantilla de galbe: se usa el de «Parámetros avanzados».', 'No wrap template: the value from “Advanced parameters” is used.'),
-  ]).join('<br>');
+  $('persWrap').classList.toggle('hidden', !persAny() && !has);
+  $('pfHWrap').classList.toggle('hidden', !(wantB && P));
+  $('wOdWrap').classList.toggle('hidden', !wantW); $('wOsWrap').classList.toggle('hidden', !wantW);
+  if (wantP || wantB) {
+    const what = wantP && wantB ? Lg('Panto y vértice salen', 'Pantoscopic tilt and vertex come') : wantP ? Lg('El panto sale', 'The pantoscopic tilt comes') : Lg('El vértice sale', 'The vertex comes');
+    notes.push(P ? `${what} ${Lg('de la foto de perfil.', 'from the profile photo.')}${wantB ? ' ' + Lg('La escala usa la altura exterior de la montura: la que escribas (medida con regla), la de la base de datos o, si no, la de la foto frontal (auto).', 'The scale uses the outer height of the frame: the value you type (measured with a ruler), the one in the database or, otherwise, the one from the front photo (auto).') : ''}`
+      : Lg(`Sin foto de perfil: se usa${wantP && wantB ? 'n el panto y el vértice' : wantP ? ' el panto' : ' el vértice'} de «Parámetros avanzados».`, `No profile photo: the ${wantP && wantB ? 'pantoscopic tilt and vertex' : wantP ? 'pantoscopic tilt' : 'vertex'} from “Advanced parameters” ${wantP && wantB ? 'are' : 'is'} used.`));
+  }
+  if (wantW) notes.push(out.wrapSrc === 'db' ? Lg('El galbe sale de la base de datos de monturas (puedes corregirlo aquí).', 'The wrap angle comes from the frame database (you can correct it here).')
+    : out.wrapSrc === 'template' ? Lg('El galbe sale de la plantilla (puedes corregirlo aquí).', 'The wrap angle comes from the template (you can correct it here).')
+    : out.wrapSrc === 'manual' ? Lg('Galbe escrito a mano.', 'Wrap angle typed by hand.')
+    : Lg('Sin plantilla de galbe: se usa el de «Parámetros avanzados».', 'No wrap template: the value from “Advanced parameters” is used.'));
+  $('persNote').innerHTML = notes.join('<br>');
   return has ? out : null;
 }
 // Rellena las medidas de la plantilla en el panel de medición
@@ -3277,7 +3703,7 @@ function viewRect(cap) {
 const toImgUV = (cap, u, v) => { const c = { x: (cap.W - 1) / 2, y: (cap.H - 1) / 2 }, t = cap.tau, cs = Math.cos(t), sn = Math.sin(t); return { x: c.x + u * cs - v * sn, y: c.y + u * sn + v * cs }; };
 function handles(cap) {
   const h = [];
-  if (cap.prof) { for (const k of ['T', 'B', 'C', 'P']) h.push({ k: 'pf:' + k, x: cap.prof[k].x, y: cap.prof[k].y }); return h; }
+  if (cap.prof) { for (const k of profKeys()) h.push({ k: 'pf:' + k, x: cap.prof[k].x, y: cap.prof[k].y }); return h; }
   for (const e of ['od', 'os']) { const ir = cap.iris[e]; h.push({ k: 'ic:' + e, x: ir.x, y: ir.y }, { k: 'ir:' + e, x: ir.x + ir.r, y: ir.y }); }
   if (cap.bridge) h.push({ k: 'br', x: cap.bridge.x, y: cap.bridge.y });
   if (cap.card) {
@@ -3394,16 +3820,19 @@ function drawScene(ctx, cap, ox, oy, k, cw, ch, isLoupe) {
   for (const h of handles(cap)) { const [hx, hy] = T(h), on = h.k === sel; mkHandle(ctx, hx, hy, on ? r0 * 0.7 : r0 * 0.45, hcol(h.k), on, isLoupe); }
   if (!isLoupe) for (const [e, lab] of [['od', 'OD'], ['os', Lg('OI', 'OS')]]) { const [x, y] = T(cap.iris[e]); mkChip(ctx, lab, x, y + cap.iris[e].r * k + 17 * dpr, dpr, MK.outer); }
 }
+// Puntos de la foto de perfil: la lente (P) solo hace falta para el vértice
+const profKeys = () => persOn('bvd') || !persOn('panto') ? ['T', 'B', 'C', 'P'] : ['T', 'B', 'C'];
 // Marcas de la foto de perfil: frente de la montura (T–B, azul), vertical de referencia, córnea (C, cian) y lente (P, magenta)
 function drawProfileMarks(ctx, cap, T, k, isLoupe) {
   const q = cap.prof, dpr = cap.dpr || 1, d = isLoupe ? 1 : dpr, lw = isLoupe ? 1.5 : Math.max(1.5, 1.6 * dpr), r0 = isLoupe ? 9 : 7 * dpr;
   const [tx, ty] = T(q.T), [bx, by] = T(q.B), [cx, cy] = T(q.C), [px, py] = T(q.P);
   mkLine(ctx, () => { ctx.moveTo(tx, ty); ctx.lineTo(tx, by + 20 * dpr); }, 'rgba(255,255,255,.8)', Math.max(1, lw * 0.7), MK_DARK, [6 * d, 5 * d]);
   mkLine(ctx, () => { ctx.moveTo(tx, ty); ctx.lineTo(bx, by); }, MK.outer, lw, MK_LIGHT);
-  mkLine(ctx, () => { ctx.moveTo(cx, cy); ctx.lineTo(px, py); }, MK.box, lw, MK_LIGHT, [4 * d, 3 * d]);
+  const ks = profKeys();
+  if (ks.includes('P')) mkLine(ctx, () => { ctx.moveTo(cx, cy); ctx.lineTo(px, py); }, MK.box, lw, MK_LIGHT, [4 * d, 3 * d]);
   const lab = { T: Lg('arriba', 'top'), B: Lg('abajo', 'bottom'), C: Lg('córnea', 'cornea'), P: Lg('lente', 'lens') };
   const col = { T: MK.outer, B: MK.outer, C: MK.iris, P: MK.box };
-  for (const key of ['T', 'B', 'C', 'P']) {
+  for (const key of ks) {
     const [hx, hy] = T(q[key]), on = sel === 'pf:' + key;
     mkHandle(ctx, hx, hy, on ? r0 * 0.75 : r0 * 0.55, col[key], on, isLoupe);
     if (!isLoupe) mkChip(ctx, lab[key], hx + 10 * dpr, hy - 14 * dpr, dpr, MK.outer, true);
@@ -3459,13 +3888,14 @@ const sgn = (v, d = 1) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : '')
 // Resultados en tres bloques numerados, comunes a la revisión y a la medida guardada:
 // 1 posición pupilar, 2 montura y 3 personalización (panto, galbe y vértice: lo medido o el valor usado en el cálculo).
 // o = { V: valores, U: ±, F: montura {od, os}, pers, P: parámetros (nearDist, panto, wrap, vertex), vertexMeasured, vertexSd,
-//       heights (false: sin alturas), pdLabel, monoNose (monoculares desde la nariz), pupilNote, frameNote: HTML extra }
+//       heights (false: sin alturas), pdLabel, monoNose (monoculares desde la nariz), pupilNote, frameNote: HTML extra,
+//       lens: 'standard' (lente no personalizada: sin el bloque 3) | 'custom' | null (medidas anteriores a la 0.10) }
 function resultBlocks(o) {
   const V = o.V, U = o.U || {}, F = o.F, P = o.P || {}, z = o.pers || {}, OI = Lg('OI', 'OS');
   const sec = (n, title, body) => `<section class="recSec"><h3><span class="n">${n}</span>${title}</h3>${body}</section>`;
   const pm = (v, u, unit = 'mm', d = 1) => v == null ? '—' : `${fmt(v, d)}${u != null ? ` <span class="pm">± ${fmt(u, d)}</span>` : ''}${unit ? ` <span class="pm">${unit}</span>` : ''}`;
   const t = (k, label, cls = '') => V[k] == null ? '' : `<div class="tile ${cls}"><div class="k">${label}</div><div class="v">${fmt(V[k])} <span class="u">${U[k] != null ? `± ${fmt(U[k])} ` : ''}mm</span></div></div>`;
-  const src = ok => ok ? `<span class="badge">${Lg('medido', 'measured')}</span>` : `<span class="badge mut" title="${Lg('Valor usado en el cálculo', 'Value used in the calculation')}">${Lg('no medido', 'not measured')}</span>`;
+  const src = ok => ok === 'db' ? `<span class="badge" title="${Lg('Galbe de la ficha de la montura', 'Wrap angle from the frame record')}">${Lg('base de datos', 'database')}</span>` : ok ? `<span class="badge">${Lg('medido', 'measured')}</span>` : `<span class="badge mut" title="${Lg('Valor usado en el cálculo', 'Value used in the calculation')}">${Lg('no medido', 'not measured')}</span>`;
   // 1 · Posición pupilar: monoculares, DIP binocular y alturas; debajo, la DIP de cerca
   const nose = o.monoNose ? Lg(' (desde la nariz)', ' (from the nose)') : '', nearCm = fmt((P.nearDist || 400) / 10, 0);
   let s1 = `<div class="tiles">${t('monoOD', 'Mono OD' + nose)}${t('monoOS', Lg('Mono OI', 'Mono OS') + nose)}${t('pdFar', o.pdLabel || Lg('DIP de lejos · binocular', 'Distance PD · binocular'), 'main')}`;
@@ -3492,9 +3922,10 @@ function resultBlocks(o) {
   } else s2 += `<div class="note">${Lg('Sin datos de la montura en esta medida.', 'No frame data in this measurement.')}</div>`;
   if (o.frameNote) s2 += o.frameNote;
   h += sec(2, Lg('Montura', 'Frame'), s2);
+  if (o.lens === 'standard') return h;   // lente no personalizada: solo posición pupilar y montura
   // 3 · Personalización: lo medido (foto de perfil, plantilla del galbe, método iris) o el valor usado en el cálculo
   const panto = z.panto != null ? [`${fmt(z.panto)}° <span class="pm">± ${fmt(z.pantoSd)}</span>`, true] : [`${fmt(+P.panto || 0)}°`, false];
-  const wrap = z.wrapOd != null ? [`OD ${fmt(z.wrapOd)}° · ${OI} ${fmt(z.wrapOs)}°`, true] : [`${fmt(+P.wrap || 0)}°`, false];
+  const wrap = z.wrapOd != null ? [`OD ${fmt(z.wrapOd)}° · ${OI} ${fmt(z.wrapOs)}°`, z.wrapSrc === 'db' ? 'db' : true] : [`${fmt(+P.wrap || 0)}°`, false];
   const bvd = z.bvd != null ? [pm(z.bvd, z.bvdSd), true] : o.vertexMeasured ? [pm(V.vertex, o.vertexSd != null ? o.vertexSd : U.vertex), true] : [pm(V.vertex != null && isFinite(V.vertex) ? V.vertex : +P.vertex, null), false];
   h += sec(3, Lg('Personalización', 'Personalisation'), `<table class="kv pers">${[[Lg('Ángulo pantoscópico', 'Pantoscopic tilt'), panto], [Lg('Galbe', 'Wrap angle'), wrap], [Lg('Distancia al vértice (BVD)', 'Back vertex distance (BVD)'), bvd]].map(([k, [v, ok]]) => `<tr><td>${k}</td><td>${v}</td><td>${src(ok)}</td></tr>`).join('')}</table>`);
   return h;
@@ -3513,8 +3944,12 @@ function recompute() {
   if (M.mode === 'iris' && G && noRx) h += `<div class="warnbox" style="margin:0 0 10px">${Lg('<b>Introduce la graduación de cada lente</b> en «Graduación de las gafas» (debajo): con ella se calcula el vértice real y se corrige el efecto prismático.', '<b>Enter the prescription of each lens</b> in “Prescription of the glasses” (below): it is used to compute the real vertex and to correct the prismatic effect.')}</div>`;
   const F = R.frame || (R.G && R.G.frame), V = {};
   for (const k of REC_KEYS) V[k] = R[k] != null && isFinite(R[k]) ? R[k] : null;
+  // montura de la base de datos: su nombre y, si las medidas de la foto no cuadran con su ficha, un aviso
+  let frameNote = '';
+  if (wiz.frameDb) frameNote += `<div class="note" style="margin-top:6px">${Lg('Montura de la base de datos', 'Frame from the database')}: <b>${esc(frameLabel(wiz.frameDb))}</b>${p.tpl && p.tpl.src === 'db' ? Lg(' · da la escala de la foto', ' · gives the photo scale') : ''}</div>`;
+  for (const w of frameDbCheck(F, wiz.frameDb, u)) frameNote += `<div class="warnbox" style="margin-top:6px">${Lg(w.es, w.en)}</div>`;
   h += resultBlocks({
-    V, U: u, F, pers: R.pers, P: p, vertexMeasured: R.vertexMeasured, vertexSd: R.vertexSd, heights: !!G, monoNose: !G,
+    V, U: u, F, pers: R.pers, P: p, vertexMeasured: R.vertexMeasured, vertexSd: R.vertexSd, heights: !!G, monoNose: !G, lens: lensCfg().lens, frameNote,
     pdLabel: M.mode === 'iris' ? Lg('DIP de lejos · foto sin gafas', 'Distance PD · photo without glasses') : null,
     pupilNote: M.mode !== 'iris' && noRx ? `<div class="note" style="margin-top:8px">${Lg('¿Las gafas tienen graduación? Introdúcela en «Graduación de las gafas» para corregir el efecto prismático.', 'Do the glasses have a prescription? Enter it in “Prescription of the glasses” to correct the prismatic effect.')}</div>` : '',
   });
@@ -3523,7 +3958,7 @@ function recompute() {
   // detalles técnicos
   let d = '';
   if (M.mode === 'iris' && G) d += `<table class="kv"><tr><td>${Lg('Monoculares ajustadas a la DIP sin gafas', 'Monoculars adjusted to the PD without glasses')}</td><td>${fmt(R.monoAdjOD)} / ${fmt(R.monoAdjOS)}</td></tr>${N ? `<tr><td>${Lg('Monoculares anatómicas (nariz, sin gafas)', 'Anatomical monoculars (nose, without glasses)')}</td><td>${fmt(R.monoNoseOD)} / ${fmt(R.monoNoseOS)}</td></tr>` : ''}</table>`;
-  if (F) d += `<h3>${Lg('Montura', 'Frame')}</h3><table class="kv"><tr><td>${Lg('Distancia entre centros (A + DBL)', 'Distance between centres (A + DBL)')}</td><td>${fmt(R.DNC)}</td></tr><tr><td>${Lg('Incertidumbre de A', 'Uncertainty of A')}</td><td>± ${fmt(Math.max(u.A_od || 0, u.A_os || 0))} mm</td></tr>${M.mode === 'frame' && p.tpl ? `<tr><td>${Lg('Medido en la plantilla', 'Measured on the template')}</td><td>${Lg('ancho', 'width')} ${fmt(p.tpl.W)}${tplDNC(p.tpl) ? ` · A ${fmt(p.tpl.Aod)} / ${fmt(p.tpl.Aos)} · DBL ${fmt(p.tpl.DBL)}` : ''}</td></tr>` : ''}</table>`;
+  if (F) d += `<h3>${Lg('Montura', 'Frame')}</h3><table class="kv"><tr><td>${Lg('Distancia entre centros (A + DBL)', 'Distance between centres (A + DBL)')}</td><td>${fmt(R.DNC)}</td></tr><tr><td>${Lg('Incertidumbre de A', 'Uncertainty of A')}</td><td>± ${fmt(Math.max(u.A_od || 0, u.A_os || 0))} mm</td></tr>${M.mode === 'frame' && p.tpl ? `<tr><td>${p.tpl.src === 'db' ? Lg('De la base de datos de monturas', 'From the frame database') : Lg('Medido en la plantilla', 'Measured on the template')}</td><td>${tplText(p.tpl)}</td></tr>` : ''}</table>`;
   if (M.mode === 'iris' && R.eyes) {
     const why = r => Lg(r, { 'graduación baja': 'low power', 'fuera de rango': 'out of range', 'resultado no plausible': 'implausible result' }[r] || r);
     d += `<h3>${Lg('Afinado por el cambio de tamaño del iris', 'Refinement from the change in iris size')}</h3><table class="kv"><tr><th></th><th>OD</th><th>${OI}</th></tr>`;
@@ -3556,7 +3991,8 @@ function recompute() {
   d += `<tr><td>FOV</td><td style="font-weight:400">${fmt(S.fov.dfov)}° · ${Lg(S.fov.src, S.fov.srcEn || S.fov.src)}</td></tr>`;
   d += `</table>`;
   if (M.mode === 'iris') d += `<div class="warnbox">${Lg(`La escala absoluta del método iris depende del blanco‑blanco (${p.hvidUser ? 'introducido por ti' : 'valor medio 11,7 ± 0,45 mm'}). ${p.hvidUser ? '' : 'Si conoces el de esta persona, introdúcelo: es lo que más mejora la precisión.'}`, `The absolute scale of the iris method depends on the white-to-white diameter (${p.hvidUser ? 'entered by you' : 'mean value 11.7 ± 0.45 mm'}). ${p.hvidUser ? '' : 'If you know this person’s value, enter it: it is what improves precision the most.'}`)}</div>`;
-  if (M.mode === 'frame') d += `<div class="warnbox">${Lg('La escala sale de las medidas de la plantilla: su precisión depende de la calibración de la pantalla y de lo bien marcados que estén los bordes, en la plantilla y en la foto.', 'The scale comes from the template measurements: its precision depends on the screen calibration and on how well the edges are marked, on the template and in the photo.')}</div>`;
+  if (M.mode === 'frame' && p.tpl && p.tpl.src === 'db') d += `<div class="warnbox">${Lg('La escala sale de las medidas de la base de datos de monturas (el marcado del fabricante admite ±0,5 mm en A y en DBL, ISO 12870; incluido en el ±) y de lo bien marcados que estén los bordes en la foto.', 'The scale comes from the frame database measurements (the manufacturer marking allows ±0.5 mm in A and DBL, ISO 12870; included in the ±) and from how well the edges are marked in the photo.')}</div>`;
+  else if (M.mode === 'frame') d += `<div class="warnbox">${Lg('La escala sale de las medidas de la plantilla: su precisión depende de la calibración de la pantalla y de lo bien marcados que estén los bordes, en la plantilla y en la foto.', 'The scale comes from the template measurements: its precision depends on the screen calibration and on how well the edges are marked, on the template and in the photo.')}</div>`;
   if ((S.fov.kind || 'est') === 'est') d += `<div class="warnbox">${Lg('El FOV de la cámara es estimado; afecta sobre todo a la corrección de convergencia (incluido en el ±).', 'The camera FOV is estimated; it mainly affects the convergence correction (included in the ±).')}</div>`;
   $('techDetails').innerHTML = d;
   renderFrameType(R, p);
@@ -3583,12 +4019,15 @@ function renderFrameType(R, p) {
   h += `</table><div class="note">${Lg('Clasificación automática por análisis de imagen: compruébala y corrígela con los selectores si hace falta.', 'Automatic classification by image analysis: check it and correct it with the selectors if needed.')}</div>`;
   $('frameType').innerHTML = h;
 }
+// Medidas de escala del método montura en texto: «ancho 138,0 · A 52,0 / 52,0 · DBL 18,0»
+const tplText = t => [t.W > 0 ? `${Lg('ancho', 'width')} ${fmt(t.W)}` : '', t.DBL > 0 && t.Aod > 0 && t.Aos > 0 ? `A ${fmt(t.Aod)} / ${fmt(t.Aos)} · DBL ${fmt(t.DBL)}` : ''].filter(Boolean).join(' · ');
 function buildCopy(R, u, p) {
   const F = R.frame || (R.G && R.G.frame), mt = R.mounting, OI = Lg('OI', 'OS');
   const G = M.caps.find(c => c.id === 'G'), padSel = $('padSel').value;
   const pads = G && G.frameAuto ? (padSel === 'auto' ? G.frameAuto.pads.pads : padSel === 'yes') : null;
-  const meth = M.mode === 'iris' ? Lg('iris (2 fotos)', 'iris (2 photos)') : M.mode === 'frame' ? Lg('montura (plantilla)', 'frame (template)') : Lg('tarjeta', 'card');
-  const t = [Lg(`Medidor DIP — ${new Date().toLocaleString('es-ES')} — método ${meth}`, `DipFx — ${new Date().toLocaleString('en-US')} — method ${meth}`),
+  const meth = M.mode === 'iris' ? Lg('iris (2 fotos)', 'iris (2 photos)') : M.mode === 'frame' ? (p.tpl && p.tpl.src === 'db' ? Lg('montura (base de datos)', 'frame (database)') : Lg('montura (plantilla)', 'frame (template)')) : Lg('tarjeta', 'card');
+  const lc = lensCfg(), lensTxt = lc.lens === 'custom' ? Lg('lente personalizada', 'personalised lens') : Lg('lente no personalizada', 'standard lens');
+  const t = [Lg(`Medidor DIP — ${new Date().toLocaleString('es-ES')} — método ${meth} — ${lensTxt}`, `DipFx — ${new Date().toLocaleString('en-US')} — method ${meth} — ${lensTxt}`),
   Lg(`DIP lejos: ${fmt(R.pdFar)} ± ${fmt(u.pdFar)} mm`, `Distance PD: ${fmt(R.pdFar)} ± ${fmt(u.pdFar)} mm`),
   Lg(`Mono OD/OI lejos: ${fmt(R.monoOD)} / ${fmt(R.monoOS)} mm (± ${fmt(u.monoOD)} / ${fmt(u.monoOS)})${M.mode === 'iris' && R.monoAdjOD ? ` · ajustadas: ${fmt(R.monoAdjOD)} / ${fmt(R.monoAdjOS)}` : ''}`, `Mono OD/OS distance: ${fmt(R.monoOD)} / ${fmt(R.monoOS)} mm (± ${fmt(u.monoOD)} / ${fmt(u.monoOS)})${M.mode === 'iris' && R.monoAdjOD ? ` · adjusted: ${fmt(R.monoAdjOD)} / ${fmt(R.monoAdjOS)}` : ''}`)];
   if (R.hOD != null) t.push(Lg(`Altura OD/OI: ${fmt(R.hOD)} / ${fmt(R.hOS)} mm (± ${fmt(u.hOD)} / ${fmt(u.hOS)})`, `Height OD/OS: ${fmt(R.hOD)} / ${fmt(R.hOS)} mm (± ${fmt(u.hOD)} / ${fmt(u.hOS)})`));
@@ -3598,9 +4037,10 @@ function buildCopy(R, u, p) {
     t.push(Lg(`Descentramiento H (+nasal) ${sgn(F.od.decH)}/${sgn(F.os.decH)} · V ${sgn(F.od.decV)}/${sgn(F.os.decV)} · Ø mín. ${fmt(F.od.MBS, 0)}/${fmt(F.os.MBS, 0)}`, `Decentration H (+nasal) ${sgn(F.od.decH)}/${sgn(F.os.decH)} · V ${sgn(F.od.decV)}/${sgn(F.os.decV)} · min. blank Ø ${fmt(F.od.MBS, 0)}/${fmt(F.os.MBS, 0)}`));
     t.push(`${Lg('Tipo', 'Type')}: ${mountLabel(mt)}${$('matSel').value ? ` · ${matLabel($('matSel').value)}` : ''} · ${bevelLabel(mt)} · ${Lg('plaquetas', 'nose pads')}: ${pads == null ? '—' : pads ? Lg('sí', 'yes') : 'no'}`);
   }
-  if (M.mode === 'frame' && p.tpl) t.push(`${Lg('Plantilla: ancho', 'Template: width')} ${fmt(p.tpl.W)}${tplDNC(p.tpl) ? ` · A ${fmt(p.tpl.Aod)}/${fmt(p.tpl.Aos)} · DBL ${fmt(p.tpl.DBL)}` : ''}${R.scale && R.scale.disc != null ? ` · ${Lg('diferencia entre referencias', 'difference between references')} ${sgn(R.scale.disc * 100, 1)} %` : ''}`);
+  if (wiz.frameDb) t.push(`${Lg('Montura (base de datos)', 'Frame (database)')}: ${frameLabel(wiz.frameDb)}`);
+  if (M.mode === 'frame' && p.tpl) t.push(`${p.tpl.src === 'db' ? Lg('Escala (base de datos)', 'Scale (database)') : Lg('Plantilla', 'Template')}: ${tplText(p.tpl)}${R.scale && R.scale.disc != null ? ` · ${Lg('diferencia entre referencias', 'difference between references')} ${sgn(R.scale.disc * 100, 1)} %` : ''}`);
   if (G && G.burst) t.push(`${Lg('Imagen', 'Image')}: ${G.ss > 1 ? Lg(`promedio de ${G.burst.info.n}/${G.burst.info.of} fotogramas ×${G.ss}`, `average of ${G.burst.info.n}/${G.burst.info.of} frames ×${G.ss}`) : Lg('mejor fotograma', 'best frame')}`);
-  if (R.pers) { const z = R.pers; t.push(Lg(`Personalización: panto ${z.panto != null ? `${fmt(z.panto)}° ± ${fmt(z.pantoSd)}` : '—'} · vértice ${z.bvd != null ? `${fmt(z.bvd)} ± ${fmt(z.bvdSd)} mm` : '—'} · galbe ${z.wrapOd != null ? `OD ${fmt(z.wrapOd)}° / OI ${fmt(z.wrapOs)}°` : '—'}`, `Personalisation: pantoscopic tilt ${z.panto != null ? `${fmt(z.panto)}° ± ${fmt(z.pantoSd)}` : '—'} · vertex ${z.bvd != null ? `${fmt(z.bvd)} ± ${fmt(z.bvdSd)} mm` : '—'} · wrap ${z.wrapOd != null ? `OD ${fmt(z.wrapOd)}° / OS ${fmt(z.wrapOs)}°` : '—'}`)); }
+  if (R.pers) { const z = R.pers, wdb = z.wrapSrc === 'db' ? Lg(' (base de datos)', ' (database)') : ''; t.push(Lg(`Personalización: panto ${z.panto != null ? `${fmt(z.panto)}° ± ${fmt(z.pantoSd)}` : '—'} · vértice ${z.bvd != null ? `${fmt(z.bvd)} ± ${fmt(z.bvdSd)} mm` : '—'} · galbe ${z.wrapOd != null ? `OD ${fmt(z.wrapOd)}° / OI ${fmt(z.wrapOs)}°${wdb}` : '—'}`, `Personalisation: pantoscopic tilt ${z.panto != null ? `${fmt(z.panto)}° ± ${fmt(z.pantoSd)}` : '—'} · vertex ${z.bvd != null ? `${fmt(z.bvd)} ± ${fmt(z.bvdSd)} mm` : '—'} · wrap ${z.wrapOd != null ? `OD ${fmt(z.wrapOd)}° / OS ${fmt(z.wrapOs)}°${wdb}` : '—'}`)); }
   if (M.mode === 'iris' && R.eyes) t.push(Lg(`Vértice: ${fmt(R.vertex)} ± ${fmt(R.vertexSd)} mm (OD ${R.eyes.od.ok ? fmt(R.eyes.od.v) : '—'}, OI ${R.eyes.os.ok ? fmt(R.eyes.os.v) : '—'}) · blanco-blanco ${p.hvid.od}/${p.hvid.os} mm`, `Vertex: ${fmt(R.vertex)} ± ${fmt(R.vertexSd)} mm (OD ${R.eyes.od.ok ? fmt(R.eyes.od.v) : '—'}, OS ${R.eyes.os.ok ? fmt(R.eyes.os.v) : '—'}) · white-to-white ${p.hvid.od}/${p.hvid.os} mm`));
   t.push(`Rx OD ${p.rx.od.s} ${p.rx.od.c} x ${p.rx.od.a} · ${OI} ${p.rx.os.s} ${p.rx.os.c} x ${p.rx.os.a} · n ${p.index}`);
   t.push(`${Lg('Cámara', 'Camera')}: ${S.camLabel || Lg('fotos importadas', 'imported photos')} · FOV ${fmt(S.fov.dfov)}° (${Lg(S.fov.src, S.fov.srcEn || S.fov.src)})`);
@@ -3615,8 +4055,20 @@ const METHOD_DESC = {
   iris: ['Una foto sin gafas y otra con gafas. La escala sale del tamaño del iris (blanco‑blanco): menos preciso, salvo que se conozca el de la persona.', 'One photo without glasses and another with glasses. The scale comes from the iris size (white-to-white): less precise, unless the person’s value is known.'],
 };
 const STEP_LABEL = { person: ['Persona', 'Person'], frame: ['Montura', 'Frame'], wrap: ['Galbe', 'Wrap'], photo: ['Foto', 'Photo'], profile: ['Perfil', 'Profile'], review: ['Revisar y guardar', 'Review and save'] };
-const VIEWS = ['people', 'person', 'record', 'wizard', 'settings'];
-const wiz = { person: null, step: null, savedId: null };
+const VIEWS = ['people', 'person', 'record', 'frames', 'wizard', 'settings'];
+// Asistente. Por medida: lens y persSel (tipo de lente y parámetros, copiados de Ajustes al empezar), frameDb (montura
+// de la base de datos, copia), dbTpl (sus medidas de escala, si se usan), frameVia ('db' | 'tpl': de dónde salió la
+// escala del método montura), tplSavedId (montura guardada desde la plantilla) y wrap (galbe medido en la plantilla)
+const wiz = { person: null, step: null, savedId: null, lens: null, persSel: null, frameDb: null, dbTpl: null, frameVia: null, tplSavedId: null, frameSel: null };
+// Tipo de lente de la medida en curso (o el de Ajustes, si no hay medida)
+const lensCfg = () => ({ lens: wiz.lens || S.lens, sel: wiz.persSel || S.persSel });
+function persOn(k) { const c = lensCfg(); return c.lens === 'custom' && !!(c.sel && c.sel[k]); }
+const persAny = () => persOn('panto') || persOn('wrap') || persOn('bvd');
+// Panto o BVD: foto de perfil. Galbe: plantilla de la pantalla, salvo que la montura de la base de datos lo tenga.
+const needProfile = () => persOn('panto') || persOn('bvd');
+// Mientras se elige la montura, los pasos se calculan con la que está marcada en la lista
+const stepFrame = () => wiz.step === 'framePick' ? (framesCache.find(f => f.id === wiz.frameSel) || null) : wiz.frameDb;
+const needWrapStep = () => persOn('wrap') && !frameWrap(stepFrame());
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const fdate = iso => { try { return new Date(iso).toLocaleString(Lg('es-ES', 'en-US'), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch { return iso; } };
@@ -3630,14 +4082,22 @@ function go(v) {
   if (S.view !== v) window.scrollTo({ top: 0, behavior: 'instant' });
   S.view = v;
 }
+// Pasos de la medida. «Montura» aparece en el método montura (base de datos o plantilla) y, en los demás, si hay
+// monturas en la base de datos. Galbe y perfil, según el tipo de lente y los parámetros elegidos.
 function wizSteps() {
   const st = ['person'];
-  if (S.mode === 'frame') st.push('frame');
-  if (S.pers) st.push('wrap');
+  if (S.mode === 'frame' || framesCache.length) st.push('frame');
+  if (needWrapStep()) st.push('wrap');
   st.push('photo');
-  if (S.pers) st.push('profile');
+  if (needProfile()) st.push('profile');
   st.push('review');
   return st;
+}
+const stepKey = st => st === 'framePick' ? 'frame' : st;   // la elección de montura y la plantilla son el mismo paso
+const stepKicker = (st, es, en) => `${Lg('Paso', 'Step')} ${wizSteps().indexOf(st) + 1} ${Lg('de', 'of')} ${wizSteps().length} · ${Lg(es, en)}`;
+function renderStepper() {
+  const steps = wizSteps(), cur = steps.indexOf(stepKey(wiz.step));
+  $('stepper').innerHTML = steps.map((k, i) => `<li class="${i < cur ? 'done' : i === cur ? 'on' : ''}"><span class="n">${i < cur ? '✓' : i + 1}</span>${Lg(...STEP_LABEL[k])}</li>`).join('');
 }
 function showStep(st) {
   go('wizard');
@@ -3649,11 +4109,11 @@ function showStep(st) {
   document.body.classList.toggle('noscroll', st === 'photo' || ((st === 'frame' || st === 'wrap') && tplDesktop()));
   const changed = wiz.step !== st;
   wiz.step = st;
-  const map = { person: 'stepPerson', frame: 'tplPanel', wrap: 'wrapPanel', photo: 'livePanel', profile: 'profPanel', review: 'measurePanel' };
+  const map = { person: 'stepPerson', framePick: 'framePanel', frame: 'tplPanel', wrap: 'wrapPanel', photo: 'livePanel', profile: 'profPanel', review: 'measurePanel' };
   for (const k in map) $(map[k]).classList.toggle('hidden', k !== st);
-  const steps = wizSteps(), cur = steps.indexOf(st);
-  $('stepper').innerHTML = steps.map((k, i) => `<li class="${i < cur ? 'done' : i === cur ? 'on' : ''}"><span class="n">${i < cur ? '✓' : i + 1}</span>${Lg(...STEP_LABEL[k])}</li>`).join('');
+  renderStepper();
   renderWho();
+  if (st === 'person') renderLensUI();
   if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function renderWho() {
@@ -3670,13 +4130,102 @@ async function startMeasure(personId) {
   beep(440, 0.02);
   if (live.running) stopCamera();
   M = { mode: S.mode, caps: [] }; lastRes = null; wiz.person = personId || null; wiz.savedId = null; wiz.step = null; wiz.wrap = null; wiz.profDone = false; wiz.editing = null;
+  Object.assign(wiz, { lens: S.lens, persSel: { ...S.persSel }, frameDb: null, dbTpl: null, frameVia: null, tplSavedId: null, frameSel: null });
   resetMeasureInputs();
-  await loadPeople();
+  await loadPeople(); await loadFrames();
   if (personId) nextAfterPerson(); else { showStep('person'); renderStepPerson(); $('stepPersonSearch').value = ''; }
 }
-function nextAfterPerson() { if (S.mode === 'frame') openTpl(); else afterFrame(); }
-// Tras la plantilla de la montura (o tras la persona, en los métodos tarjeta e iris)
-function afterFrame() { if (S.pers) openWrap(); else startCamera(); }
+function nextAfterPerson() { openFrameStep(); }
+// Montura: se elige en la base de datos si hay monturas; si no está (o no hay), el método montura la mide sobre la pantalla
+function openFrameStep() {
+  if (framesCache.length) openFramePick();
+  else if (S.mode === 'frame') { wiz.frameVia = 'tpl'; openTpl(); }
+  else afterFrame();
+}
+// Tras la montura (o tras la persona): plantilla del galbe si hace falta y después la cámara
+function afterFrame() { if (needWrapStep()) openWrap(); else startCamera(); }
+// «Atrás» desde el galbe o desde la cámara
+function backToFrame() {
+  if (wiz.frameVia === 'tpl' && S.mode === 'frame') openTpl();
+  else if (framesCache.length) openFramePick();
+  else if (S.mode === 'frame') openTpl();
+  else { showStep('person'); renderStepPerson(); }
+}
+function backFromCamera() { if (needWrapStep()) openWrap(); else backToFrame(); }
+
+// ---------- Paso Montura: elegirla en la base de datos ----------
+const FMOUNT_LABEL = { full: ['Aro completo', 'Full rim'], nylor: ['Ranurado (nylon)', 'Semi-rimless (nylon)'], rimless: ['Al aire (taladrado)', 'Rimless (drilled)'] };
+const FSRC_LABEL = { nominal: ['Fabricante (marcado, ±0,5 mm)', 'Manufacturer (marking, ±0.5 mm)'], traced: ['Trazador o medida propia', 'Tracer or own measurement'], template: ['Plantilla en la pantalla', 'On-screen template'] };
+const fMount = m => m && FMOUNT_LABEL[m] ? Lg(...FMOUNT_LABEL[m]) : '';
+const frameName = f => [f.brand, f.model].filter(Boolean).join(' ');
+const frameMatch = (f, q) => !q || normTxt([f.brand, f.model, f.color, f.ref, frameSize(f)].join(' ')).includes(q);
+function openFramePick() {
+  showStep('framePick'); $('frameMsg').innerHTML = '';
+  const fm = S.mode === 'frame';
+  $('frameKicker').textContent = stepKicker('frame', 'Montura', 'Frame');
+  $('frameLead').textContent = (fm
+    ? Lg('Si la montura está en la base de datos, su calibre y su puente dan la escala de la foto: no hace falta medirla sobre la pantalla.', 'If the frame is in the database, its eye size and bridge give the photo scale: there is no need to measure it on the screen.')
+    : Lg('Opcional: con la montura de la base de datos se comprueban sus medidas en la foto y quedan guardadas con la medida.', 'Optional: with the frame from the database its measurements are checked in the photo and saved with the measurement.'))
+    + (persOn('wrap') ? Lg(' Si tiene el galbe, no hará falta medirlo.', ' If it has the wrap angle, it will not need to be measured.') : '');
+  $('frameMeasureBtn').classList.toggle('hidden', !fm);
+  $('frameNoneBtn').classList.toggle('hidden', fm);
+  if (!wiz.frameSel && wiz.frameDb && framesCache.some(f => f.id === wiz.frameDb.id)) wiz.frameSel = wiz.frameDb.id;
+  renderFramePick();
+}
+function renderFramePick() {
+  const q = normTxt($('frameSearch').value), list = framesCache.filter(f => frameMatch(f, q)).slice(0, 80);
+  $('frameList').innerHTML = list.length ? list.map(f => `<button class="pitem${f.id === wiz.frameSel ? ' on' : ''}" type="button" data-fpick="${esc(f.id)}"><span><b>${esc(frameName(f))}</b>${f.color ? ` <span class="m">· ${esc(f.color)}</span>` : ''}${f.ref ? ` <span class="m">· ${esc(f.ref)}</span>` : ''}</span><span class="m">${frameSize(f) || Lg('sin calibre', 'no size')}${f.wrap != null ? ` · ${Lg('galbe', 'wrap')} ${fmt(f.wrap)}°` : ''}</span></button>`).join('')
+    : `<div class="note" style="padding:8px 2px">${Lg('Ninguna montura coincide con la búsqueda.', 'No frame matches the search.')}</div>`;
+  renderFrameInfo();
+}
+// Ficha de la montura elegida y lo que se hará con ella
+function renderFrameInfo() {
+  const f = framesCache.find(x => x.id === wiz.frameSel), fm = S.mode === 'frame';
+  renderStepper();
+  $('frameOk').disabled = !f;
+  $('frameOk').textContent = Lg('Siguiente →', 'Next →');
+  if (!f) { $('frameInfo').innerHTML = ''; return; }
+  const t = tplFromFrame(f), r = (k, v) => v ? `<tr><td>${k}</td><td>${v}</td></tr>` : '', mm = v => v > 0 ? `${fmt(v)} mm` : '';
+  let h = `<table class="kv">`
+    + r(Lg('Calibre y puente', 'Eye size and bridge'), frameSize(f) ? frameSize(f) + (f.temple ? `-${mm1(f.temple)}` : '') : '')
+    + r(Lg('Altura B', 'Height B'), mm(f.B)) + r(Lg('Diámetro efectivo ED', 'Effective diameter ED'), mm(f.ED))
+    + r(Lg('Ancho exterior del frente', 'Outer width of the front'), mm(f.W)) + r(Lg('Altura exterior del frente', 'Outer height of the front'), mm(f.H))
+    + r(Lg('Montaje', 'Mounting'), fMount(f.mount)) + r('Material', matLabel(f.mat))
+    + r(Lg('Plaquetas', 'Nose pads'), f.pads == null ? '' : f.pads ? Lg('sí', 'yes') : 'no')
+    + r(Lg('Galbe', 'Wrap'), f.wrap != null ? `${fmt(f.wrap)}°` : '') + r(Lg('Curva base de la montura', 'Frame base curve'), f.curve != null ? `${fmt(f.curve, 2)} D` : '')
+    + r(Lg('Origen de las medidas', 'Source of the measurements'), f.src && FSRC_LABEL[f.src] ? Lg(...FSRC_LABEL[f.src]) : '')
+    + `</table><div class="row" style="margin-top:4px"><button class="link" type="button" data-fedit="${esc(f.id)}">${Lg('Editar la ficha', 'Edit the record')}</button></div>`;
+  const w = [], note = s => `<div class="note" style="margin-top:6px">${s}</div>`;
+  if (fm && !t) {
+    w.push(`<div class="warnbox" style="margin-top:8px">${Lg('Esta montura no tiene calibre y puente ni ancho exterior: hay que medirla sobre la pantalla. Al terminar se completa su ficha.', 'This frame has neither eye size and bridge nor outer width: it must be measured on the screen. Its record is completed afterwards.')}</div>`);
+    $('frameOk').textContent = Lg('Medirla sobre la pantalla →', 'Measure it on the screen →');
+  } else if (fm && !t.DBL) w.push(note(Lg('Solo tiene el ancho exterior: la escala sale de los bordes exteriores. Con el calibre y el puente es más fiable.', 'It only has the outer width: the scale comes from the outer edges. With the eye size and bridge it is more reliable.')));
+  else if (fm) w.push(note(Lg('El calibre y el puente dan la escala de la foto.', 'The eye size and bridge give the photo scale.')));
+  if (persOn('wrap')) w.push(note(f.wrap != null ? Lg('El galbe se toma de la base de datos: no hace falta medirlo.', 'The wrap angle is taken from the database: it does not need to be measured.') : Lg('No tiene galbe: se medirá con la plantilla en la pantalla.', 'It has no wrap angle: it will be measured with the on-screen template.')));
+  if (persOn('bvd')) w.push(note(f.H > 0 ? Lg('Su altura exterior da la escala de la foto de perfil.', 'Its outer height gives the scale of the profile photo.') : Lg('Sin altura exterior: la escala de la foto de perfil se tomará de la foto frontal o la escribirás medida con regla.', 'No outer height: the scale of the profile photo will be taken from the front photo, or you type it measured with a ruler.')));
+  $('frameInfo').innerHTML = h + w.join('');
+}
+// Usa la montura de la base de datos en esta medida (una copia: si después cambia la ficha, la medida no cambia)
+function useFrame(f) {
+  const prev = wiz.frameDb ? frameLabel(wiz.frameDb) : '';
+  if (!$('saveFrameName').value || $('saveFrameName').value === prev) $('saveFrameName').value = frameLabel(f);
+  wiz.frameDb = JSON.parse(JSON.stringify(f)); wiz.frameSel = f.id;
+  // tipo, material y plaquetas de la ficha: pasan a la revisión como elección manual
+  if (f.mount) $('mountSel').value = mountingFrom(f.mount, f.mat || '');
+  if (f.mat) $('matSel').value = f.mat;
+  if (f.pads != null) $('padSel').value = f.pads ? 'yes' : 'no';
+  const t = tplFromFrame(f);
+  logEvt('info', 'frame.pick', { src: f.src || null, scale: t ? (t.DBL ? 'box' : 'W') : null, wrap: f.wrap != null, H: f.H > 0 });
+  if (S.mode === 'frame') {
+    if (!t) { wiz.frameVia = 'tpl'; wiz.dbTpl = null; openTpl(); return; }
+    S.tpl = t; wiz.dbTpl = t; wiz.frameVia = 'db';
+  }
+  afterFrame();
+}
+function clearDbFrame() {
+  if (wiz.frameDb && $('saveFrameName').value === frameLabel(wiz.frameDb)) $('saveFrameName').value = '';
+  wiz.frameDb = null; wiz.dbTpl = null; wiz.frameSel = null;
+}
 
 // ---------- Datos: IndexedDB (solo en este navegador) ----------
 const DB = {
@@ -3750,6 +4299,46 @@ const KV = {
   get(k) { return this.op('readonly', s => s.get(k)).catch(e => { logEvt('warn', 'kv.get', e); return undefined; }); },
   set(k, v) { return this.op('readwrite', s => s.put(v, k)); },
 };
+// Base de datos de monturas: otra base de datos ('dipfx-frames', versión 1, almacén 'frames'), para no tocar nunca la
+// principal. No se sube de versión: lo nuevo de una montura va en campos opcionales.
+const FDB = {
+  db: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    if (this._p) return this._p;
+    this._p = new Promise((res, rej) => {
+      const r = indexedDB.open('dipfx-frames', 1);
+      r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('frames')) r.result.createObjectStore('frames', { keyPath: 'id' }); };
+      r.onsuccess = () => { this.db = r.result; this.db.onversionchange = () => { this.db.close(); this.db = null; }; res(this.db); };
+      r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked'));
+    }).finally(() => { this._p = null; });
+    return this._p;
+  },
+  async tx(mode, fn) {
+    const d = await this.open();
+    return new Promise((res, rej) => {
+      const t = d.transaction('frames', mode), r = fn(t.objectStore('frames')); let out;
+      if (r) r.onsuccess = () => { out = r.result; };
+      t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+    });
+  },
+  all() { return this.tx('readonly', s => s.getAll()); },
+  put(f) { return this.tx('readwrite', s => s.put(f)); },
+  putMany(fs) { return this.tx('readwrite', s => { for (const f of fs) s.put(f); }); },
+  del(id) { return this.tx('readwrite', s => s.delete(id)); },
+  clear() { return this.tx('readwrite', s => s.clear()); },
+};
+let framesCache = [];
+async function loadFrames() {
+  try { framesCache = (await FDB.all()) || []; } catch (e) { logEvt('warn', 'frames.load', e); framesCache = []; }
+  framesCache.sort((a, b) => frameLabel(a).localeCompare(frameLabel(b), 'es'));
+  return framesCache;
+}
+async function saveFrame(f) {
+  const now = new Date().toISOString(), o = { ...f, id: f.id || uid(), created: f.created || now, updated: now };
+  await FDB.put(o); await loadFrames();
+  return o;
+}
 let peopleCache = [];
 async function loadPeople() {
   try { peopleCache = (await DB.all('people')) || []; } catch (e) { console.warn(e); toast(Lg('No se puede acceder al almacenamiento del navegador (¿modo privado?). Las medidas no se podrán guardar.', 'The browser storage is not available (private mode?). Measurements cannot be saved.')); peopleCache = []; }
@@ -3812,6 +4401,118 @@ async function savePersonModal() {
   const cb = pfCb; pfCb = null; if (cb) cb(o);
 }
 
+// ---------- Monturas: vista, ficha, CSV ----------
+async function renderFrames() {
+  await loadFrames();
+  const q = normTxt($('framesSearch').value), rows = framesCache.filter(f => frameMatch(f, q));
+  $('framesTable').querySelector('tbody').innerHTML = rows.map(f => `<tr class="click" data-fid="${esc(f.id)}"><td><b>${esc(frameName(f))}</b>${f.ref ? ` <span class="note">${esc(f.ref)}</span>` : ''}</td><td class="opt">${esc(f.color)}</td><td class="num">${frameSize(f) || '—'}</td><td class="num opt">${f.B ? fmt(f.B) : '—'}</td><td class="num opt">${f.ED ? fmt(f.ED) : '—'}</td><td class="num">${f.wrap != null ? `${fmt(f.wrap)}°` : '—'}</td><td class="opt">${fMount(f.mount)}${f.mat ? `${f.mount ? ' · ' : ''}${matLabel(f.mat)}` : ''}</td></tr>`).join('')
+    + (framesCache.length && !rows.length ? `<tr><td colspan="7" class="note">${Lg('Ninguna montura coincide con la búsqueda.', 'No frame matches the search.')}</td></tr>` : '');
+  $('framesEmpty').classList.toggle('hidden', framesCache.length > 0);
+  $('framesTable').classList.toggle('hidden', !framesCache.length);
+}
+const FM_FIELDS = { brand: 'fmBrand', model: 'fmModel', color: 'fmColor', ref: 'fmRef', A: 'fmA', DBL: 'fmDBL', B: 'fmB', ED: 'fmED', W: 'fmW', H: 'fmH', temple: 'fmTemple', src: 'fmSrc', mount: 'fmMount', mat: 'fmMat', wrap: 'fmWrap', curve: 'fmCurve', notes: 'fmNotes' };
+const FM_LABEL = { A: ['calibre A', 'eye size A'], DBL: ['puente DBL', 'DBL bridge'], B: ['altura B', 'height B'], ED: ['ED', 'ED'], W: ['ancho exterior', 'outer width'], H: ['altura exterior', 'outer height'], temple: ['varilla', 'temple'], wrap: ['galbe', 'wrap'], curve: ['curva base', 'base curve'], mount: ['montaje', 'mounting'], mat: ['material', 'material'], pads: ['plaquetas', 'nose pads'], src: ['origen', 'source'] };
+let fmEdit = null, fmCb = null;
+function openFrameModal(f, cb) {
+  fmEdit = f || null; fmCb = cb || null;
+  $('fmTitle').textContent = f ? Lg('Editar montura', 'Edit frame') : Lg('Nueva montura', 'New frame');
+  for (const k in FM_FIELDS) { const v = f ? f[k] : null; $(FM_FIELDS[k]).value = v == null ? (k === 'src' ? 'nominal' : '') : v; }
+  $('fmPads').value = f && f.pads != null ? (f.pads ? 'yes' : 'no') : '';
+  $('fmDel').classList.toggle('hidden', !f);
+  $('fmMsg').innerHTML = ''; $('frameModal').classList.remove('hidden');
+  setTimeout(() => { if (!$('frameModal').contains(document.activeElement)) $('fmBrand').focus(); }, 30);
+}
+async function saveFrameModal() {
+  const o = { ...(fmEdit || {}) }, err = m => { $('fmMsg').innerHTML = `<div class="errbox">${m}</div>`; };
+  for (const k in FM_FIELDS) o[k] = $(FM_FIELDS[k]).value;
+  o.pads = $('fmPads').value === 'yes' ? true : $('fmPads').value === 'no' ? false : null;
+  for (const k of ['mount', 'mat']) if (!o[k]) o[k] = null;
+  const { f, bad } = normFrame(o);
+  if (!f) { err(Lg('Escribe la marca o el modelo.', 'Type the brand or the model.')); return; }
+  if (bad.length) {
+    const why = k => k === 'W' && numIn(o.W) != null && numIn(o.W) >= FRAME_NUM.W[0] && numIn(o.W) <= FRAME_NUM.W[1]
+      ? Lg('ancho exterior (debe ser mayor que A + DBL + A)', 'outer width (must be larger than A + DBL + A)')
+      : FRAME_NUM[k] ? `${Lg(...FM_LABEL[k])} (${FRAME_NUM[k][0]}–${FRAME_NUM[k][1]})` : Lg(...(FM_LABEL[k] || [k, k]));
+    err(Lg('Revisa estos valores: ', 'Check these values: ') + bad.map(why).join(', ') + '.'); return;
+  }
+  if (framesCache.some(x => x.id !== f.id && frameKey(x) === frameKey(f))) { err(Lg('Ya hay una montura con la misma marca, modelo, color y calibre.', 'There is already a frame with the same brand, model, colour and size.')); return; }
+  let saved;
+  try { saved = await saveFrame(f); } catch (e) { logEvt('error', 'frame.save', e); err(`${Lg('No se pudo guardar', 'Could not save')}: ${esc(e.message || e)}`); return; }
+  logEvt('info', 'frame.save', { from: 'form', isNew: !fmEdit, A: saved.A, DBL: saved.DBL, W: saved.W, wrap: saved.wrap, src: saved.src });
+  $('frameModal').classList.add('hidden'); toast(fmEdit ? Lg('Montura actualizada', 'Frame updated') : Lg('Montura añadida', 'Frame added'));
+  const cb = fmCb; fmCb = null; fmEdit = null; if (cb) cb(saved);
+}
+async function deleteFrameModal() {
+  const f = fmEdit; if (!f) return;
+  if (!confirm(Lg(`¿Borrar la montura ${frameLabel(f)}? Las medidas que la usaron conservan sus datos.`, `Delete the frame ${frameLabel(f)}? The measurements that used it keep their data.`))) return;
+  try { await FDB.del(f.id); await loadFrames(); } catch (e) { logEvt('error', 'frame.del', e); $('fmMsg').innerHTML = `<div class="errbox">${esc(e.message || e)}</div>`; return; }
+  logEvt('info', 'frame.del', '');
+  $('frameModal').classList.add('hidden'); toast(Lg('Montura borrada', 'Frame deleted'));
+  const cb = fmCb; fmCb = null; fmEdit = null; if (wiz.frameSel === f.id) wiz.frameSel = null; if (cb) cb(null);
+}
+// Catálogo en CSV: se une con lo que ya hay (misma referencia, o misma marca, modelo, color y calibre: se actualiza)
+async function importFramesCsv(file) {
+  const msg = (cls, t) => { $('framesMsg').innerHTML = `<div class="${cls}">${t}</div>`; };
+  let r;
+  try { r = framesFromCSV(await file.text()); } catch (e) { logEvt('error', 'frames.import', e); msg('errbox', Lg('No se pudo leer el archivo.', 'The file could not be read.')); return; }
+  const unk = r.unknown.length ? ` ${Lg('Columnas no reconocidas (no se usan)', 'Unrecognised columns (not used)')}: ${esc(r.unknown.join(', '))}.` : '';
+  if (!r.frames.length) {
+    logEvt('warn', 'frames.import', { rows: 0, skipped: r.skipped, unknown: r.unknown.length });
+    msg('errbox', Lg('No hay ninguna montura en el archivo: hace falta una columna «Marca» o «Modelo» con valores y una fila por montura.', 'There is no frame in the file: it needs a “Brand” or “Model” column with values and one row per frame.') + unk); return;
+  }
+  await loadFrames();
+  const { add, update } = mergeFrames(framesCache, r.frames), now = new Date().toISOString();
+  try { await FDB.putMany(add.map(f => ({ ...f, id: uid(), created: now, updated: now })).concat(update.map(f => ({ ...f, updated: now })))); }
+  catch (e) { logEvt('error', 'frames.import', e); msg('errbox', `${Lg('No se pudo guardar', 'Could not save')}: ${esc(e.message || e)}`); return; }
+  logEvt('info', 'frames.import', { rows: r.frames.length, add: add.length, update: update.length, skipped: r.skipped, bad: r.bad, unknown: r.unknown.length });
+  await renderFrames();
+  const pl = (n, es1, esN, en1, enN) => Lg(n === 1 ? es1 : `${n} ${esN}`, n === 1 ? en1 : `${n} ${enN}`);
+  msg('okbox', `${pl(add.length, '1 montura nueva', 'monturas nuevas', '1 new frame', 'new frames')} ${Lg('y', 'and')} ${pl(update.length, '1 actualizada', 'actualizadas', '1 updated', 'updated')}.`
+    + (r.skipped ? ` ${pl(r.skipped, '1 fila sin marca ni modelo descartada', 'filas sin marca ni modelo descartadas', '1 row without brand or model skipped', 'rows without brand or model skipped')}.` : '')
+    + (r.bad ? ` ${pl(r.bad, '1 valor ilegible o fuera de rango descartado', 'valores ilegibles o fuera de rango descartados', '1 unreadable or out-of-range value discarded', 'unreadable or out-of-range values discarded')}.` : '') + unk);
+}
+function exportFramesCsv(example) {
+  const rows = example ? [{ brand: Lg('Ejemplo', 'Example'), model: 'M-100', color: Lg('negro', 'black'), ref: '', A: 52, DBL: 18, B: 40, ED: 56, W: 138, H: 44, temple: 145, mount: 'full', mat: 'acetate', pads: false, wrap: 5, curve: 4, src: 'nominal', notes: Lg('Borra esta fila de ejemplo', 'Delete this example row') }] : framesCache;
+  const name = example ? Lg('dipfx-monturas-plantilla.csv', 'dipfx-frames-template.csv') : Lg(`dipfx-monturas-${today()}.csv`, `dipfx-frames-${today()}.csv`);
+  download(name, new Blob(['﻿' + framesToCSV(rows, LANG)], { type: 'text/csv;charset=utf-8' }));
+  if (!example) { logEvt('info', 'frames.export', { n: rows.length }); $('framesMsg').innerHTML = `<div class="okbox">${Lg(`${rows.length} monturas exportadas.`, `${rows.length} frames exported.`)}</div>`; }
+}
+
+// ---------- Tipo de lente (Ajustes y primer paso de la medida) ----------
+const PERS_NAME = { panto: ['panto', 'pantoscopic tilt'], wrap: ['galbe', 'wrap'], bvd: ['vértice', 'vertex'] };
+const PERS_CHK = [['panto', 'persPantoChk'], ['wrap', 'persWrapChk'], ['bvd', 'persBvdChk']];
+function persSelText(sel) {
+  const ks = ['panto', 'wrap', 'bvd'].filter(k => sel && sel[k]).map(k => Lg(...PERS_NAME[k]));
+  if (!ks.length) return Lg('Ningún parámetro marcado en Ajustes', 'No parameter selected in Settings');
+  const list = ks.length === 1 ? ks[0] : ks.slice(0, -1).join(', ') + Lg(' y ', ' and ') + ks[ks.length - 1];
+  return Lg(`Además, ${list}`, `Also ${list}`);
+}
+function lensNote(lens, sel) {
+  if (lens !== 'custom') return Lg('Se hace solo la foto frontal: DIP de lejos y de cerca, monoculares y alturas pupilares (y las medidas de la montura).', 'Only the front photo is taken: distance and near PD, monocular PDs and pupil heights (and the frame measurements).');
+  const it = [];
+  if (sel.wrap) it.push(Lg('<b>Galbe</b>: se toma de la base de datos de monturas si la montura está y lo tiene; si no, se mide con la plantilla en la pantalla.', '<b>Wrap</b>: taken from the frame database if the frame is there and has it; otherwise it is measured with the on-screen template.'));
+  if (sel.panto || sel.bvd) it.push(Lg(`<b>${sel.panto && sel.bvd ? 'Panto y vértice' : sel.panto ? 'Panto' : 'Vértice'}</b>: con una foto de perfil, después de la frontal.`, `<b>${sel.panto && sel.bvd ? 'Pantoscopic tilt and vertex' : sel.panto ? 'Pantoscopic tilt' : 'Vertex'}</b>: with a profile photo, after the front one.`));
+  return it.length ? it.join('<br>') : Lg('Marca al menos un parámetro: si no, se mide como una lente no personalizada.', 'Select at least one parameter: otherwise it is measured as a standard lens.');
+}
+function renderLensUI() {
+  const custom = S.lens === 'custom';
+  for (const b of document.querySelectorAll('#lensSeg button')) b.classList.toggle('on', b.dataset.lens === S.lens);
+  $('persOpts').classList.toggle('off', !custom);
+  for (const [k, id] of PERS_CHK) { $(id).checked = !!S.persSel[k]; $(id).disabled = !custom; }
+  $('lensNote').innerHTML = lensNote(S.lens, S.persSel);
+  const c = lensCfg();
+  for (const b of document.querySelectorAll('#lensSegStep button')) b.classList.toggle('on', b.dataset.lens === c.lens);
+  $('lensStepSel').textContent = persSelText(c.sel);
+}
+// where: 'settings' (preferencia guardada) o 'step' (solo esta medida)
+function setLens(v, where) {
+  v = v === 'custom' ? 'custom' : 'standard';
+  if (where === 'step') wiz.lens = v; else { S.lens = v; savePrefs(); }
+  logEvt('info', 'lens.set', { where, lens: v, sel: v === 'custom' ? lensCfg().sel : null });
+  renderLensUI();
+  if (S.view === 'wizard' && wiz.step) renderStepper();
+}
+
 // ---------- Guardar la medida ----------
 async function fillSavePerson() {
   const ppl = await loadPeople();
@@ -3842,15 +4543,16 @@ async function saveMeasure() {
   let image = null, state = null;
   if ($('saveImg').checked) try { image = await snapshotBlob(); } catch (e) { console.warn(e); }
   try { state = await captureState($('saveImg').checked); } catch (e) { console.warn('estado', e); }
-  const ed = wiz.editing && wiz.editing.id === wiz.savedId ? wiz.editing : null;
+  const ed = wiz.editing && wiz.editing.id === wiz.savedId ? wiz.editing : null, lc = lensCfg();
   const rec = buildRecord(R, u, p, {
     id: wiz.savedId || uid(), personId: pid, frameName: $('saveFrameName').value.trim(), notes: $('saveNotes').value.trim(), pads, material: $('matSel').value,
     date: ed ? ed.date : undefined,
     camera: ed && ed.camera ? ed.camera : { label: S.camLabel || Lg('fotos subidas', 'uploaded photos'), dfov: r2(S.fov.dfov), src: S.fov.src }, image, text: $('copyArea').value, pers: R.pers || null,
+    lensType: lc.lens, persSel: lc.lens === 'custom' ? { panto: !!lc.sel.panto, wrap: !!lc.sel.wrap, bvd: !!lc.sel.bvd } : null, frameDb: wiz.frameDb || null,
   });
   rec.state = state;
   if (ed) { rec.editedAt = new Date().toISOString(); rec.original = ed.original || { date: ed.date, values: ed.values, frame: ed.frame, pers: ed.pers || null }; if (ed.job) rec.job = ed.job; }
-  logEvt('info', 'measure.save', { id: rec.id, person: pid, method: rec.method, edited: !!ed, pdFar: rec.values && rec.values.pdFar, img: !!image, state: !!state });
+  logEvt('info', 'measure.save', { id: rec.id, person: pid, method: rec.method, edited: !!ed, pdFar: rec.values && rec.values.pdFar, img: !!image, state: !!state, lens: rec.lensType, frameDb: !!rec.frameDb, scale: p.tpl && p.tpl.src === 'db' ? 'db' : null });
   try { await DB.put('measures', rec); } catch (e) { logEvt('error', 'measure.save', e); $('saveMsg').innerHTML = `<div class="errbox">${Lg('No se pudo guardar', 'Could not save')}: ${esc(e.message || e)}</div>`; return; }
   const was = wiz.savedId; wiz.savedId = rec.id; wiz.person = pid;
   const name = (peopleCache.find(q => q.id === pid) || {}).name || '';
@@ -3879,7 +4581,9 @@ async function captureState(withImages) {
     caps.push(o);
   }
   const inputs = {}; for (const id of STATE_INPUTS) inputs[id] = $(id).value;
-  return { v: 1, mode: M.mode, caps, inputs, wrap: wiz.wrap || null, tpl: S.tpl || null, fov: { dfov: S.fov.dfov, ref: S.fov.ref, src: S.fov.src, srcEn: S.fov.srcEn, kind: S.fov.kind } };
+  const lc = lensCfg();
+  return { v: 1, mode: M.mode, caps, inputs, wrap: wiz.wrap || null, tpl: S.tpl || null, fov: { dfov: S.fov.dfov, ref: S.fov.ref, src: S.fov.src, srcEn: S.fov.srcEn, kind: S.fov.kind },
+    lens: lc.lens, persSel: { ...lc.sel }, frameDb: wiz.frameDb || null, frameVia: wiz.frameVia || null, dbTpl: wiz.dbTpl || null };
 }
 async function editRecord(rec) {
   if (!rec.state) { openValuesEdit(rec); return; }
@@ -3901,6 +4605,13 @@ async function editRecord(rec) {
   if (st.fov) S.fov = { ...S.fov, ...st.fov };
   S.tpl = st.tpl || null; syncFovUI();
   Object.assign(wiz, { person: rec.personId, savedId: rec.id, editing: rec, wrap: st.wrap || null, profDone: true });
+  // tipo de lente y montura de la base de datos; las medidas anteriores a la 0.10 no los traen: si tenían
+  // personalización (perfil, galbe), se toman como lente personalizada con los tres parámetros
+  const legacyCustom = !!(rec.pers || st.wrap || st.caps.some(c => c.id === 'P'));
+  Object.assign(wiz, {
+    lens: st.lens || rec.lensType || (legacyCustom ? 'custom' : 'standard'), persSel: st.persSel || rec.persSel || { panto: true, wrap: true, bvd: true },
+    frameDb: st.frameDb || rec.frameDb || null, frameVia: st.frameVia || null, dbTpl: st.dbTpl || (st.tpl && st.tpl.src === 'db' ? st.tpl : null), tplSavedId: null, frameSel: null,
+  });
   $('saveFrameName').value = rec.frameName || ''; $('saveNotes').value = rec.notes || ''; $('saveImg').checked = !!caps.some((c, i) => st.caps[i].img);
   await loadPeople();
   showMeasure(caps.find(c => c.id === 'G') ? 'G' : caps[0].id);
@@ -4011,7 +4722,7 @@ async function renderRecord(id) {
   S.recView = m; go('record');
   if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
   const V = m.values, U = m.unc || {}, OI = Lg('OI', 'OS');
-  let h = `<div class="viewHead" style="margin-bottom:6px"><h1>${esc(p.name || Lg('Medida', 'Measurement'))}</h1></div><div class="pinfo"><span>${fdate(m.date)}</span><span>${Lg('Método', 'Method')}: ${Lg(METHOD_LABEL[m.method], METHOD_LABEL_EN[m.method]) || ''}</span>${m.frameName ? `<span>${Lg('Montura', 'Frame')}: <b>${esc(m.frameName)}</b></span>` : ''}</div>`;
+  let h = `<div class="viewHead" style="margin-bottom:6px"><h1>${esc(p.name || Lg('Medida', 'Measurement'))}</h1></div><div class="pinfo"><span>${fdate(m.date)}</span><span>${Lg('Método', 'Method')}: ${Lg(METHOD_LABEL[m.method], METHOD_LABEL_EN[m.method]) || ''}</span>${m.frameName ? `<span>${Lg('Montura', 'Frame')}: <b>${esc(m.frameName)}</b></span>` : ''}${m.lensType ? `<span>${m.lensType === 'custom' ? Lg('Lente personalizada', 'Personalised lens') : Lg('Lente no personalizada', 'Standard lens')}</span>` : ''}</div>`;
   if (m.editedAt) h += `<div class="note" style="margin-top:6px">${Lg(`Editada el ${fdate(m.editedAt)}${m.manualValues ? ' (valores corregidos a mano)' : ''}.`, `Edited on ${fdate(m.editedAt)}${m.manualValues ? ' (values corrected by hand)' : ''}.`)}${m.original && m.original.values ? ` ${Lg('Original', 'Original')}: ${Lg('DIP', 'PD')} ${fmt(m.original.values.pdFar)} · mono ${fmt(m.original.values.monoOD)} / ${fmt(m.original.values.monoOS)}${m.original.values.hOD != null ? ` · ${Lg('alturas', 'heights')} ${fmt(m.original.values.hOD)} / ${fmt(m.original.values.hOS)}` : ''}.` : ''}</div>`;
   if (m.sentAt) h += `<div class="note">${Lg(`Enviada al laboratorio el ${fdate(m.sentAt)}`, `Sent to the lab on ${fdate(m.sentAt)}`)}${m.job ? ` · JOB ${esc(m.job)}` : ''}.</div>`;
   // Foto y datos de la toma a la izquierda; a la derecha, los resultados en tres bloques:
@@ -4023,8 +4734,9 @@ async function renderRecord(id) {
   const tp = m.params.tpl, P = m.params;
   let frameNote = '';
   if (m.mounting) frameNote += `<div class="note" style="margin-top:6px">${mountLabel(m.mounting) || ''}${m.material ? ` · ${matLabel(m.material)}` : ''}${m.pads != null ? ` · ${Lg('plaquetas', 'nose pads')}: ${m.pads ? Lg('sí', 'yes') : 'no'}` : ''}</div>`;
-  if (tp) frameNote += `<div class="note" style="margin-top:4px">${Lg('Plantilla', 'Template')}: ${Lg('ancho', 'width')} ${fmt(tp.W)}${tp.DBL ? ` · A ${fmt(tp.Aod)} / ${fmt(tp.Aos)} · DBL ${fmt(tp.DBL)}` : ''} mm</div>`;
-  h += resultBlocks({ V, U, F: m.frame, pers: m.pers, P, vertexMeasured: m.vertexMeasured, frameNote });
+  if (m.frameDb) frameNote += `<div class="note" style="margin-top:4px">${Lg('Base de datos de monturas', 'Frame database')}: ${esc(frameLabel(m.frameDb))}</div>`;
+  if (tp) frameNote += `<div class="note" style="margin-top:4px">${tp.src === 'db' ? Lg('Escala de la base de datos', 'Scale from the database') : Lg('Plantilla', 'Template')}: ${tplText(tp)} mm</div>`;
+  h += resultBlocks({ V, U, F: m.frame, pers: m.pers, P, vertexMeasured: m.vertexMeasured, frameNote, lens: m.lensType || null });
   h += `</div><div class="rExtra">`;
   // Graduación, cámara, notas y avisos, debajo de la foto
   const rx = P.rx, rxs = e => !rx[e].s && !rx[e].c ? `<span class="note">${Lg('sin graduación introducida', 'no prescription entered')}</span>` : `${sgn(rx[e].s, 2)}${rx[e].c ? ` ${sgn(rx[e].c, 2)} × ${rx[e].a}°` : ''}`;
@@ -4043,8 +4755,9 @@ async function exportJson() {
   const people = await loadPeople(), ms = await loadMeasures(), withImg = $('exportImgs').checked;
   const measures = [];
   for (const m of ms) measures.push({ ...m, image: withImg && m.image instanceof Blob ? await blobToDataURL(m.image) : null });
-  download(`dipfx-copia-${today()}.json`, new Blob([JSON.stringify({ app: 'dipfx', version: 1, exported: new Date().toISOString(), people, measures })], { type: 'application/json' }));
-  $('dataMsg').innerHTML = `<div class="okbox">${Lg(`Copia de ${people.length} personas y ${measures.length} medidas descargada.`, `Backup of ${people.length} people and ${measures.length} measurements downloaded.`)}</div>`;
+  const frames = await loadFrames();   // base de datos de monturas (desde la 0.10)
+  download(`dipfx-copia-${today()}.json`, new Blob([JSON.stringify({ app: 'dipfx', version: 1, exported: new Date().toISOString(), people, measures, frames })], { type: 'application/json' }));
+  $('dataMsg').innerHTML = `<div class="okbox">${Lg(`Copia de ${people.length} personas, ${measures.length} medidas y ${frames.length} monturas descargada.`, `Backup of ${people.length} people, ${measures.length} measurements and ${frames.length} frames downloaded.`)}</div>`;
 }
 async function exportCsv() {
   const people = await loadPeople(), ms = await loadMeasures();
@@ -4057,29 +4770,59 @@ async function importJson(file) {
   if (!r.ok) { $('dataMsg').innerHTML = `<div class="errbox">${Lg(r.error, 'The file is not a DipFx backup.')}</div>`; return; }
   for (const p of r.people) await DB.put('people', p);
   for (const m of r.measures) { const im = typeof m.image === 'string' && m.image.startsWith('data:') ? await (await fetch(m.image)).blob() : null; await DB.put('measures', { ...m, image: im }); }
-  $('dataMsg').innerHTML = `<div class="okbox">${Lg(`Importadas ${r.people.length} personas y ${r.measures.length} medidas${r.skipped ? ` (${r.skipped} entradas incompletas descartadas)` : ''}.`, `Imported ${r.people.length} people and ${r.measures.length} measurements${r.skipped ? ` (${r.skipped} incomplete entries skipped)` : ''}.`)}</div>`;
+  if (r.frames.length) { await FDB.putMany(r.frames); await loadFrames(); }
+  const nf = r.frames.length ? Lg(` y ${r.frames.length} monturas`, ` and ${r.frames.length} frames`) : '';
+  $('dataMsg').innerHTML = `<div class="okbox">${Lg(`Importadas ${r.people.length} personas y ${r.measures.length} medidas${nf}${r.skipped ? ` (${r.skipped} entradas incompletas descartadas)` : ''}.`, `Imported ${r.people.length} people and ${r.measures.length} measurements${nf}${r.skipped ? ` (${r.skipped} incomplete entries skipped)` : ''}.`)}</div>`;
   await renderPeople();
 }
 // Preferencias (método, exigencia, voz)
-function savePrefs() { store.set('dipapp.prefs', { mode: S.mode, tol: S.tolKey, voice: S.voice, who: S.who, pers: S.pers, lang: LANG }); }
+function savePrefs() { store.set('dipapp.prefs', { mode: S.mode, tol: S.tolKey, voice: S.voice, who: S.who, lens: S.lens, persSel: S.persSel, lang: LANG }); }
 function loadPrefs() {
   const p = store.get('dipapp.prefs'); if (!p) return;
   if (METHOD_NAME[p.mode]) { S.mode = p.mode; M.mode = p.mode; $('modeSel').value = p.mode; }
   if (TOLS[p.tol]) { S.tolKey = p.tol; $('tolSel').value = p.tol; }
   if (typeof p.voice === 'boolean') { S.voice = p.voice; $('voiceChk').checked = p.voice; }
   if (p.who) setWho(p.who);
-  if (typeof p.pers === 'boolean') { S.pers = p.pers; $('persChk').checked = p.pers; }
+  // tipo de lente; hasta la 0.9 era una casilla (pers: medir panto, vértice y galbe)
+  if (p.lens === 'custom' || p.lens === 'standard') S.lens = p.lens; else if (p.pers === true) S.lens = 'custom';
+  if (p.persSel && typeof p.persSel === 'object') S.persSel = { panto: p.persSel.panto !== false, wrap: p.persSel.wrap !== false, bvd: p.persSel.bvd !== false };
   if (p.lang) LANG = p.lang === 'en' ? 'en' : 'es';
 }
 function setupAppEvents() {
   document.addEventListener('click', ev => {
-    const nv = ev.target.closest('[data-view]'); if (nv) { go(nv.dataset.view); if (nv.dataset.view === 'people') renderPeople(); return; }
+    const nv = ev.target.closest('[data-view]'); if (nv) { go(nv.dataset.view); if (nv.dataset.view === 'people') renderPeople(); if (nv.dataset.view === 'frames') { $('framesMsg').innerHTML = ''; renderFrames(); } return; }
     const pr = ev.target.closest('[data-person]'); if (pr) { renderPerson(pr.dataset.person); return; }
     const rc = ev.target.closest('[data-rec]'); if (rc) { renderRecord(rc.dataset.rec); return; }
-    const pk = ev.target.closest('[data-pick]'); if (pk) { wiz.person = pk.dataset.pick; nextAfterPerson(); }
+    const pk = ev.target.closest('[data-pick]'); if (pk) { wiz.person = pk.dataset.pick; nextAfterPerson(); return; }
+    const fp = ev.target.closest('[data-fpick]'); if (fp) { wiz.frameSel = fp.dataset.fpick; renderFramePick(); return; }
+    const fe = ev.target.closest('[data-fedit]'); if (fe) { const f = framesCache.find(x => x.id === fe.dataset.fedit); if (f) openFrameModal(f, () => renderFramePick()); return; }
+    const fi = ev.target.closest('[data-fid]'); if (fi) { const f = framesCache.find(x => x.id === fi.dataset.fid); if (f) openFrameModal(f, () => renderFrames()); }
   });
   $('peopleSearch').addEventListener('input', renderPeople);
-  $('persChk').addEventListener('change', e => { S.pers = e.target.checked; savePrefs(); });
+  // tipo de lente: en Ajustes (preferencia) y en el primer paso (solo esta medida)
+  $('lensSeg').addEventListener('click', e => { const b = e.target.closest('button[data-lens]'); if (b) setLens(b.dataset.lens, 'settings'); });
+  $('lensSegStep').addEventListener('click', e => { const b = e.target.closest('button[data-lens]'); if (b) setLens(b.dataset.lens, 'step'); });
+  for (const [k, id] of PERS_CHK) $(id).addEventListener('change', e => { S.persSel = { ...S.persSel, [k]: e.target.checked }; savePrefs(); renderLensUI(); logEvt('info', 'lens.params', S.persSel); });
+  // monturas: vista, ficha y paso de la medida
+  $('framesSearch').addEventListener('input', renderFrames);
+  $('frameAddBtn').addEventListener('click', () => openFrameModal(null, () => renderFrames()));
+  $('framesImport').addEventListener('change', e => { const f = e.target.files[0]; if (f) importFramesCsv(f); e.target.value = ''; });
+  $('framesExport').addEventListener('click', () => exportFramesCsv(false));
+  $('framesTemplate').addEventListener('click', () => exportFramesCsv(true));
+  $('framesWipe').addEventListener('click', async () => {
+    if (!framesCache.length || !confirm(Lg(`¿Borrar las ${framesCache.length} monturas de la base de datos? No se puede deshacer. Las medidas guardadas conservan sus datos.`, `Delete the ${framesCache.length} frames in the database? This cannot be undone. Saved measurements keep their data.`))) return;
+    await FDB.clear(); logEvt('info', 'frames.wipe', ''); await renderFrames();
+    $('framesMsg').innerHTML = `<div class="okbox">${Lg('Base de datos de monturas vacía.', 'Frame database emptied.')}</div>`;
+  });
+  $('fmSave').addEventListener('click', saveFrameModal);
+  $('fmDel').addEventListener('click', deleteFrameModal);
+  $('fmCancel').addEventListener('click', () => { $('frameModal').classList.add('hidden'); fmCb = null; fmEdit = null; });
+  $('frameSearch').addEventListener('input', renderFramePick);
+  $('frameNewBtn').addEventListener('click', () => openFrameModal(null, f => { if (f) wiz.frameSel = f.id; renderFramePick(); }));
+  $('frameBack').addEventListener('click', () => { showStep('person'); renderStepPerson(); });
+  $('frameOk').addEventListener('click', () => { const f = framesCache.find(x => x.id === wiz.frameSel); if (f) useFrame(f); });
+  $('frameMeasureBtn').addEventListener('click', () => { clearDbFrame(); wiz.frameVia = 'tpl'; logEvt('info', 'frame.pick', 'template'); openTpl(); });
+  $('frameNoneBtn').addEventListener('click', () => { clearDbFrame(); wiz.frameVia = null; logEvt('info', 'frame.pick', 'none'); afterFrame(); });
   $('langSel').addEventListener('change', e => { applyLang(e.target.value); savePrefs(); });
   $('profStart').addEventListener('click', startProfile);
   $('profSkip').addEventListener('click', () => { wiz.profDone = true; showMeasure('G'); });
@@ -4432,7 +5175,62 @@ const I18N_EN = {
 "Enviar": "Send",
 "Corregir los valores": "Correct the values",
 "Esta medida se guardó con una versión anterior, sin las fotos ni los marcadores editables: puedes corregir los valores a mano. Se conservan los originales.": "This measurement was saved with an earlier version, without editable photos or markers: you can correct the values by hand. The originals are kept.",
-"Guardar cambios": "Save changes"
+"Guardar cambios": "Save changes",
+// base de datos de monturas y tipo de lente (0.10)
+"Monturas": "Frames",
+"+ Nueva montura": "+ New frame",
+"Con la montura en la base de datos no hace falta medirla sobre la pantalla: su calibre y su puente dan la escala de la foto y, si lo tiene, su galbe se usa directamente.": "With the frame in the database there is no need to measure it on the screen: its eye size and bridge give the photo scale and, if it has one, its wrap angle is used directly.",
+"Marca y modelo": "Brand and model",
+"Color": "Colour",
+"Calibre": "Size",
+"Galbe": "Wrap",
+"Aún no hay monturas en la base de datos": "There are no frames in the database yet",
+"Añade las monturas que usas o importa el catálogo de tu proveedor en CSV. También puedes guardar una montura al medirla sobre la pantalla.": "Add the frames you use or import your supplier’s catalogue as CSV. You can also save a frame when you measure it on the screen.",
+"Importar y exportar": "Import and export",
+"Un archivo CSV con una fila por montura, separado por «;» o «,». Columnas que se reconocen: Marca, Modelo, Color, Referencia, A, DBL, B, ED, Ancho exterior, Altura exterior, Varilla, Montaje, Material, Plaquetas, Galbe, Curva base, Origen y Notas (también en inglés: Brand, Model, Eye size, Bridge…), o una columna «Medida» con el marcado (52□18-145). Si la montura ya existe (misma referencia, o misma marca, modelo, color y calibre), se actualiza.": "A CSV file with one row per frame, separated by “;” or “,”. Recognised columns: Brand, Model, Colour, Reference, A, DBL, B, ED, Outer width, Outer height, Temple, Mounting, Material, Nose pads, Wrap, Frame curve, Source and Notes (also in Spanish: Marca, Modelo, Calibre, Puente…), or a “Size” column with the marking (52□18-145). If the frame already exists (same reference, or same brand, model, colour and size), it is updated.",
+"Importar monturas (CSV)": "Import frames (CSV)",
+"Exportar monturas (CSV)": "Export frames (CSV)",
+"Descargar plantilla CSV": "Download CSV template",
+"Borrar todas las monturas": "Delete all frames",
+"La base de datos de monturas se guarda solo en este navegador y entra en la copia de seguridad (Ajustes → Datos).": "The frame database is stored only in this browser and is included in the backup (Settings → Data).",
+"Buscar por marca, modelo, color o referencia": "Search by brand, model, colour or reference",
+"Tipo de lente": "Lens type",
+"No personalizada": "Standard",
+"Solo DIP y alturas pupilares, con la foto frontal": "PD and pupil heights only, with the front photo",
+"Personalizada": "Personalised",
+"Además, panto, galbe y vértice": "Also pantoscopic tilt, wrap and vertex",
+"¿Qué montura lleva?": "Which frame is it?",
+"No está: medirla sobre la pantalla": "Not there: measure it on the screen",
+"Continuar sin elegir montura": "Continue without choosing a frame",
+"Guardar esta montura en la base de datos (así no habrá que volver a medirla)": "Save this frame to the database (so it will not need to be measured again)",
+"Marca": "Brand",
+"Modelo": "Model",
+"Si escribes la marca o el modelo, al pulsar «Siguiente» se guardan el ancho exterior, el calibre y el puente (con cada lente marcada), el tipo, el material y las plaquetas. Si después se mide el galbe, también.": "If you type the brand or the model, pressing “Next” saves the outer width, the eye size and the bridge (with each lens marked), the type, the material and the nose pads. If the wrap angle is measured afterwards, it is saved too.",
+"Guardar el galbe en la ficha de la montura (base de datos)": "Save the wrap angle in the frame record (database)",
+"Decide qué se mide en cada medida. También se puede cambiar en el primer paso de la medida.": "Decides what is measured in each measurement. It can also be changed in the first step of a measurement.",
+"Personalizada (freeform)": "Personalised (freeform)",
+"Además, los parámetros de posición de uso que elijas": "Also the position-of-wear parameters you choose",
+"Ángulo pantoscópico": "Pantoscopic tilt",
+"Distancia al vértice (BVD)": "Back vertex distance (BVD)",
+"Nueva montura": "New frame",
+"Color o acabado": "Colour or finish",
+"Referencia (código, EAN)": "Reference (code, EAN)",
+"Medidas de caja (boxing), en mm": "Boxing measurements, in mm",
+"Calibre A": "Eye size A",
+"Puente DBL": "DBL bridge",
+"Altura B": "Height B",
+"Diámetro efectivo ED": "Effective diameter ED",
+"Ancho exterior del frente": "Outer width of the front",
+"Altura exterior del frente": "Outer height of the front",
+"Largo de varilla": "Temple length",
+"Origen de las medidas": "Source of the measurements",
+"Fabricante (marcado, ±0,5 mm)": "Manufacturer (marking, ±0.5 mm)",
+"Trazador o medida propia": "Tracer or own measurement",
+"Plantilla en la pantalla": "On-screen template",
+"Tipo y forma": "Type and shape",
+"Curva base de la montura (D)": "Frame base curve (D)",
+"El calibre A y el puente DBL dan la escala de la foto en el método montura: con ellos no hace falta medir la montura sobre la pantalla. El ancho exterior del frente, a la altura del centro de las lentes, añade una segunda referencia. La altura exterior del frente da la escala de la foto de perfil. Si la lente es personalizada y se pide el galbe, el de la ficha se usa sin medirlo.": "The eye size A and the DBL bridge give the photo scale in the frame method: with them the frame does not need to be measured on the screen. The outer width of the front, at the height of the lens centres, adds a second reference. The outer height of the front gives the scale of the profile photo. If the lens is personalised and the wrap angle is requested, the one in the record is used without measuring it.",
+"Borrar esta montura": "Delete this frame"
 };
 const I18N_TXT = new WeakMap(), I18N_ATTR = new WeakMap();
 // ---------- Registro de actividad: tarjeta de Ajustes ----------
@@ -4440,9 +5238,10 @@ function logCountUI() { const el = $('logStatus'); if (el) el.textContent = Lg(`
 async function logReport() {
   const meta = { [Lg('versión', 'version')]: APP_VERSION, [Lg('fecha', 'date')]: new Date().toISOString(), url: location.origin + location.pathname, [Lg('navegador', 'browser')]: navigator.userAgent,
     [Lg('pantalla', 'screen')]: `${screen.width}×${screen.height} @${devicePixelRatio} · ${Lg('ventana', 'window')} ${innerWidth}×${innerHeight}`, [Lg('instalada', 'installed')]: matchMedia('(display-mode: standalone)').matches,
-    [Lg('idioma', 'language')]: `${LANG} (${navigator.language})`, [Lg('ajustes', 'settings')]: { mode: S.mode, who: S.who, pers: S.pers, fov: S.fov && { dfov: S.fov.dfov, src: S.fov.src }, cam: S.camLabel || null },
+    [Lg('idioma', 'language')]: `${LANG} (${navigator.language})`, [Lg('ajustes', 'settings')]: { mode: S.mode, who: S.who, lens: S.lens, persSel: S.persSel, fov: S.fov && { dfov: S.fov.dfov, src: S.fov.src }, cam: S.camLabel || null },
     [Lg('calibración de pantalla', 'screen calibration')]: scrCal() };
   try { const d = await DB.open(); meta['IndexedDB'] = { v: d.version, stores: [...d.objectStoreNames] }; meta[Lg('datos', 'data')] = { people: (await DB.all('people')).length, measures: (await DB.all('measures')).length }; } catch (e) { meta['IndexedDB'] = 'ERROR ' + logMsg(e, 200); }
+  try { meta[Lg('monturas', 'frames')] = ((await FDB.all()) || []).length; } catch (e) { meta[Lg('monturas', 'frames')] = 'ERROR ' + logMsg(e, 200); }
   try { const q = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate(); if (q) meta[Lg('almacenamiento', 'storage')] = `${(q.usage / 1e6).toFixed(1)} / ${(q.quota / 1e6).toFixed(0)} MB`; } catch { }
   return logToText(LOGS, meta);
 }
@@ -4475,12 +5274,15 @@ function applyLang(lang) {
   translateStatic();
   if (typeof logCountUI === 'function') logCountUI();
   setModeUI(); renderScrStatus(); renderCamStatus(); renderDevInfo(); syncFovUI(); lmsUI();
+  renderLensUI();
   if (S.view === 'people') renderPeople();
+  if (S.view === 'frames') renderFrames();
   if (S.view === 'person' && S.personView) renderPerson(S.personView);
   if (S.view === 'record' && S.recView) renderRecord(S.recView.id);
   if (S.view === 'wizard' && wiz.step) {
     if (wiz.step === 'person') { showStep('person'); renderStepPerson(); }
-    else if (wiz.step === 'frame') { showStep('frame'); tplWarn(); tplDraw(); $('tplKicker').textContent = `${Lg('Paso', 'Step')} ${wizSteps().indexOf('frame') + 1} ${Lg('de', 'of')} ${wizSteps().length} · ${Lg('Montura', 'Frame')}`; }
+    else if (wiz.step === 'framePick') openFramePick();
+    else if (wiz.step === 'frame') { showStep('frame'); tplWarn(); tplDraw(); $('tplKicker').textContent = stepKicker('frame', 'Montura', 'Frame'); }
     else if (wiz.step === 'wrap') openWrap();
     else if (wiz.step === 'profile') openProfile();
     else if (wiz.step === 'review' && M.caps.length) showMeasure(view);
@@ -4512,7 +5314,7 @@ $('contBtn').addEventListener('click', () => { S.step = 'G'; $('between').classL
 $('stopBtn').addEventListener('click', () => {
   if (live.kind === 'profile') { stopCamera(); live.kind = null; $('livePanel').classList.add('hidden'); $('manualBtn').textContent = Lg('Capturar ya', 'Capture now'); fsExit(); openProfile(); return; }
   stopCamera();
-  if (S.pers) openWrap(); else if (S.mode === 'frame') openTpl(); else { showStep('person'); renderStepPerson(); }
+  backFromCamera();
 });
 $('manualBtn').addEventListener('click', () => {
   if (live.kind === 'profile') { const ok = !profChecks().some(c => !c.ok); if (ok) profShot(); else live.pendingShot = true; return; }
@@ -4574,7 +5376,7 @@ async function processFiles() {
   // fotos subidas: una medida nueva, salvo que se esté completando otra de fotos subidas (iris: sin gafas y con gafas)
   if (!M.caps.length || M.caps.some(c => !c.uploaded) || M.mode !== S.mode) {
     M = { mode: S.mode, caps: [] }; lastRes = null; resetMeasureInputs();
-    Object.assign(wiz, { person: null, savedId: null, wrap: null, profDone: true, editing: null });
+    Object.assign(wiz, { person: null, savedId: null, wrap: null, profDone: true, editing: null, lens: null, persSel: null, frameDb: null, dbTpl: null, frameVia: null, tplSavedId: null, frameSel: null });
   }
   M.mode = S.mode;
   if (S.mode === 'iris') {
@@ -4583,7 +5385,7 @@ async function processFiles() {
     else if (M.caps.find(c => c.id === 'G') && M.caps.find(c => c.id === 'N')) await reanalyzeG();
     if (!M.caps.find(c => c.id === 'N')) { $('loadMsg').innerHTML = `<div class="warnbox">${Lg('Carga también la foto SIN gafas.', 'Also load the photo WITHOUT glasses.')}</div>`; return; }
   } else if (pending.G) {
-    if (S.mode === 'frame' && !S.tpl) { const sv = store.get(TPL_KEY); if (sv && sv.lines) { const t = tplFromLines(sv.lines); S.tpl = sv.inner === false ? { W: t.W } : t; } }
+    if (S.mode === 'frame' && (!S.tpl || S.tpl.src === 'db')) { const sv = store.get(TPL_KEY); if (sv && sv.lines) { const t = tplFromLines(sv.lines); S.tpl = sv.inner === false ? { W: t.W } : t; } }
     const cap = await analyzeCapture(pending.G, null, 'G'); pending.G = null; if (cap) M.caps = [cap];
     if (S.mode === 'frame') fillTplMeas();
   }
@@ -4594,7 +5396,7 @@ $('fileN').addEventListener('change', async e => { const f = e.target.files[0]; 
 $('fileG').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; pending.G = await fileToCanvas(f); e.target.value = ''; processFiles(); });
 
 // Registro: funciones principales del flujo (se envuelven antes de conectar los eventos)
-startMeasure = logWrap('measure.start', startMeasure, pid => ({ person: pid || null, mode: S.mode, who: S.who, pers: !!S.pers }));
+startMeasure = logWrap('measure.start', startMeasure, pid => ({ person: pid || null, mode: S.mode, who: S.who, lens: S.lens, persSel: S.lens === 'custom' ? S.persSel : null, frames: framesCache.length }));
 saveMeasure = logWrap('measure.saveClick', saveMeasure);
 editRecord = logWrap('measure.edit', editRecord, r => ({ id: r && r.id, state: !!(r && r.state) }));
 captureBurst = logWrap('capture.burst', captureBurst, () => ({ W: S.W, H: S.H, mode: S.mode, who: S.who }));
@@ -4614,6 +5416,8 @@ lmsUI();
 setWho('selfie');
 LANG = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
 loadPrefs();
+renderLensUI();
+loadFrames();
 renderCamStatus();
 setModeUI();
 detectDevice();
