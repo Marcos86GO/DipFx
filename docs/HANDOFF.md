@@ -170,6 +170,14 @@ Contexto del usuario: optometrista formado en España, sin licencia en EE. UU. D
 - La app sigue publicándose en GitHub Pages: Bitbucket solo publica en `<workspace>.bitbucket.io` y `iot_development_es` lleva guiones bajos, que no valen en una dirección web (error 400). Renombrar el *workspace* afectaría a otros proyectos, y cambiar la dirección de la app dejaría atrás los datos de los navegadores.
 - Regla (en CLAUDE.md, README, HANDOFF_COMPLETO e instrucciones del proyecto de Claude): cada cambio en `main` se sube a Bitbucket y después a GitHub, y se comprueba que Pages publica la versión nueva.
 
+## Sesión del 15 dic 2026: barrido de cabeza antes de la foto frontal (0.11.0)
+
+- Petición: hacer girar la cabeza arriba y abajo y a los lados, decidir la posición más recta y guiar después a ella antes de mirar a la cámara para la ráfaga.
+- Decisión óptica: el «0°» del modelo de MediaPipe no es la postura de cada persona. Para el **cabeceo**, la referencia no es «la cabeza recta según el modelo», sino la **postura natural** (autoequilibrio de Solow y Tallgren: arriba y abajo cada vez menos hasta asentarse), que es en la que se usa la lente y la que pide la medida de alturas. Para el **giro**, la posición frontal se estima con tres referencias (modelo, simetría de la nariz y versión de los ojos que miran a la cámara) y se toma la mediana; su dispersión va al ±.
+- Implementado: `nodAnalyze`, `shakeAnalyze`, `poseResidual` en CORE (7 pruebas); `sweepGuide` en el bucle en vivo (selfie y óptico, con voz y progreso); la referencia se reutiliza en la medida (`wiz.poseRef`), se guarda en `cap.pose.ref`, aparece en los detalles técnicos y entra en el ±. Ajustes → Captura permite desactivarlo. Si no se completa en 25 s, se sigue con el modelo y se avisa.
+- e2e: el detector simulado hace el barrido (cabeceo que se asienta en 3°, giro de ±12°) y se comprueba la referencia (3° y 0°).
+- Pendiente: probarlo con caras reales (umbrales, tiempos, si la gente entiende «cada vez menos» y si la mirada se mantiene en la cámara al girar).
+
 ## Preguntas abiertas para el usuario
 
 - ¿Hay acceso a equipos de referencia (pupilómetro, centrador digital, trazador de monturas) para crear un banco de fotos reales etiquetadas?

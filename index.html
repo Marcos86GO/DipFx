@@ -221,7 +221,8 @@ body.noscroll{overflow:hidden}
 .gIcon{flex:0 0 auto;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acc2);color:var(--acc)}
 .gIcon svg{width:36px;height:36px}
 .gIcon.ok{background:#e6f5ec;color:var(--ok)}
-#msg{font-size:21px;font-weight:600;line-height:1.25;margin:0;min-height:0}
+#msg{font-size:21px;font-weight:600;line-height:1.25;margin:0;min-height:0;white-space:pre-line}
+#msg .prog{display:block;font-size:.72em;font-weight:400;margin-top:4px;opacity:.85}
 #msg.ok{color:var(--ok)} #msg.bad{color:var(--ink)}
 .gFoot{display:flex;align-items:center;gap:10px;margin-top:8px}
 .dots{display:flex;gap:5px;flex-wrap:wrap;flex:1 1 auto}
@@ -665,6 +666,7 @@ body.noscroll{overflow:hidden}
       </div>
       <div class="row"><label class="f">¿Quién hace la foto?<select id="whoSel"><option value="selfie">La propia persona (selfie)</option><option value="operator">Otra persona (óptico), con la cámara trasera</option></select></label></div>
       <div class="row"><label class="chk"><input type="checkbox" id="voiceChk" checked> Guía por voz (la persona mira a la cámara y no puede leer la pantalla)</label></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="sweepChk" checked> Barrido de cabeza antes de la foto frontal: arriba y abajo hasta la postura natural, y a los lados para hallar la posición frontal</label></div>
       <details><summary>Cómo hacer una buena captura</summary>
         <ol>
           <li><b>Desactiva el encuadre automático</b>: Center Stage (Mac/iPad), «Encuadre automático» de Windows Studio Effects o el software del fabricante.</li>
@@ -1100,6 +1102,81 @@ function poseFromMatrix(mat) {
   const g = (r, c) => colMajor ? d[c * 4 + r] : d[r * 4 + c];
   const fx = g(0, 2), fy = g(1, 2), fz = g(2, 2);
   return { yaw: Math.atan2(fx, fz) / DEG, pitch: Math.atan2(fy, Math.hypot(fx, fz)) / DEG };
+}
+// ---------- Barrido de cabeza antes de la foto frontal: postura de referencia ----------
+// El «0°» del modelo facial de MediaPipe es el de una cara canónica, no el de cada persona. Antes de la foto
+// frontal la persona, sin dejar de mirar a la cámara, mueve la cabeza arriba y abajo y después a los lados:
+//  · cabeceo: postura natural de la cabeza por autoequilibrio (Solow y Tallgren, 1971). La persona mueve la
+//    cabeza arriba y abajo, cada vez menos, y se queda en su postura natural. Es la referencia de las alturas:
+//    la lente se usa en esa postura, no con la cabeza a «0°» del modelo;
+//  · giro: posición frontal (la cámara en el plano medio de la cara). Se estima con tres referencias y se toma
+//    su mediana: el 0° del modelo, el giro en que la nariz queda centrada entre los contornos de la cara
+//    (recta de r2d frente al giro en todo el barrido) y el giro en que los dos ojos, que miran a la cámara,
+//    están igual de girados en sus órbitas (recta de la versión frente al giro: al girar la cabeza, los ojos
+//    giran al revés para seguir mirando a la cámara).
+// Las muestras son { t (ms), pitch, yaw (°, con el convenio de signos ya aplicado), r2d, version }.
+const SWEEP = { nodRange: 10, nodSide: 4, shakeSide: 6, settleMs: 1000, settleSd: 0.8, maxRef: 8, minN: 12 };
+function meanSd(v) {
+  const n = v.length; if (!n) return { mean: NaN, sd: NaN };
+  const m = v.reduce((s, x) => s + x, 0) / n;
+  return { mean: m, sd: Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / n) };
+}
+// Recta por mínimos cuadrados y = a + b·x, con su r²
+function linFit(xs, ys) {
+  const n = xs.length; if (n < 3) return null;
+  const mx = xs.reduce((s, x) => s + x, 0) / n, my = ys.reduce((s, y) => s + y, 0) / n;
+  let sxx = 0, syy = 0, sxy = 0;
+  for (let i = 0; i < n; i++) { sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; sxy += (xs[i] - mx) * (ys[i] - my); }
+  if (sxx < 1e-9) return null;
+  const b = sxy / sxx;
+  return { a: my - b * mx, b, r2: syy > 1e-12 ? sxy * sxy / (sxx * syy) : 0, n };
+}
+// ¿Lleva la cabeza quieta el último tramo de `ms`? Mediana y desviación de ese tramo
+function settledTail(samples, key, ms, sdMax) {
+  if (!samples.length) return { ok: false };
+  const tEnd = samples[samples.length - 1].t;
+  if (tEnd - samples[0].t < ms * 0.95) return { ok: false };
+  const w = samples.filter(s => s.t >= tEnd - ms).map(s => s[key]).filter(isFinite);
+  if (w.length < 5) return { ok: false };
+  const { sd } = meanSd(w);
+  return { ok: sd <= sdMax, med: median(w), sd, n: w.length };
+}
+// Cabeceo: hecho cuando la cabeza ha subido y bajado (recorrido ≥ nodRange, a los dos lados de la postura final)
+// y después se ha quedado quieta settleMs. La referencia es la mediana de ese tramo quieto.
+function nodAnalyze(samples, o = {}) {
+  const p = { ...SWEEP, ...o }, v = samples.map(s => s.pitch).filter(isFinite);
+  if (!v.length) return { done: false, up: false, down: false, settled: false, range: 0 };
+  const st = settledTail(samples, 'pitch', p.settleMs, p.settleSd);
+  const c = st.ok ? st.med : median(v), mx = Math.max(...v), mn = Math.min(...v);
+  const up = mx - c >= p.nodSide, down = c - mn >= p.nodSide, range = mx - mn;
+  const done = !!st.ok && up && down && range >= p.nodRange;
+  return { done, up, down, settled: !!st.ok, range, ref: done ? st.med : null, sd: done ? st.sd : null };
+}
+// Giro: hecho cuando la cabeza ha girado al menos shakeSide a cada lado. La referencia es la mediana de las
+// estimaciones válidas (modelo, nariz y ojos); su ± es la mitad de su dispersión (mínimo 0,5°; 1,5° si solo hay el modelo).
+function shakeAnalyze(samples, o = {}) {
+  const p = { ...SWEEP, ...o }, s = samples.filter(q => isFinite(q.yaw));
+  const ys = s.map(q => q.yaw), mx = ys.length ? Math.max(...ys) : 0, mn = ys.length ? Math.min(...ys) : 0;
+  const left = mx >= p.shakeSide, right = mn <= -p.shakeSide;
+  const done = left && right && s.length >= p.minN;
+  const est = { model: 0, nose: null, eyes: null };
+  if (done) {
+    const sn = s.filter(q => Math.abs(q.yaw) <= 20 && isFinite(q.r2d));
+    const fn = linFit(sn.map(q => q.yaw), sn.map(q => q.r2d));
+    if (fn && fn.b > 0 && fn.r2 >= 0.8) { const x0 = -fn.a / fn.b; if (Math.abs(x0) <= p.maxRef) est.nose = x0; }
+    const se = s.filter(q => Math.abs(q.yaw) <= 20 && isFinite(q.version) && Math.abs(q.version) < 0.3);
+    const fe = linFit(se.map(q => q.yaw), se.map(q => q.version));
+    if (fe && fe.b < 0 && fe.r2 >= 0.5) { const x0 = -fe.a / fe.b; if (Math.abs(x0) <= p.maxRef) est.eyes = x0; }
+  }
+  const vals = [est.model, est.nose, est.eyes].filter(x => x != null).sort((a, b) => a - b);
+  const ref = !done ? null : vals.length === 2 ? (vals[0] + vals[1]) / 2 : median(vals);
+  const sd = !done ? null : vals.length > 1 ? Math.max(0.5, (vals[vals.length - 1] - vals[0]) / 2) : 1.5;
+  return { done, left, right, ref, sd, est, n: s.length };
+}
+// Postura respecto a la referencia del barrido (sin barrido, respecto al 0° del modelo)
+function poseResidual(pose, ref) {
+  const r = ref || { yaw: 0, pitch: 0 };
+  return { yaw: (pose.yaw || 0) - (r.yaw || 0), pitch: (pose.pitch || 0) - (r.pitch || 0) };
 }
 // ---------- Óptica: aumento aparente del iris visto a través de una lente gruesa ----------
 const E_L = 3.0;           // córnea → plano limbo/pupila (mm)
@@ -1684,8 +1761,10 @@ function solveWithUnc(M, p, sf) {
   }
   // postura residual: al fijar la cámara con la cabeza girada/inclinada, los ojos rotan en la órbita
   const G = M.caps.find(c => c.id === 'G'), rf = (base.G && base.G.rf) ? base.G.rf.od : 25.5;
+  // (respecto a la postura de referencia del barrido, con su incertidumbre, si la hay)
   if (G && G.pose) {
-    const ty = rf * Math.sin((Math.abs(G.pose.yaw || 0) + 0.5) * DEG), tp = rf * Math.sin((Math.abs(G.pose.pitch || 0) + 1) * DEG);
+    const ref = G.pose.ref, res = poseResidual(G.pose, ref);
+    const ty = rf * Math.sin((Math.abs(res.yaw) + Math.max(0.5, (ref && ref.yawSd) || 0)) * DEG), tp = rf * Math.sin((Math.abs(res.pitch) + Math.max(1, (ref && ref.pitchSd) || 0)) * DEG);
     if (u.monoOD != null) { u.monoOD = Math.hypot(u.monoOD, ty); u.monoOS = Math.hypot(u.monoOS, ty); }
     if (u.hOD != null) { u.hOD = Math.hypot(u.hOD, tp); u.hOS = Math.hypot(u.hOS, tp); }
   }
@@ -2180,7 +2259,7 @@ function logToText(entries, meta = {}) {
 // Idioma de la interfaz: Lg('texto en español', 'English text')
 let LANG = 'es';
 const Lg = (es, en) => LANG === 'en' ? en : es;
-const APP_VERSION = '0.10.0';
+const APP_VERSION = '0.11.0';
 // Registro de actividad: en localStorage 'dipapp.log' (últimas LOG_MAX entradas). Se descarga en Ajustes → Registro de actividad.
 const LOG_KEY = 'dipapp.log';
 let LOGS = [];
@@ -2243,7 +2322,7 @@ const SF = { spec: 0.04, est5: 0.06, est: 0.15, cal: 0.03, manual: 0.05 };
 
 const S = {
   stream: null, track: null, W: 0, H: 0, camLabel: '', deviceId: '',
-  fov: { ...GENERIC_FOV }, mode: 'frame', step: 'G', tolKey: 'normal', voice: true,
+  fov: { ...GENERIC_FOV }, mode: 'frame', step: 'G', tolKey: 'normal', voice: true, sweep: true,
   lmV: null, lmI: null, tilt: null, isMobile: false,
   tpl: null,   // medidas de la montura en la plantilla {W, Aod, Aos, DBL} (mm)
   who: 'selfie',   // quién hace la foto: 'selfie' (la propia persona) u 'operator' (el óptico, con la cámara trasera)
@@ -2256,7 +2335,7 @@ const S = {
 const BURST_N = 8;     // fotogramas por ráfaga
 const STACK_UP = 2;    // remuestreo del promedio en la zona de las gafas
 const conv = { yawAgree: 0, yawDis: 0, yawFlip: false, pitchFlip: false, ps: [] };
-const live = { running: false, paused: false, lastT: -1, frame: 0, sm: null, hist: [], cardHist: [], cardLines: null, cardOk: false, okSince: 0, phase: 'pos', lookSince: 0, gazeSince: 0, gKey: null, capturing: false, offCv: null };
+const live = { running: false, paused: false, lastT: -1, frame: 0, sm: null, hist: [], cardHist: [], cardLines: null, cardOk: false, okSince: 0, phase: 'pos', lookSince: 0, gazeSince: 0, gKey: null, capturing: false, offCv: null, ref: null, sw: null, raw: null };
 let M = { mode: 'frame', caps: [] };   // modelo de medición
 let view = 'G', sel = null, drag = null, lastRes = null;
 const pending = { N: null, G: null };
@@ -3087,7 +3166,7 @@ async function openCamera(facing) {
     $('ov').width = S.W; $('ov').height = S.H;
     await listCameras(); identifyCamera();
 }
-function resetLive() { Object.assign(live, { paused: false, lastT: -1, sm: null, hist: [], cardHist: [], cardOk: false, okSince: 0, phase: 'pos', lookSince: 0, gazeSince: 0, gKey: null, gazeUnconfirmed: false, capturing: false }); $('countdown').textContent = ''; leaveLook(); }
+function resetLive() { Object.assign(live, { paused: false, lastT: -1, sm: null, hist: [], cardHist: [], cardOk: false, okSince: 0, phase: 'pos', lookSince: 0, gazeSince: 0, gKey: null, gazeUnconfirmed: false, capturing: false, sw: null, raw: null, ref: (S.sweep && wiz.poseRef) || null }); $('countdown').textContent = ''; leaveLook(); }
 function stopCamera() {
   live.running = false;
   if (S.stream) S.stream.getTracks().forEach(t => t.stop());
@@ -3135,7 +3214,9 @@ function loop() {
     const a = res && res.faceLandmarks && res.faceLandmarks.length ? analyzeFace(res, S.W, S.H, f) : null;
     live.frame++;
     if (a) {
-      updateConvention(a); smoothA(a);
+      updateConvention(a);
+      live.raw = { t: performance.now(), yaw: a.yaw, pitch: a.pitch, r2d: a.r2d, version: a.version };   // sin suavizar: para el barrido
+      smoothA(a);
       live.hist.push({ od: a.od.c, os: a.os.c }); if (live.hist.length > 8) live.hist.shift();
       let mv = 0;
       for (let i = 1; i < live.hist.length; i++) mv += dist(live.hist[i].od, live.hist[i - 1].od) + dist(live.hist[i].os, live.hist[i - 1].os);
@@ -3191,10 +3272,14 @@ function evaluate(a, relax = 1) {
         : Lg(`${above ? 'Sube' : 'Baja'} ${dn} hasta la altura de tus ojos.`, `${above ? 'Raise' : 'Lower'} ${dn} to the height of your eyes.`), above ? 'up' : 'down', `${a.vAng.toFixed(1)}°`);
   const rr = a.roll > 0;
   add('roll', Math.abs(a.roll) <= t.roll * relax, op ? Lg(`Pide que enderece la cabeza, hacia su hombro ${rr ? 'derecho' : 'izquierdo'}.`, `Ask them to straighten their head, towards their ${rr ? 'right' : 'left'} shoulder.`) : Lg(`Endereza la cabeza: inclínala un poco hacia tu hombro ${rr ? 'derecho' : 'izquierdo'}.`, `Straighten your head: tilt it a little towards your ${rr ? 'right' : 'left'} shoulder.`), op ? (rr ? 'ccw' : 'cw') : (rr ? 'cw' : 'ccw'), `${a.roll.toFixed(1)}°`);
-  const yr = a.yaw > 0;
-  add('yaw', Math.abs(a.yaw) <= t.yaw * relax, op ? Lg(`Pide que gire la cabeza un poco hacia su ${yr ? 'derecha' : 'izquierda'}.`, `Ask them to turn their head a little to their ${yr ? 'right' : 'left'}.`) : Lg(`Gira la cabeza un poco hacia tu ${yr ? 'derecha' : 'izquierda'}.`, `Turn your head a little to your ${yr ? 'right' : 'left'}.`), op ? (yr ? 'left' : 'right') : (yr ? 'right' : 'left'), `${a.yaw.toFixed(1)}°`);
-  const pu = a.pitch > 0;
-  add('pitch', Math.abs(a.pitch) <= t.pitch * relax, op ? Lg(`Pide que ${pu ? 'baje' : 'suba'} ligeramente la barbilla.`, `Ask them to ${pu ? 'lower' : 'raise'} their chin slightly.`) : Lg(`${pu ? 'Baja' : 'Sube'} ligeramente la barbilla.`, `${pu ? 'Lower' : 'Raise'} your chin slightly.`), pu ? 'down' : 'up', `${a.pitch.toFixed(1)}°`);
+  // giro y cabeceo respecto a la postura de referencia del barrido (posición frontal y postura natural)
+  const rs = poseResidual(a, live.ref), rl = !!live.ref;
+  const yr = rs.yaw > 0;
+  add('yaw', Math.abs(rs.yaw) <= t.yaw * relax, op ? Lg(`Pide que gire la cabeza un poco hacia su ${yr ? 'derecha' : 'izquierda'}.`, `Ask them to turn their head a little to their ${yr ? 'right' : 'left'}.`) : Lg(`Gira la cabeza un poco hacia tu ${yr ? 'derecha' : 'izquierda'}.`, `Turn your head a little to your ${yr ? 'right' : 'left'}.`), op ? (yr ? 'left' : 'right') : (yr ? 'right' : 'left'), `${rs.yaw.toFixed(1)}°`);
+  if (rl) out[out.length - 1].label = ['De frente a la cámara (barrido)', 'Facing the camera (sweep)'];
+  const pu = rs.pitch > 0;
+  add('pitch', Math.abs(rs.pitch) <= t.pitch * relax, op ? Lg(`Pide que ${pu ? 'baje' : 'suba'} ligeramente la barbilla.`, `Ask them to ${pu ? 'lower' : 'raise'} their chin slightly.`) : Lg(`${pu ? 'Baja' : 'Sube'} ligeramente la barbilla.`, `${pu ? 'Lower' : 'Raise'} your chin slightly.`), pu ? 'down' : 'up', `${rs.pitch.toFixed(1)}°`);
+  if (rl) out[out.length - 1].label = ['Postura natural de la cabeza (barrido)', 'Natural head posture (sweep)'];
   if (S.mode === 'card') add('card', live.cardOk, op ? Lg('Pide que apoye la tarjeta horizontal sobre la parte de arriba de la montura, sin tapar sus bordes.', 'Ask them to rest the card flat on top of the frame, without covering its edges.') : Lg('Apoya la tarjeta horizontal sobre la parte de arriba de la montura, sin tapar sus bordes.', 'Rest the card flat on top of the frame, without covering its edges.'), 'card');
   add('eyes', a.blink < 0.4, op ? Lg('Pide que abra bien los ojos.', 'Ask them to open their eyes wide.') : Lg('Abre bien los ojos.', 'Open your eyes wide.'), 'eye');
   add('still', !!live.stable, op ? Lg(`Sujeta ${dn} sin moverte y pide que no se mueva.`, `Hold ${dn} still and ask them not to move.`) : Lg('Quédate quieto un momento.', 'Hold still for a moment.'), 'still');
@@ -3204,10 +3289,10 @@ function evaluate(a, relax = 1) {
 const CHECK_LABEL = { dev: ['Dispositivo vertical', 'Device upright'], lvl: ['Dispositivo sin girar', 'Device level'], face: ['Cara detectada', 'Face detected'], dist: ['Distancia', 'Distance'], h: ['Centrado frente a la cámara', 'Centred on the camera'], v: ['Ojos a la altura de la cámara', 'Eyes at camera height'], roll: ['Cabeza sin ladear', 'Head not tilted sideways'], yaw: ['Sin giro lateral', 'Head not turned'], pitch: ['Sin inclinación arriba/abajo', 'Head not tilted up/down'], card: ['Tarjeta sobre la montura', 'Card on the frame'], eyes: ['Ojos abiertos', 'Eyes open'], still: ['Sin movimiento', 'Still'], gaze: ['Mirada al objetivo', 'Looking at the lens'] };
 function renderChecks(list) {
   let html = '';
-  for (const c of list) html += `<li class="${c.ok ? 'ok' : 'bad'}"><span>${Lg(...CHECK_LABEL[c.id])}</span><span><span class="val">${c.val ? c.val + ' ' : ''}</span><span class="st">${c.ok ? '✓' : '✗'}</span></span></li>`;
+  for (const c of list) html += `<li class="${c.ok ? 'ok' : 'bad'}"><span>${Lg(...(c.label || CHECK_LABEL[c.id]))}</span><span><span class="val">${c.val ? c.val + ' ' : ''}</span><span class="st">${c.ok ? '✓' : '✗'}</span></span></li>`;
   if (devKind() === 'laptop') html += `<li class="na"><span>${Lg('Pantalla del portátil vertical (90°)', 'Laptop screen upright (90°)')}</span><span class="st" title="${Lg('No medible desde el navegador', 'Not measurable from the browser')}">ⓘ</span></li>`;
   $('checks').innerHTML = html;
-  $('checkDots').innerHTML = list.map(c => `<i class="${c.ok ? 'ok' : 'bad'}" title="${Lg(...CHECK_LABEL[c.id])}"></i>`).join('');
+  $('checkDots').innerHTML = list.map(c => `<i class="${c.ok ? 'ok' : 'bad'}" title="${Lg(...(c.label || CHECK_LABEL[c.id]))}"></i>`).join('');
 }
 // Iconos de las indicaciones (SVG en línea, color del texto)
 function icon(kind) {
@@ -3227,6 +3312,8 @@ function icon(kind) {
     still: '<path d="M18 12v24M30 12v24"/>',
     card: '<rect x="6" y="13" width="36" height="22" rx="3"/><path d="M6 20h36"/>',
     check: '<path d="M10 25l9 9 19-20"/>',
+    nod: '<path d="M24 6v36"/><path d="M14 16l10-10 10 10"/><path d="M14 32l10 10 10-10"/>',
+    shake: '<path d="M6 24h36"/><path d="M16 14L6 24l10 10"/><path d="M32 14l10 10-10 10"/>',
   }[kind] || '');
 }
 function showGuide(kind, text, ok) {
@@ -3248,6 +3335,7 @@ function enterLook() {
 function leaveLook() { $('guideCard').classList.remove('look'); $('camArrow').classList.add('hidden'); live.gKey = null; if (S.who === 'selfie') placeGuide(); }
 function guidance(list) {
   const now = performance.now(), op = S.who === 'operator';
+  if (S.sweep && !live.ref && live.kind === 'front') { sweepGuide(list, now); return; }
   const bad = list.find(c => c.id !== 'gaze' && !c.ok), gz = list.find(c => c.id === 'gaze');
   if (bad) {
     if (live.phase === 'look') leaveLook();
@@ -3269,6 +3357,78 @@ function guidance(list) {
     live.gazeUnconfirmed = !live.gazeSince;
     captureBurst();
   }
+}
+// ---------- Barrido de cabeza antes de la foto frontal ----------
+// Fases: 'pre' (dispositivo, distancia, centrado y ojos a la altura de la cámara) → 'nod' (arriba y abajo, cada vez
+// menos, hasta la postura natural) → 'shake' (a un lado y al otro) → referencia en live.ref (y en wiz.poseRef para
+// las demás fotos de la medida) → guía normal ('pos' → 'look'), con el giro y el cabeceo respecto a esa referencia.
+// Mientras se mueve la cabeza no se exige centrado, altura ni ladeo: al girar, los ojos se desplazan.
+const SWEEP_TIMEOUT = 25000;
+function sweepText(k) {
+  const op = S.who === 'operator';
+  return {
+    nod: op ? Lg('Pide que, sin dejar de mirar a la cámara, mueva la cabeza despacio arriba y abajo, cada vez menos, hasta quedarse en su postura natural.', 'Ask them, while still looking at the camera, to move their head slowly up and down, less each time, until they settle in their natural posture.')
+      : Lg('Sin dejar de mirar a la cámara, mueve la cabeza despacio arriba y abajo, cada vez menos, hasta quedarte en tu postura natural.', 'While still looking at the camera, move your head slowly up and down, less each time, until you settle in your natural posture.'),
+    nodStill: op ? Lg('Pide que no se mueva en su postura natural, mirando a la cámara.', 'Ask them to hold still in their natural posture, looking at the camera.')
+      : Lg('Ahora quédate quieto en tu postura natural, mirando a la cámara.', 'Now hold still in your natural posture, looking at the camera.'),
+    shake: op ? Lg('Pide que, sin dejar de mirar a la cámara, gire despacio la cabeza a un lado y al otro.', 'Ask them, while still looking at the camera, to turn their head slowly to one side and then the other.')
+      : Lg('Ahora, sin dejar de mirar a la cámara, gira despacio la cabeza a un lado y al otro.', 'Now, while still looking at the camera, turn your head slowly to one side and then the other.'),
+    done: op ? Lg('Muy bien. Pide que se ponga de frente a la cámara, en su postura natural.', 'Good. Ask them to face the camera, in their natural posture.')
+      : Lg('Muy bien. Ahora ponte de frente a la cámara, en tu postura natural.', 'Good. Now face the camera, in your natural posture.'),
+    timeout: op ? Lg('No se completó el barrido: se usa la postura del modelo facial.', 'The sweep was not completed: the face model’s pose is used.')
+      : Lg('No se completó el barrido: sigue las indicaciones.', 'The sweep was not completed: follow the instructions.'),
+  }[k];
+}
+function sweepShow(kind, k, prog) {
+  live.gKey = null;
+  showGuide(kind, sweepText(k), false);
+  if (prog) $('msg').insertAdjacentHTML('beforeend', `<span class="prog">${prog}</span>`);
+}
+function sweepGuide(list, now) {
+  const op = S.who === 'operator';
+  if (!['pre', 'nod', 'shake'].includes(live.phase)) { if (live.phase === 'look') leaveLook(); live.phase = 'pre'; live.sw = null; }
+  const moving = live.phase !== 'pre';
+  const bad = list.find(c => (moving ? ['dev', 'face', 'dist'] : ['dev', 'face', 'dist', 'h', 'v']).includes(c.id) && !c.ok);
+  if (bad) { showGuide(bad.icon, bad.msg, false); if (!op) speech.say(bad.msg); return; }
+  if (live.phase === 'pre') {
+    live.phase = 'nod'; live.sw = { t0: now, tPh: now, nod: [], shake: [], lastT: 0, said: {} };
+    speech.say(sweepText('nod'), true); beep(660, 0.06); logEvt('info', 'sweep.start', { who: S.who });
+  }
+  const sw = live.sw, q = live.raw;
+  if (q && q.t > sw.lastT) { sw.lastT = q.t; (live.phase === 'nod' ? sw.nod : sw.shake).push(q); }
+  const ck = (b, t) => `${t} ${b ? '✓' : '·'}`;
+  if (live.phase === 'nod') {
+    const r = nodAnalyze(sw.nod);
+    if (r.done) {
+      sw.nodRes = r; live.phase = 'shake'; sw.tPh = now;
+      speech.say(sweepText('shake'), true); beep(660, 0.06);
+      logEvt('info', 'sweep.nod', { pitch: +r.ref.toFixed(1), sd: +r.sd.toFixed(2), range: +r.range.toFixed(1), n: sw.nod.length });
+      sweepShow('shake', 'shake', `${ck(false, Lg('un lado', 'one side'))} · ${ck(false, Lg('el otro', 'the other'))}`);
+    } else {
+      const still = r.up && r.down && r.range >= SWEEP.nodRange;
+      if (still && !sw.said.still) { sw.said.still = true; speech.say(sweepText('nodStill'), true); }
+      sweepShow('nod', still ? 'nodStill' : 'nod', `${ck(r.up, Lg('arriba', 'up'))} · ${ck(r.down, Lg('abajo', 'down'))} · ${ck(r.settled && still, Lg('quieto', 'still'))}`);
+    }
+  } else {
+    const r = shakeAnalyze(sw.shake);
+    if (r.done) { sweepFinish({ yaw: r.ref, yawSd: r.sd, est: r.est, src: 'sweep' }, now); return; }
+    sweepShow('shake', 'shake', `${ck(r.left || r.right, Lg('un lado', 'one side'))} · ${ck(r.left && r.right, Lg('el otro', 'the other'))}`);
+  }
+  // si no se completa, se sigue con la postura del modelo (o solo con el cabeceo, si ya estaba) y se avisa en la revisión
+  if (now - sw.tPh > SWEEP_TIMEOUT) {
+    logEvt('warn', 'sweep.timeout', { phase: live.phase, nod: sw.nod.length, shake: sw.shake.length });
+    speech.say(sweepText('timeout'), true);
+    sweepFinish({ yaw: 0, yawSd: 1.5, est: null, src: sw.nodRes ? 'partial' : 'model' }, now);
+  }
+}
+function sweepFinish(y, now) {
+  const nr = live.sw && live.sw.nodRes;
+  live.ref = { yaw: y.yaw, yawSd: y.yawSd, pitch: nr ? nr.ref : 0, pitchSd: nr ? Math.max(1.5, nr.sd) : 2, est: y.est, src: y.src };
+  wiz.poseRef = live.ref;
+  live.phase = 'pos'; live.okSince = 0; live.gKey = null;
+  const r1 = v => v == null ? null : +v.toFixed(1);
+  logEvt('info', 'sweep.done', { src: y.src, yaw: r1(live.ref.yaw), yawSd: r1(live.ref.yawSd), pitch: r1(live.ref.pitch), est: y.est ? { nose: r1(y.est.nose), eyes: r1(y.est.eyes) } : null, ms: Math.round(now - live.sw.t0) });
+  if (y.src === 'sweep') { speech.say(sweepText('done'), true); beep(880, 0.06); }
 }
 // Coloca las indicaciones junto a la cámara (selfie) y la flecha «Mira aquí»
 function placeGuide() {
@@ -3320,8 +3480,9 @@ function drawPose(a) {
   x.strokeStyle = '#12844a'; x.setLineDash([4, 3]);
   x.beginPath(); x.ellipse(R, R, t.yaw * k, t.pitch * k, 0, 0, 2 * Math.PI); x.stroke(); x.setLineDash([]);
   if (!a) return;
-  const px = R - Math.max(-12, Math.min(12, a.yaw)) * k, py = R - Math.max(-12, Math.min(12, a.pitch)) * k;
-  x.fillStyle = Math.abs(a.yaw) <= t.yaw && Math.abs(a.pitch) <= t.pitch ? '#12844a' : '#c2362b';
+  const rs = poseResidual(a, live.ref);
+  const px = R - Math.max(-12, Math.min(12, rs.yaw)) * k, py = R - Math.max(-12, Math.min(12, rs.pitch)) * k;
+  x.fillStyle = Math.abs(rs.yaw) <= t.yaw && Math.abs(rs.pitch) <= t.pitch ? '#12844a' : '#c2362b';
   x.beginPath(); x.arc(px, py, 7, 0, 2 * Math.PI); x.fill();
   x.strokeStyle = Math.abs(a.roll) <= t.roll ? '#12844a' : '#c2362b'; x.lineWidth = 3;
   const ang = -a.roll * DEG * 3;
@@ -3354,7 +3515,7 @@ async function captureBurst() {
   // referencia: entre los más nítidos, el mejor alineado
   const maxS = Math.max(...frames.map(q => q.sharp));
   const cand = frames.filter(q => q.sharp >= 0.8 * maxS && q.a.blink < 0.4);
-  const score = q => Math.abs(q.a.yaw) + Math.abs(q.a.roll) + 0.5 * Math.abs(q.a.pitch);
+  const score = q => { const r = poseResidual(q.a, live.ref); return Math.abs(r.yaw) + Math.abs(q.a.roll) + 0.5 * Math.abs(r.pitch); };
   (cand.length ? cand : frames).sort((p, q) => score(p) - score(q));
   const best = (cand.length ? cand : frames)[0];
   live.gKey = null; showGuide('check', Lg('Procesando la ráfaga…', 'Processing the burst…'), true);
@@ -3363,7 +3524,7 @@ async function captureBurst() {
   try { st = stackBurst(frames, best, maxS); } catch (e) { console.warn('apilado', e); }
   const info = { ...(st ? st.info : { n: 1, of: frames.length, up: 1, reason: Lg('error en el apilado', 'stacking error') }), tCap, tProc: performance.now() - t0 - tCap, gazeUnconfirmed: !!live.gazeUnconfirmed };
   speech.say(Lg('Foto tomada.', 'Photo taken.'), true);
-  const pose = { yaw: best.a.yaw, pitch: best.a.pitch, roll: best.a.roll };
+  const pose = { yaw: best.a.yaw, pitch: best.a.pitch, roll: best.a.roll, ref: live.ref ? { ...live.ref } : null };
   const burst = { stack: st && st.cv, best: best.cv, info };
   await onCaptured(burst.stack || best.cv, pose, S.step, burst);
   live.capturing = false;
@@ -3461,6 +3622,9 @@ async function analyzeCapture(cv, pose, kind, extra = {}) {
   for (const e of ['od', 'os']) iris[e] = rf[e] ? { x: rf[e].x, y: rf[e].y, r: rf[e].r } : { x: a[e].c.x, y: a[e].c.y, r: a[e].d / 2 };
   const cap = { id: kind, cv, W, H, f, ss: extra.ss || 1, burst: extra.burst || null, uploaded: !extra.burst, alerts: [], iris, irisAuto: { od: !!rf.od, os: !!rf.os }, lmk: a.lmk, feat: a.feat, pose: pose || { yaw: a.yaw, pitch: a.pitch, roll: a.roll }, notes: [] };
   const bn = burstNote(cap); if (bn) cap.notes.push(bn);
+  if (cap.pose && cap.pose.ref && cap.pose.ref.src !== 'sweep') cap.alerts.push(cap.pose.ref.src === 'partial'
+    ? Lg('No se completó el giro del barrido de cabeza: la posición frontal es la del modelo facial (0°). El cabeceo sí es la postura natural medida.', 'The turn of the head sweep was not completed: the frontal position is the face model’s (0°). The pitch is the measured natural posture.')
+    : Lg('No se completó el barrido de cabeza: la postura de referencia es la del modelo facial (0°), no la postura natural de la persona. Revisa las alturas o repite la foto.', 'The head sweep was not completed: the reference pose is the face model’s (0°), not the person’s natural posture. Check the heights or retake the photo.'));
   if (cap.burst && cap.burst.info.gazeUnconfirmed) cap.alerts.push(Lg('No se pudo confirmar que la mirada estaba en la cámara: comprueba que los ojos miran al objetivo o repite la foto.', 'Could not confirm that the gaze was on the camera: check that the eyes look at the lens, or retake the photo.'));
   if (!rf.od || !rf.os) cap.alerts.push(Lg('El ajuste fino de algún iris no fue fiable: revisa su centro y su borde con la lupa.', 'The fine fit of an iris was not reliable: check its centre and edge with the magnifier.'));
   const eyeMid = { x: (iris.od.x + iris.os.x) / 2, y: (iris.od.y + iris.os.y) / 2 };
@@ -3987,7 +4151,11 @@ function recompute() {
     if (sc.disc != null) d += `<tr><td>${Lg('Diferencia entre las dos referencias', 'Difference between the two references')}</td><td>${sgn(sc.disc * 100, 1)} %</td></tr>`;
   }
   if (G && G.ss > 1) d += `<tr><td>${Lg('Imagen de medida', 'Measurement image')}</td><td>${Lg(`promedio de ${G.burst.info.n} fotogramas, ×${G.ss}`, `average of ${G.burst.info.n} frames, ×${G.ss}`)}</td></tr>`;
-  if (G) d += `<tr><td>${Lg('Postura (foto con gafas)', 'Head pose (photo with glasses)')}</td><td>${Lg('giro', 'yaw')} ${fmt(G.pose.yaw)}° · ${Lg('cabeceo', 'pitch')} ${fmt(G.pose.pitch)}°</td></tr>`;
+  if (G && G.pose && G.pose.ref) {
+    const r = G.pose.ref, res = poseResidual(G.pose, r);
+    d += `<tr><td>${Lg('Postura de referencia (barrido de cabeza)', 'Reference pose (head sweep)')}</td><td>${Lg('frontal', 'frontal')} ${fmt(r.yaw)} ± ${fmt(r.yawSd)}° · ${Lg('postura natural', 'natural posture')} ${fmt(r.pitch)} ± ${fmt(r.pitchSd)}° <span class="note">(${Lg('giro y cabeceo del modelo facial', 'yaw and pitch of the face model')})</span></td></tr>`;
+    d += `<tr><td>${Lg('Postura (foto con gafas), respecto a la referencia', 'Head pose (photo with glasses), from the reference')}</td><td>${Lg('giro', 'yaw')} ${fmt(res.yaw)}° · ${Lg('cabeceo', 'pitch')} ${fmt(res.pitch)}°</td></tr>`;
+  } else if (G) d += `<tr><td>${Lg('Postura (foto con gafas)', 'Head pose (photo with glasses)')}</td><td>${Lg('giro', 'yaw')} ${fmt(G.pose.yaw)}° · ${Lg('cabeceo', 'pitch')} ${fmt(G.pose.pitch)}°</td></tr>`;
   d += `<tr><td>FOV</td><td style="font-weight:400">${fmt(S.fov.dfov)}° · ${Lg(S.fov.src, S.fov.srcEn || S.fov.src)}</td></tr>`;
   d += `</table>`;
   if (M.mode === 'iris') d += `<div class="warnbox">${Lg(`La escala absoluta del método iris depende del blanco‑blanco (${p.hvidUser ? 'introducido por ti' : 'valor medio 11,7 ± 0,45 mm'}). ${p.hvidUser ? '' : 'Si conoces el de esta persona, introdúcelo: es lo que más mejora la precisión.'}`, `The absolute scale of the iris method depends on the white-to-white diameter (${p.hvidUser ? 'entered by you' : 'mean value 11.7 ± 0.45 mm'}). ${p.hvidUser ? '' : 'If you know this person’s value, enter it: it is what improves precision the most.'}`)}</div>`;
@@ -4059,7 +4227,7 @@ const VIEWS = ['people', 'person', 'record', 'frames', 'wizard', 'settings'];
 // Asistente. Por medida: lens y persSel (tipo de lente y parámetros, copiados de Ajustes al empezar), frameDb (montura
 // de la base de datos, copia), dbTpl (sus medidas de escala, si se usan), frameVia ('db' | 'tpl': de dónde salió la
 // escala del método montura), tplSavedId (montura guardada desde la plantilla) y wrap (galbe medido en la plantilla)
-const wiz = { person: null, step: null, savedId: null, lens: null, persSel: null, frameDb: null, dbTpl: null, frameVia: null, tplSavedId: null, frameSel: null };
+const wiz = { person: null, step: null, savedId: null, lens: null, persSel: null, frameDb: null, dbTpl: null, frameVia: null, tplSavedId: null, frameSel: null, poseRef: null };
 // Tipo de lente de la medida en curso (o el de Ajustes, si no hay medida)
 const lensCfg = () => ({ lens: wiz.lens || S.lens, sel: wiz.persSel || S.persSel });
 function persOn(k) { const c = lensCfg(); return c.lens === 'custom' && !!(c.sel && c.sel[k]); }
@@ -4130,7 +4298,7 @@ async function startMeasure(personId) {
   beep(440, 0.02);
   if (live.running) stopCamera();
   M = { mode: S.mode, caps: [] }; lastRes = null; wiz.person = personId || null; wiz.savedId = null; wiz.step = null; wiz.wrap = null; wiz.profDone = false; wiz.editing = null;
-  Object.assign(wiz, { lens: S.lens, persSel: { ...S.persSel }, frameDb: null, dbTpl: null, frameVia: null, tplSavedId: null, frameSel: null });
+  Object.assign(wiz, { lens: S.lens, persSel: { ...S.persSel }, frameDb: null, dbTpl: null, frameVia: null, tplSavedId: null, frameSel: null, poseRef: null });
   resetMeasureInputs();
   await loadPeople(); await loadFrames();
   if (personId) nextAfterPerson(); else { showStep('person'); renderStepPerson(); $('stepPersonSearch').value = ''; }
@@ -4776,12 +4944,13 @@ async function importJson(file) {
   await renderPeople();
 }
 // Preferencias (método, exigencia, voz)
-function savePrefs() { store.set('dipapp.prefs', { mode: S.mode, tol: S.tolKey, voice: S.voice, who: S.who, lens: S.lens, persSel: S.persSel, lang: LANG }); }
+function savePrefs() { store.set('dipapp.prefs', { mode: S.mode, tol: S.tolKey, voice: S.voice, sweep: S.sweep, who: S.who, lens: S.lens, persSel: S.persSel, lang: LANG }); }
 function loadPrefs() {
   const p = store.get('dipapp.prefs'); if (!p) return;
   if (METHOD_NAME[p.mode]) { S.mode = p.mode; M.mode = p.mode; $('modeSel').value = p.mode; }
   if (TOLS[p.tol]) { S.tolKey = p.tol; $('tolSel').value = p.tol; }
   if (typeof p.voice === 'boolean') { S.voice = p.voice; $('voiceChk').checked = p.voice; }
+  if (typeof p.sweep === 'boolean') { S.sweep = p.sweep; $('sweepChk').checked = p.sweep; }
   if (p.who) setWho(p.who);
   // tipo de lente; hasta la 0.9 era una casilla (pers: medir panto, vértice y galbe)
   if (p.lens === 'custom' || p.lens === 'standard') S.lens = p.lens; else if (p.pers === true) S.lens = 'custom';
@@ -5073,6 +5242,7 @@ const I18N_EN = {
 "La propia persona (selfie)": "The person themselves (selfie)",
 "Otra persona (óptico), con la cámara trasera": "Someone else (optician), with the rear camera",
 "Guía por voz (la persona mira a la cámara y no puede leer la pantalla)": "Voice guidance (the person looks at the camera and cannot read the screen)",
+  "Barrido de cabeza antes de la foto frontal: arriba y abajo hasta la postura natural, y a los lados para hallar la posición frontal": "Head sweep before the front photo: up and down to the natural posture, and to the sides to find the frontal position",
 "Cómo hacer una buena captura": "How to get a good capture",
 "Desactiva el encuadre automático": "Turn off automatic framing",
 ": Center Stage (Mac/iPad), «Encuadre automático» de Windows Studio Effects o el software del fabricante.": ": Center Stage (Mac/iPad), “Automatic framing” in Windows Studio Effects, or the manufacturer’s software.",
@@ -5307,6 +5477,7 @@ $('saveFovBtn').addEventListener('click', () => {
 });
 $('modeSel').addEventListener('change', e => { S.mode = e.target.value; M = { mode: S.mode, caps: [] }; pending.N = pending.G = null; setModeUI(); savePrefs(); });
 $('tolSel').addEventListener('change', e => { S.tolKey = e.target.value; savePrefs(); });
+$('sweepChk').addEventListener('change', e => { S.sweep = e.target.checked; savePrefs(); });
 $('voiceChk').addEventListener('change', e => { S.voice = e.target.checked; savePrefs(); if (!S.voice) try { speechSynthesis.cancel(); } catch { } });
 $('camSel').addEventListener('change', e => { S.deviceId = e.target.value; S.camManual = true; if (live.running) startCamera(S.step); });
 $('newMeasureBtn').addEventListener('click', () => startMeasure(null));

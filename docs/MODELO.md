@@ -136,11 +136,27 @@ Al revés (`frameFromTpl`), la plantilla mide los bordes interiores visibles y s
 
 ## 4 ter. Ráfaga apilada
 
-1. Se capturan 8 fotogramas. Referencia: entre los de nitidez ≥ 80 % de la máxima y sin parpadeo, el de menor `|giro| + |ladeo| + 0,5·|cabeceo|`.
+1. Se capturan 8 fotogramas. Referencia: entre los de nitidez ≥ 80 % de la máxima y sin parpadeo, el de menor `|giro| + |ladeo| + 0,5·|cabeceo|` (giro y cabeceo respecto a la referencia del barrido).
 2. Registro (`registerShift`) en dos zonas, una por ojo (±0,3·DIP_px × ±0,2·DIP_px, con el aro): búsqueda entera por NCC (±3 px alrededor de lo que indican los puntos faciales) y Lucas–Kanade de traslación con compensación del brillo medio. Precisión < 0,05 px en las pruebas.
 3. Con los dos desplazamientos se obtiene una semejanza `z' = a·z + b` (`similarity2`). Se descartan los fotogramas con NCC < 0,9, nitidez < 60 %, parpadeo, |escala − 1| > 2 % o giro > 1°.
 4. Con 3 o más fotogramas válidos se promedian (`stackRGBA`) en la zona de las gafas con remuestreo ×2 (píxel *j* ↔ `(j + 0,5)/2 − 0,5`); el resto de la imagen es la referencia ampliada. El ruido baja ≈ 1/√N.
 5. En la incertidumbre, los errores de localización se expresan en píxeles de la cámara (`× ss`).
+
+## 4 quinquies. Barrido de cabeza: postura de referencia
+
+El «0°» del modelo facial de MediaPipe es el de una cara canónica, no el de cada persona. Antes de la foto frontal la persona, **sin dejar de mirar a la cámara**, hace un barrido (`sweepGuide`):
+
+1. **Cabeceo → postura natural** (autoequilibrio, Solow y Tallgren 1971): mueve la cabeza arriba y abajo, cada vez menos, hasta quedarse en su postura natural. `nodAnalyze` exige un recorrido ≥ 10°, al menos 4° por encima y por debajo de la postura final, y 1 s quieta (σ ≤ 0,8°). La referencia es la mediana de ese tramo. Es la de las alturas: la lente se usa en esa postura, con la mirada horizontal hacia la cámara a la altura de los ojos.
+2. **Giro → posición frontal** (la cámara en el plano medio de la cara): gira a un lado y al otro (≥ 6° a cada lado, ≥ 12 muestras). `shakeAnalyze` combina tres estimaciones:
+   - el 0° del modelo;
+   - el giro en que la nariz queda centrada entre los contornos de la cara: cruce por cero de la recta `r2d = a + b·giro` (b > 0, r² ≥ 0,8);
+   - el giro en que los dos ojos, que siguen mirando a la cámara, están igual de girados en las órbitas: cruce por cero de la recta `versión = a + b·giro` (b < 0, r² ≥ 0,5; al girar la cabeza, los ojos giran al revés).
+
+   Se descartan los cruces fuera de ±8°. La referencia es la mediana (con dos, la media) y su σ, la mitad de la dispersión (mínimo 0,5°; 1,5° si solo queda el modelo). Cada estimación tiene su sesgo (ajuste del modelo, asimetría facial, posición de los ojos en las órbitas): la mediana evita que una sola mande.
+
+Las muestras son las del bucle en vivo **sin suavizar** (el filtro exponencial retrasaría el giro frente a r2d). Durante el barrido solo se exigen el dispositivo, la cara y la distancia; antes de empezar, también el centrado y la altura de los ojos.
+
+Después, la guía pide colocar la cabeza en esa referencia (`poseResidual`) y mirar a la cámara para la ráfaga. La referencia se guarda en `cap.pose.ref = {yaw, yawSd, pitch, pitchSd, est, src}` (`src`: `sweep`, `partial` si no se completó el giro o `model` si no se completó nada, con aviso en la revisión) y vale para las demás fotos de la medida.
 
 ## 4 quater. Personalización
 
@@ -207,4 +223,4 @@ Suma cuadrática de las perturbaciones (`solveWithUnc`):
 - Vértice previo ±2,5 mm; HVID ±0,45 mm (±0,1 si lo introduce el usuario).
 - k ± su desviación típica; curva base ±1,5 D y espesor ±0,5 mm.
 
-Se añaden los términos de postura `rf · sin(|giro| + 0,5°)` para las monoculares y `rf · sin(|cabeceo| + 1°)` para las alturas.
+Se añaden los términos de postura `rf · sin(|giro| + máx(0,5°, σ_giro))` para las monoculares y `rf · sin(|cabeceo| + máx(1°, σ_cabeceo))` para las alturas, con el giro y el cabeceo **respecto a la referencia del barrido** (σ de la referencia; la del cabeceo, ≥ 1,5°, la reproducibilidad de la postura natural). Sin barrido, respecto al 0° del modelo.

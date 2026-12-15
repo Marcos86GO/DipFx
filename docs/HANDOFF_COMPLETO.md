@@ -2,7 +2,7 @@
 
 Documento autocontenido para continuar el trabajo en otro proyecto o con otro equipo. Resume qué es la app, cómo está hecha, las decisiones tomadas y por qué, los formatos de datos, cómo se prueba, qué falta y las lecciones aprendidas.
 
-Fecha: 18 nov 2026; puesto al día el 15 dic 2026. Versión publicada: **0.10.0**.
+Fecha: 18 nov 2026; puesto al día el 15 dic 2026. Versión publicada: **0.11.0**.
 
 ---
 
@@ -16,7 +16,7 @@ Fecha: 18 nov 2026; puesto al día el 15 dic 2026. Versión publicada: **0.10.0*
 - Según el **tipo de lente**: no personalizada (solo DIP y alturas, con la foto frontal) o personalizada (freeform), eligiendo qué se mide: ángulo pantoscópico y distancia al vértice (foto de perfil) y galbe (de la base de datos de monturas o con una plantilla en la pantalla).
 - Cada resultado lleva su **incertidumbre (±)**.
 
-La app guía la postura en vivo con iconos, texto y voz, y **solo dispara cuando todo cuadra**. Toma una ráfaga de 8 fotogramas y los promedia con precisión subpíxel. Guarda un **histórico por persona** en el navegador (IndexedDB). Las medidas se pueden **editar**, **exportar** (JSON y OMA/DCS) y **enviar al laboratorio** (carpeta vigilada o pasarela HTTP). Tiene una **base de datos de monturas** (fichas con medidas de caja, galbe, montaje…, importables en CSV) que, en el método montura, da la escala sin medir la montura sobre la pantalla. Está en **español e inglés**, sigue la **identidad corporativa de IOT** y tiene un **registro de actividad** para diagnosticar problemas.
+Antes de la foto frontal, un **barrido de cabeza** (arriba y abajo hasta la postura natural, y a los lados) fija la postura de referencia. La app guía la postura en vivo con iconos, texto y voz, y **solo dispara cuando todo cuadra**. Toma una ráfaga de 8 fotogramas y los promedia con precisión subpíxel. Guarda un **histórico por persona** en el navegador (IndexedDB). Las medidas se pueden **editar**, **exportar** (JSON y OMA/DCS) y **enviar al laboratorio** (carpeta vigilada o pasarela HTTP). Tiene una **base de datos de monturas** (fichas con medidas de caja, galbe, montaje…, importables en CSV) que, en el método montura, da la escala sin medir la montura sobre la pantalla. Está en **español e inglés**, sigue la **identidad corporativa de IOT** y tiene un **registro de actividad** para diagnosticar problemas.
 
 - Repositorio: **Bitbucket**, `bitbucket.org/iot_development_es/iot-dipfx` (remoto `origin`), rama `main` = producción. Se pasó desde GitHub el 15 dic 2026 solo con `main` (las ramas `claude/*` ya estaban fusionadas). GitHub (`github.com/Marcos86GO/DipFx`, remoto `github`) se mantiene solo para publicar.
 - Producción: GitHub Pages, `https://marcos86go.github.io/DipFx/` (desde `main` del repositorio de GitHub, raíz). **Cada cambio en `main` se sube primero a Bitbucket y después a GitHub** (`git push origin main` y `git push github main`), para que se publique. No se publica en bitbucket.io porque el *workspace* `iot_development_es` lleva guiones bajos (no valen en una dirección web) y porque, si cambiara la dirección, los datos del navegador no se verían en la nueva (habría que pasarlos con la copia de seguridad JSON, §8).
@@ -47,6 +47,7 @@ La app guía la postura en vivo con iconos, texto y voz, y **solo dispara cuando
 | `cce9f72` (0.9.1) | Medida guardada en **tres bloques** (posición pupilar, montura, personalización); marcas sobre la foto con la paleta de IOT; el contorno de la lente deja de dibujarse. |
 | `f8d1e54` (0.9.2) | Los mismos tres bloques en «Revisar y guardar» (`resultBlocks`). |
 | `eef3b54` (0.10.0) | **Base de datos de monturas** (escala desde la ficha, CSV) y **tipo de lente** (no personalizada / personalizada con panto, galbe y vértice por separado). |
+| 0.11.0 | **Barrido de cabeza** antes de la foto frontal: postura natural (cabeceo) y posición frontal (giro) como referencia de la guía y del ±. |
 
 Ideas evaluadas y **descartadas** (para no repetir el análisis):
 
@@ -65,6 +66,8 @@ Ideas evaluadas y **descartadas** (para no repetir el análisis):
 | `iris` | 1 sin gafas (N) + 1 con gafas (G), a la misma distancia | blanco‑blanco (HVID) 11,7 ± 0,45 mm o el del usuario | DIP ±2,5 mm (±0,8 con HVID medido); vértice útil solo con \|F\| ≥ 3 D |
 
 **Flujo de una medida (asistente):** Persona (con el tipo de lente) → Montura (en el método montura, o si hay monturas en la base de datos) → Galbe* → Foto → Perfil* → Revisar y guardar. Los pasos con * dependen del tipo de lente y de la montura y se pueden omitir: el galbe solo si se pide y la ficha no lo tiene; el perfil si se pide el panto o el vértice.
+
+**Barrido de cabeza** (antes de colocar la cabeza; se puede desactivar en Ajustes → Captura). Sin dejar de mirar a la cámara, la persona mueve la cabeza arriba y abajo, cada vez menos, hasta quedarse en su **postura natural** (autoequilibrio de Solow y Tallgren: referencia del cabeceo y de las alturas), y después a un lado y al otro para hallar la **posición frontal** (mediana del 0° del modelo, la simetría de la nariz y la versión de los ojos). El giro y el cabeceo de las comprobaciones se miden respecto a esa referencia, que vale para toda la medida y se guarda con la foto (detalle en `docs/MODELO.md`, §4 quinquies).
 
 **Guiado en vivo.** Comprobaciones: en tablet o móvil, dispositivo vertical (±3°) y sin girar (±1,5°); además, distancia, centrado, ojos a la altura de la cámara, giro, cabeceo, ladeo, ojos abiertos, quietud y tarjeta visible (método tarjeta). Después pide **mirar a la cámara**; dispara cuando han pasado al menos 0,9 s desde el aviso y la mirada lleva al menos 0,7 s correcta. A los 6 s dispara igualmente y lo avisa.
 
@@ -237,7 +240,7 @@ Un único `index.html` con un `<script type="module">` en dos partes:
 
 ```bash
 npm run fixtures     # escenas sintéticas en tests/fixtures/out/ (python3, numpy, Pillow; ffmpeg opcional)
-npm test             # 64 pruebas unitarias (node:test) sobre CORE
+npm test             # 71 pruebas unitarias (node:test) sobre CORE
 npm run test:e2e     # Chrome sin cabeza con cámara simulada (.y4m) y MediaPipe simulado (playwright; CHROME_PATH opcional)
 ```
 

@@ -113,12 +113,24 @@ def lmset(eyes, scale=1.0, off=(1.2,-0.8)):
     for i,(dx,dy) in base.items(): s(i,cx+dx*scale,cy+dy*scale)
     return [[(Pt[i][0]+0.5)/W,(Pt[i][1]+0.5)/H] if i in Pt else [0.5,0.6] for i in range(478)]
 sets={'card':lmset(truth['card']['eyes']),'N':lmset(truth['iris']['N']),'G':lmset(truth['iris']['G'],truth['iris']['k'])}
-js="const SETS="+json.dumps(sets)+""";
+js="const SETS="+json.dumps(sets)+";const WH="+json.dumps([W,H])+""";
 function mk(arr){const L=arr.map(([x,y])=>({x,y,z:0}));return {faceLandmarks:[L],faceBlendshapes:[{categories:[]}],facialTransformationMatrixes:[{rows:4,columns:4,data:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,-45,1]}]};}
 const R={card:mk(SETS.card),N:mk(SETS.N),G:mk(SETS.G)};
+// Vídeo en vivo: la cabeza hace el barrido (cabeceo amortiguado que se asienta en 3°, giro de ±12° y quieta
+// de frente). El reloj vuelve a cero cuando el detector lleva más de 0,7 s sin llamarse (nueva cámara).
+// Coherente con la app: la nariz se mueve con el giro (r2d) y el cabeceo (q), y los iris giran al revés (versión).
+let T0=0,TL=-1e9;
+function sweepPose(t){let p=0,y=0;if(t>=0.6&&t<3){const u=(t-0.6)/2.4;p=3+12*(1-u)*Math.sin(2*Math.PI*(t-0.6)/0.8);}else if(t>=3)p=3;
+ if(t>=5.5&&t<7.5)y=12*Math.sin(2*Math.PI*(t-5.5)/1.0);return [p,y];}
+function liveRes(){const now=performance.now();if(now-TL>700)T0=now;TL=now;const [p,y]=sweepPose((now-T0)/1000);
+ const L=SETS.card.map(q=>[q[0],q[1]]);L[1][0]+=4.6*y/WH[0];L[1][1]+=-3*p/WH[1];
+ for(let i=468;i<478;i++)L[i][0]+=-0.52*y/WH[0];
+ const r=mk(L),d=r.facialTransformationMatrixes[0].data,P=p*Math.PI/180,Y=y*Math.PI/180;
+ d[8]=Math.sin(Y)*Math.cos(P);d[9]=Math.sin(P);d[10]=Math.cos(Y)*Math.cos(P);return r;}
+
 function pick(src){try{const v=src.getContext('2d').getImageData(1,1,1,1).data[0];return v<60?R.N:v>200?R.G:R.card;}catch(e){return R.card;}}
 export const FilesetResolver={forVisionTasks:async()=>({})};
-export const FaceLandmarker={createFromOptions:async()=>({detectForVideo:()=>R.card,detect:(src)=>pick(src)})};
+export const FaceLandmarker={createFromOptions:async()=>({detectForVideo:()=>liveRes(),detect:(src)=>pick(src)})};
 """
 open(P('fake_vision.mjs'),'w').write(js)
 if shutil.which('ffmpeg'):

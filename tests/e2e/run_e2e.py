@@ -252,7 +252,7 @@ async def main():
         await pg.click('nav [data-view=settings]'); await pg.wait_for_timeout(200)
         async with pg.expect_download() as dl: await pg.click('#logDownload')
         lg=open(await (await dl.value).path(),encoding='utf-8').read()
-        need=['app.start','db.open','camera.open','capture.burst','capture.analyze','measure.save','record.open','job.done','view —']
+        need=['app.start','db.open','camera.open','sweep.done','capture.burst','capture.analyze','measure.save','record.open','job.done','view —']
         miss=[k for k in need if k not in lg]; ok=not miss and 'Ana Pérez' not in lg and 'secreto' not in lg and '"stores":["measures","people"]' in lg
         print(f"  {'OK ' if ok else 'FALLO'} registro de actividad ({len(lg.splitlines())} líneas){' faltan '+str(miss) if miss else ''}")
         if not ok: fails.append('registro de actividad'); print(lg[:1500])
@@ -288,7 +288,26 @@ async def main():
         # sin calibración no se sabe dónde está la cámara: se pregunta antes de la foto selfie
         await pg.wait_for_selector('#camModal:not(.hidden)',timeout=5000); print('  OK  se pregunta dónde está la cámara')
         await pg.click('#camPickModal button >> nth=1'); await pg.click('#camOk')
+        # barrido de cabeza: el detector simulado cabecea, se asienta en 3° y gira ±12°; se recogen las indicaciones
+        seen=set()
+        for _ in range(400):
+            if await pg.is_visible('#measurePanel'): break
+            try: seen.add(await pg.inner_text('#msg'))
+            except Exception: pass
+            await pg.wait_for_timeout(100)
         await pg.wait_for_selector('#measurePanel:not(.hidden)',timeout=40000); await pg.wait_for_timeout(800)
+        nodS=any('arriba y abajo' in x for x in seen); stillS=any('quieto en tu postura natural' in x for x in seen); shakeS=any('a un lado y al otro' in x for x in seen)
+        ok=nodS and stillS and shakeS
+        print(f"  {'OK ' if ok else 'FALLO'} barrido de cabeza guiado: arriba y abajo, quieto en la postura natural, a los lados")
+        if not ok: fails.append('barrido: indicaciones'); print(sorted(seen))
+        ref=await pg.evaluate("()=>{const G=window.__dipfx.M.caps.find(c=>c.id==='G');return G&&G.pose&&G.pose.ref}")
+        ok=bool(ref) and ref['src']=='sweep' and abs(ref['pitch']-3)<=0.8 and abs(ref['yaw'])<=0.8 and ref['est']['nose'] is not None and ref['est']['eyes'] is not None
+        print(f"  {'OK ' if ok else 'FALLO'} postura de referencia del barrido: postura natural 3° y frontal 0° ({ref and {k:ref[k] for k in ('src','pitch','yaw','yawSd','pitchSd')}})")
+        if not ok: fails.append('barrido: referencia'); print(ref)
+        td=await pg.text_content('#techDetails') or ''
+        ok='Postura de referencia (barrido de cabeza)' in td and 'respecto a la referencia' in td
+        print(f"  {'OK ' if ok else 'FALLO'} la referencia del barrido aparece en los detalles técnicos")
+        if not ok: fails.append('barrido: detalles')
         t=await pg.input_value('#copyArea')
         check_common(t,22.5,53.0,'Aro completo metálico')
         await pg.screenshot(path=os.path.join(OUT,'e2e_tarjeta.png'),full_page=True)
