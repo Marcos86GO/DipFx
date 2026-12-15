@@ -158,6 +158,12 @@ Contexto del usuario: optometrista formado en España, sin licencia en EE. UU. D
 - Pruebas: 11 pruebas unitarias nuevas (`tests/unit/frames.test.cjs`) y casos nuevos en la e2e (la casilla `#persChk` pasa a `#lensSeg`). Con Node 26 y Playwright 1.66 para Python, usando el Chrome instalado (`CHROME_PATH`, sin `playwright install chromium`): `npm test` 64/64 y e2e «TODO OK», incluida la compatibilidad con datos de versiones anteriores. Antes se comprobaron los flujos a mano en el navegador integrado con el detector simulado (`window.__dipfx.useVision` y `shot`, nuevos con `?e2e`).
 - En Windows, `python3` suele ser el acceso directo de la Microsoft Store: la e2e se lanza con `python tests/e2e/run_e2e.py` en lugar de `npm run test:e2e`.
 
+## Sesión del 15 dic 2026: documentos de traspaso en main y preparación para Bitbucket
+
+- Se fusionó en `main` la rama `claude/ecstatic-allen-g14kxo`, que tenía dos documentos que `main` no tenía: `docs/HANDOFF_COMPLETO.md` (traspaso autocontenido) y `docs/INSTRUCCIONES_PROYECTO_CLAUDE.md` (cómo crear un proyecto de Claude). Sin conflictos de git, pero estaban escritos para la 0.8.1: se pusieron al día con la 0.10.0 (identidad de IOT, tres bloques, base de datos de monturas, tipo de lente, `dipfx-frames`, OMA y JSON nuevos, 64 pruebas). La idea descartada «rótulo de la varilla como escala» se matiza: leerlo en la foto sigue descartado, pero la ficha de la base de datos sí da la escala con su ±.
+- La otra rama, `claude/awesome-cannon-x9bc8o`, ya estaba entera en `main`.
+- `bitbucket-pipelines.yml`: equivalente de `.github/workflows/tests.yml` para cuando el repositorio pase a Bitbucket (solo `main`).
+
 ## Preguntas abiertas para el usuario
 
 - ¿Hay acceso a equipos de referencia (pupilómetro, centrador digital, trazador de monturas) para crear un banco de fotos reales etiquetadas?

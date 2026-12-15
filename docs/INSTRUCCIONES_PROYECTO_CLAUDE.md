@@ -12,17 +12,18 @@ En claude.ai → **Projects → Create project**. Nombre: «DipFx — medidor de
 | `CLAUDE.md` | Arquitectura detallada, convenios y normas del repositorio. |
 | `docs/MODELO.md` | Fórmulas del modelo geométrico y óptico. |
 | `docs/HANDOFF.md` | Diario de decisiones sesión a sesión (opcional). |
-| `index.html` | El código completo (opcional; unas 4500 líneas). Súbelo si vas a pedir cambios de código en el proyecto. |
+| `index.html` | El código completo (opcional; unas 5400 líneas). Súbelo si vas a pedir cambios de código en el proyecto. |
 
-Descarga directa desde la rama de trabajo, cambiando el nombre del archivo:
-`https://raw.githubusercontent.com/Marcos86GO/DipFx/claude/ecstatic-allen-g14kxo/<ruta>`
+Descarga directa desde la rama `main`, cambiando `<ruta>` por la del archivo:
+- GitHub: `https://raw.githubusercontent.com/Marcos86GO/DipFx/main/<ruta>`
+- Bitbucket (cuando se haya pasado allí): `https://bitbucket.org/<workspace>/<repositorio>/raw/main/<ruta>`
 
 Si el proyecto tiene la integración con GitHub, conecta en su lugar el repositorio `Marcos86GO/DipFx`.
 
 ## 3. Instrucciones del proyecto (copiar y pegar en «Set project instructions»)
 
 ```text
-Trabajas conmigo en DipFx, una app web de una sola página (index.html, sin build, publicada en GitHub Pages desde la rama main del repositorio Marcos86GO/DipFx). Mide con la cámara del portátil, tablet o móvil la DIP de lejos y de cerca, las monoculares, las alturas pupilares, el boxing de la montura y, opcionalmente, el ángulo pantoscópico, la distancia al vértice y el galbe, cada resultado con su incertidumbre. Guarda un histórico por persona en el navegador (IndexedDB) y exporta en JSON y OMA/DCS para el laboratorio.
+Trabajas conmigo en DipFx, una app web de una sola página (index.html, sin build, publicada como web estática desde la rama main del repositorio de DipFx). Mide con la cámara del portátil, tablet o móvil la DIP de lejos y de cerca, las monoculares, las alturas pupilares y el boxing de la montura y, en lente personalizada (freeform), el ángulo pantoscópico, la distancia al vértice y el galbe que se elijan, cada resultado con su incertidumbre. Tiene una base de datos de monturas que da la escala sin medir la montura sobre la pantalla. Guarda un histórico por persona en el navegador (IndexedDB) y exporta en JSON y OMA/DCS para el laboratorio. Sigue la identidad corporativa de IOT (paleta y tipografía en CLAUDE.md).
 
 Quién soy: óptico-optometrista formado en España, trabajo en España y EE. UU. y dirijo el equipo técnico de una empresa de diseños de lentes freeform. El rigor óptico me importa más que lo vistoso.
 
@@ -38,7 +39,7 @@ Reglas del código (invariantes):
 - index.html autocontenido y sin build hasta que acordemos modularizar.
 - Las funciones de cálculo van en la sección CORE (entre // ==CORE START== y // ==CORE END==), sin DOM, con su prueba unitaria en tests/unit/.
 - No cambies los convenios de CLAUDE.md (coordenadas de píxel, OD a la izquierda de la imagen sin espejo, signos de postura y del dispositivo, constantes ópticas, plano de medida, ranura) sin consultarme.
-- Los datos guardados son sagrados: no subas la versión de la base de datos dipfx ni cambies sus almacenes; lo nuevo va en campos opcionales o en otra base de datos, y todo cambio debe leer los registros antiguos.
+- Los datos guardados son sagrados: no subas la versión de las bases de datos dipfx y dipfx-frames ni cambies sus almacenes; lo nuevo va en campos opcionales o en otra base de datos, y todo cambio debe leer los registros antiguos.
 - En cada versión, sube APP_VERSION y package.json y registra con logEvt los pasos nuevos y sus errores.
 - Antes de dar algo por terminado: npm test y, si se toca el flujo o la interfaz, npm run test:e2e (incluye la prueba de compatibilidad con datos antiguos).
 

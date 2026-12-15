@@ -1,6 +1,6 @@
 # CLAUDE.md — Medidor de DIP, alturas y montura
 
-Contexto para Claude Code. Léelo entero antes de tocar el código. El historial de decisiones está en `docs/HANDOFF.md` y el modelo físico, con sus fórmulas, en `docs/MODELO.md`.
+Contexto para Claude Code. Léelo entero antes de tocar el código. El historial de decisiones está en `docs/HANDOFF.md`, el modelo físico, con sus fórmulas, en `docs/MODELO.md`, y un traspaso autocontenido para otro equipo o un proyecto de Claude, en `docs/HANDOFF_COMPLETO.md` (con `docs/INSTRUCCIONES_PROYECTO_CLAUDE.md`).
 
 ## Qué es
 

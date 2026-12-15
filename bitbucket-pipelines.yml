@@ -1,0 +1,19 @@
+# Pruebas unitarias en Bitbucket Pipelines (equivalente a .github/workflows/tests.yml):
+# genera las imágenes sintéticas y ejecuta npm test en cada push y en cada pull request.
+image: node:22   # Debian con python3
+
+definitions:
+  steps:
+    - step: &pruebas
+        name: Pruebas
+        script:
+          - apt-get update -qq && apt-get install -y -qq python3-numpy python3-pil > /dev/null
+          - npm run fixtures
+          - npm test
+
+pipelines:
+  default:
+    - step: *pruebas
+  pull-requests:
+    '**':
+      - step: *pruebas
