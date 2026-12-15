@@ -16,7 +16,13 @@ Aplicación para la toma de medidas de ajuste de gafas.
 
 La cámara solo funciona con **https** o en **localhost**:
 
-- **En línea (GitHub Pages)**: activar *Settings → Pages → Deploy from a branch → `main` → `/ (root)`*. La URL será `https://marcos86go.github.io/DipFx/`. El workflow `.github/workflows/tests.yml` ejecuta las pruebas unitarias en cada push a `main` y en cada pull request.
+- **En línea (GitHub Pages)**: `https://marcos86go.github.io/DipFx/`, publicada desde la rama `main` del repositorio de GitHub (*Settings → Pages → Deploy from a branch → `main` → `/ (root)`*).
+- **Repositorio**: el código está en Bitbucket (`bitbucket.org/iot_development_es/iot-dipfx`), pero la app se sigue publicando desde GitHub Pages. **Cada cambio en `main` se sube a los dos**:
+  ```bash
+  git push origin main    # Bitbucket (código y pruebas con Bitbucket Pipelines)
+  git push github main    # GitHub (publica la app en GitHub Pages)
+  ```
+  Las pruebas unitarias se ejecutan en los dos: `bitbucket-pipelines.yml` y `.github/workflows/tests.yml`.
 - **En local**: `npm run serve` y abrir http://localhost:8000.
 
 ---

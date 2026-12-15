@@ -18,8 +18,8 @@ Fecha: 18 nov 2026; puesto al día el 15 dic 2026. Versión publicada: **0.10.0*
 
 La app guía la postura en vivo con iconos, texto y voz, y **solo dispara cuando todo cuadra**. Toma una ráfaga de 8 fotogramas y los promedia con precisión subpíxel. Guarda un **histórico por persona** en el navegador (IndexedDB). Las medidas se pueden **editar**, **exportar** (JSON y OMA/DCS) y **enviar al laboratorio** (carpeta vigilada o pasarela HTTP). Tiene una **base de datos de monturas** (fichas con medidas de caja, galbe, montaje…, importables en CSV) que, en el método montura, da la escala sin medir la montura sobre la pantalla. Está en **español e inglés**, sigue la **identidad corporativa de IOT** y tiene un **registro de actividad** para diagnosticar problemas.
 
-- Repositorio: `github.com/Marcos86GO/DipFx`, rama `main` = producción (las ramas de trabajo `claude/*` ya están fusionadas). Está previsto pasarlo a Bitbucket solo con `main`; las pruebas pasarían de GitHub Actions a Bitbucket Pipelines.
-- Producción: GitHub Pages, `https://marcos86go.github.io/DipFx/` (desde `main`, raíz). Si cambia la dirección al dejar GitHub, los datos del navegador no se ven en la nueva: hay que pasarlos con la copia de seguridad JSON (§8).
+- Repositorio: **Bitbucket**, `bitbucket.org/iot_development_es/iot-dipfx` (remoto `origin`), rama `main` = producción. Se pasó desde GitHub el 15 dic 2026 solo con `main` (las ramas `claude/*` ya estaban fusionadas). GitHub (`github.com/Marcos86GO/DipFx`, remoto `github`) se mantiene solo para publicar.
+- Producción: GitHub Pages, `https://marcos86go.github.io/DipFx/` (desde `main` del repositorio de GitHub, raíz). **Cada cambio en `main` se sube primero a Bitbucket y después a GitHub** (`git push origin main` y `git push github main`), para que se publique. No se publica en bitbucket.io porque el *workspace* `iot_development_es` lleva guiones bajos (no valen en una dirección web) y porque, si cambiara la dirección, los datos del navegador no se verían en la nueva (habría que pasarlos con la copia de seguridad JSON, §8).
 - Estado de validación: **todo probado con escenas sintéticas; nunca con una cámara y una cara reales.** Es lo más urgente.
 
 ## 2. Usuario y contexto
@@ -257,7 +257,7 @@ npm run test:e2e     # Chrome sin cabeza con cámara simulada (.y4m) y MediaPipe
   - Las pruebas fijan `locale='es-ES'`.
   - El detector simulado distingue la imagen por el píxel (1,1): 10 = sin gafas, 240 = con gafas, 128 = tarjeta.
 - En el entorno de Claude Code en la nube, Chrome está en `/opt/pw-browsers/…/chrome` (variable `CHROME_PATH`). En el PC con Windows del usuario hay Node 26 y Playwright para Python; la e2e se lanza con `python tests/e2e/run_e2e.py` y `CHROME_PATH` apuntando al Chrome instalado (`python3` abre la Microsoft Store).
-- CI: `.github/workflows/tests.yml` ejecuta las unitarias en cada push a `main`. Para Bitbucket hay preparado un `bitbucket-pipelines.yml` equivalente.
+- CI: las pruebas unitarias se ejecutan en Bitbucket (`bitbucket-pipelines.yml`, en cada push y pull request) y en GitHub (`.github/workflows/tests.yml`, en cada push a `main`).
 - Las escenas sintéticas se proyectan con el **mismo** modelo físico: validan la coherencia interna y los algoritmos de visión, **no** la exactitud con caras reales.
 
 ## 10. Limitaciones conocidas (hay que mostrarlas con honestidad en la interfaz)
@@ -302,6 +302,7 @@ npm run test:e2e     # Chrome sin cabeza con cámara simulada (.y4m) y MediaPipe
 - Todo texto nuevo de la interfaz lleva su traducción: `Lg()` para el texto generado o una entrada en `I18N_EN` para los textos fijos.
 - No se sube la versión de las bases de datos `dipfx` ni `dipfx-frames`.
 - Se sube `APP_VERSION` y `package.json` en cada publicación. Los pasos nuevos y sus errores se registran con `logEvt`.
+- Cada cambio en `main` se sube a Bitbucket y a GitHub (este último publica la app), y se comprueba que GitHub Pages muestra la versión nueva.
 - Los convenios de §6 no se cambian sin consultarlo.
 
 ## 13. Lección importante: el incidente de la 0.8.0 (datos «desaparecidos»)
@@ -321,7 +322,6 @@ npm run test:e2e     # Chrome sin cabeza con cámara simulada (.y4m) y MediaPipe
 - ¿Qué LMS usa el laboratorio de destino y qué versión de DCS? ¿Hay especificaciones de integración (dirección, puerto, etiquetas aceptadas, carpeta de importación)?
 - ¿Hay acceso a equipos de referencia (pupilómetro, centrador digital, trazador) para el banco de fotos reales?
 - ¿Cuál es el destino final: herramienta interna, demo para clientes o integración con la app de la pinza? Esto decide si se modulariza, si hace falta un servidor y cómo se sincroniza.
-- Al pasar el repositorio a Bitbucket, ¿dónde se publicará la app (seguir en GitHub Pages, `<workspace>.bitbucket.io` o un servidor de IOT con https)?
 
 ## 15. Primer mensaje sugerido para continuar en un proyecto nuevo
 

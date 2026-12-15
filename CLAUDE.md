@@ -58,7 +58,8 @@ Usuario y destinatario: óptico‑optometrista (España/EE. UU.) que dirige un e
 
 ## Cómo ejecutar
 
-- La cámara exige **https o localhost**: `npm run serve` y abrir http://localhost:8000. Para producción, GitHub Pages.
+- La cámara exige **https o localhost**: `npm run serve` y abrir http://localhost:8000.
+- **Repositorio y publicación**: el código vive en **Bitbucket** (remoto `origin`, `bitbucket.org/iot_development_es/iot-dipfx`; pruebas con `bitbucket-pipelines.yml`), pero la app se **publica desde GitHub Pages** (remoto `github`, `github.com/Marcos86GO/DipFx`, rama `main`, raíz → https://marcos86go.github.io/DipFx/). No se publica en bitbucket.io porque el *workspace* lleva guiones bajos, que no valen en una dirección web, y cambiar de dirección dejaría atrás los datos guardados en los navegadores.
 - **No sirve como artefacto de claude.ai**: el iframe aislado bloquea la cámara.
 - Dependencias externas en tiempo de ejecución (CDN, versión fijada):
   - `@mediapipe/tasks-vision@1.2.3` (jsdelivr): FaceLandmarker con 478 puntos, blendshapes y matriz de transformación facial.
@@ -196,5 +197,6 @@ npm run test:e2e     # Chrome sin cabeza: cámara simulada + detector facial sim
 - Toda función nueva de cálculo va en CORE, sin DOM y con su prueba en `tests/unit/`.
 - **Los datos guardados son sagrados.** No subas la versión de la base de datos `dipfx` (ni la de `dipfx-frames`) ni cambies sus almacenes: lo nuevo va en campos opcionales del registro o en otra base de datos. Cualquier cambio en el formato de un registro debe leer también los registros antiguos. La prueba de compatibilidad del e2e tiene que pasar siempre.
 - Sube `APP_VERSION` (y `package.json`) en cada publicación y registra con `logEvt` los pasos nuevos y sus errores.
+- **Cada cambio en `main` se sube a los dos sitios**: primero a Bitbucket (`git push origin main`) y después a GitHub, que es lo que publica la app (`git push github main`). Los dos `main` tienen que quedar en el mismo commit; si GitHub no lo recibe, la app publicada no cambia. Después, comprueba que GitHub Pages ha publicado la versión nueva (`APP_VERSION` en https://marcos86go.github.io/DipFx/). Solo se suben cambios a `main` cuando el usuario lo pide.
 - Antes de dar algo por terminado: `npm test`, y si tocas el flujo o la interfaz, `npm run test:e2e`.
 - No inventes especificaciones de FOV: si añades una cámara a `CAM_DB`, cita la fuente en `src` y usa `kind: 'spec'` solo si viene de una ficha técnica.

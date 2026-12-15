@@ -164,6 +164,12 @@ Contexto del usuario: optometrista formado en España, sin licencia en EE. UU. D
 - La otra rama, `claude/awesome-cannon-x9bc8o`, ya estaba entera en `main`.
 - `bitbucket-pipelines.yml`: equivalente de `.github/workflows/tests.yml` para cuando el repositorio pase a Bitbucket (solo `main`).
 
+## Sesión del 15 dic 2026: repositorio en Bitbucket, publicación en GitHub Pages
+
+- El código pasó a Bitbucket (`iot_development_es/iot-dipfx`), solo con `main`. En la copia local, `origin` es Bitbucket y `github` es el repositorio de GitHub.
+- La app sigue publicándose en GitHub Pages: Bitbucket solo publica en `<workspace>.bitbucket.io` y `iot_development_es` lleva guiones bajos, que no valen en una dirección web (error 400). Renombrar el *workspace* afectaría a otros proyectos, y cambiar la dirección de la app dejaría atrás los datos de los navegadores.
+- Regla (en CLAUDE.md, README, HANDOFF_COMPLETO e instrucciones del proyecto de Claude): cada cambio en `main` se sube a Bitbucket y después a GitHub, y se comprueba que Pages publica la versión nueva.
+
 ## Preguntas abiertas para el usuario
 
 - ¿Hay acceso a equipos de referencia (pupilómetro, centrador digital, trazador de monturas) para crear un banco de fotos reales etiquetadas?

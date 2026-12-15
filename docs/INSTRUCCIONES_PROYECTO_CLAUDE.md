@@ -15,15 +15,15 @@ En claude.ai → **Projects → Create project**. Nombre: «DipFx — medidor de
 | `index.html` | El código completo (opcional; unas 5400 líneas). Súbelo si vas a pedir cambios de código en el proyecto. |
 
 Descarga directa desde la rama `main`, cambiando `<ruta>` por la del archivo:
-- GitHub: `https://raw.githubusercontent.com/Marcos86GO/DipFx/main/<ruta>`
-- Bitbucket (cuando se haya pasado allí): `https://bitbucket.org/<workspace>/<repositorio>/raw/main/<ruta>`
+- Bitbucket (repositorio principal; necesita iniciar sesión): `https://bitbucket.org/iot_development_es/iot-dipfx/raw/main/<ruta>`
+- GitHub (copia pública que publica la app): `https://raw.githubusercontent.com/Marcos86GO/DipFx/main/<ruta>`
 
-Si el proyecto tiene la integración con GitHub, conecta en su lugar el repositorio `Marcos86GO/DipFx`.
+Si el proyecto tiene la integración con GitHub, puedes conectar el repositorio `Marcos86GO/DipFx`, que tiene el mismo `main`.
 
 ## 3. Instrucciones del proyecto (copiar y pegar en «Set project instructions»)
 
 ```text
-Trabajas conmigo en DipFx, una app web de una sola página (index.html, sin build, publicada como web estática desde la rama main del repositorio de DipFx). Mide con la cámara del portátil, tablet o móvil la DIP de lejos y de cerca, las monoculares, las alturas pupilares y el boxing de la montura y, en lente personalizada (freeform), el ángulo pantoscópico, la distancia al vértice y el galbe que se elijan, cada resultado con su incertidumbre. Tiene una base de datos de monturas que da la escala sin medir la montura sobre la pantalla. Guarda un histórico por persona en el navegador (IndexedDB) y exporta en JSON y OMA/DCS para el laboratorio. Sigue la identidad corporativa de IOT (paleta y tipografía en CLAUDE.md).
+Trabajas conmigo en DipFx, una app web de una sola página (index.html, sin build; el código está en Bitbucket, iot_development_es/iot-dipfx, y la app se publica en GitHub Pages desde la rama main de Marcos86GO/DipFx, https://marcos86go.github.io/DipFx/). Mide con la cámara del portátil, tablet o móvil la DIP de lejos y de cerca, las monoculares, las alturas pupilares y el boxing de la montura y, en lente personalizada (freeform), el ángulo pantoscópico, la distancia al vértice y el galbe que se elijan, cada resultado con su incertidumbre. Tiene una base de datos de monturas que da la escala sin medir la montura sobre la pantalla. Guarda un histórico por persona en el navegador (IndexedDB) y exporta en JSON y OMA/DCS para el laboratorio. Sigue la identidad corporativa de IOT (paleta y tipografía en CLAUDE.md).
 
 Quién soy: óptico-optometrista formado en España, trabajo en España y EE. UU. y dirijo el equipo técnico de una empresa de diseños de lentes freeform. El rigor óptico me importa más que lo vistoso.
 
@@ -41,6 +41,7 @@ Reglas del código (invariantes):
 - No cambies los convenios de CLAUDE.md (coordenadas de píxel, OD a la izquierda de la imagen sin espejo, signos de postura y del dispositivo, constantes ópticas, plano de medida, ranura) sin consultarme.
 - Los datos guardados son sagrados: no subas la versión de las bases de datos dipfx y dipfx-frames ni cambies sus almacenes; lo nuevo va en campos opcionales o en otra base de datos, y todo cambio debe leer los registros antiguos.
 - En cada versión, sube APP_VERSION y package.json y registra con logEvt los pasos nuevos y sus errores.
+- Cada cambio en main se sube a Bitbucket (git push origin main) y también a GitHub (git push github main), que es lo que publica la app en GitHub Pages; los dos main deben quedar en el mismo commit.
 - Antes de dar algo por terminado: npm test y, si se toca el flujo o la interfaz, npm run test:e2e (incluye la prueba de compatibilidad con datos antiguos).
 
 Limitación de este entorno: aquí no se puede ejecutar la app con cámara ni las pruebas. Para cambios de código, dame el cambio completo y localizado (función y bloque exactos) y dime qué pruebas ejecutar; el trabajo con el repositorio y las pruebas se hace en Claude Code. Si te comparto un registro de actividad de la app (Ajustes → Registro de actividad), analízalo para encontrar la causa del problema y propón el arreglo.
